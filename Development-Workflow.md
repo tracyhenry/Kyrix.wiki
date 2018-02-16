@@ -11,7 +11,7 @@ If not, switch to the master branch.
 5. Implement your changes, making sure to regularly commit with good commit messages and push your changes with `git push origin my_new_feature`
 
 #### Merging a Change
-1. After pushing, check the [main github page of the project](https://github.com/thisisdhaas/deciding-force-crowd) and there should be an option to create a pull request from your recently pushed branch.
+1. After pushing, check the [main github page of the project](https://github.com/tracyhenry/Kyrix) and there should be an option to create a pull request from your recently pushed branch.
 2. Make the pull request and give a brief description. If the pull request addresses an open issue (say, issue 4), add the text `closes #4` to the body of the request, so that merging the pull request will also close the issue. 
 3. Let others to review and approve the pull request. This may require you to make new commits to the branch, which can be added to the pull request with `git push origin my_new_feature`. Eventually, the reviewer approves the changes (commenting on the pull request).
 4. If your branch is clear to merge, there should be a big green button on the bottom of the page that lets you merge. You might have some merge conflicts, however, in which case the merge button will be red. To resolve this, get the latest changes on master (`git pull origin master`), then run `git rebase master` from your feature branch, resolve all conflicts, add conflicted files with ``git add``,  and continue the rebase with ``git rebase --continue``. 
