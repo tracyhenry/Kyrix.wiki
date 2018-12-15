@@ -3,7 +3,11 @@ Kyrix offers a concise set of declarative primitives for creating scalable visua
 ## Project 
 <a name="pconstructor" href="#pconstructor">:pencil:</a> **Project**(_name, config_file, viewport_width, viewportHeight_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L19 "Source")
 
-Constructs a project object, which holds all information about an application. Parameters in the constructor are respectively the name of the project, name of the config file, and the width & height of the viewport (in number of pixels). 
+Constructs a project object, which holds all information about an application. Details on the arguments:
+* `name`: the name of the project
+* `config_file`: path to the [config file](https://github.com/tracyhenry/Kyrix/blob/master/INSTALL.md#setup-kyrix). The config file in the docker image is directly in the Kyrix folder. 
+* `viewport_width`: the width of the viewport in number of pixels. The viewport size stays unchanged in a kyrix application. 
+* `viewport_height`: the height of the viewport in number of pixels.
 
 <a name="paddcanvas" href="#paddcanvas">:pencil:</a> _project_.**addCanvas**(_canvas_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L54 "Source")
 
@@ -46,7 +50,17 @@ Adds axes to the canvas. Note that this is for creating axes that will be dynami
 Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/lZoomScatterPlot/renderers.js#L17).
 
 ## Transform
-<a name="tconstructor" href="#tconstructor">:pencil:</a> **Transform**(_id, query, db, transformFunc, columnNames, separable_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
+<a name="tconstructor" href="#tconstructor">:pencil:</a> **Transform**(_id, query, db, transform_func, schema, separable_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
+
+Constructs a transform object. Details on the arguments:
+* `id`: a string identifier of this transform;
+* `query`: the SQL query to fetch raw data;
+* `db`: the DB name that `query` is run in. 
+* `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L6). 
+* `schema`: an array of strings representing the names of the fields of the transformed records. 
+* `separable`: a boolean representing whether `tranform_func` takes as input one row (separable) or all rows (non-separable) in the SQL query result. Right now the system only supports separable cases, so this argument has no effect. 
+
+Users should clean/transform their data outside Kyrix if it's more convenient. 
 
 ## Layer
 <a name="lconstructor" href="#lconstructor">:pencil:</a> **Layer**(_transform, isStatic_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L6 "Source")
