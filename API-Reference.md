@@ -1,7 +1,7 @@
-Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Interested users can refer to our tutorial wiki for more details on the concepts and their relationships in the Kyrix declarative model. 
+Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our tutorial wiki for more details on the concepts and their relationships in the Kyrix declarative model. 
 
 ## Project 
-<a name="pconstructor" href="#pconstructor">:pencil:</a> **Project**(_name, config_file, viewport_width, viewportHeight_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L19 "Source")
+<a name="pconstructor" href="#pconstructor">:link:</a> _**Project**(name, config_file, viewport_width, viewportHeight)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L19 "Source")
 
 Constructs a project object, which holds all information about an application. Details on the arguments:
 * `name`: the name of the project
@@ -9,19 +9,19 @@ Constructs a project object, which holds all information about an application. D
 * `viewport_width`: the width of the viewport in number of pixels. The viewport size stays unchanged in a kyrix application. 
 * `viewport_height`: the height of the viewport in number of pixels.
 
-<a name="paddcanvas" href="#paddcanvas">:pencil:</a> _project_.**addCanvas**(_canvas_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L54 "Source")
+<a name="paddcanvas" href="#paddcanvas">:link:</a> _project.**addCanvas**(canvas)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L54 "Source")
 
 Adds a [canvas](#cconstructor) to a project. 
 
-<a name="paddjump" href="#addjump">:pencil:</a> _project_.**addJump**(_jump_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L74 "Source")
+<a name="paddjump" href="#addjump">:link:</a> _project.**addJump**(jump)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L74 "Source")
 
 Adds a [jump](#jconstructor) to a project. 
 
-<a name="psaveproject" href="#psaveproject">:pencil:</a> _project_.**saveProject**() [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L205 "Source")
+<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L205 "Source")
 
 Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file. 
 
-<a name="psetintial" href="#psetinitial">:pencil:</a> _project_.**setInitialStates**(_initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L145 "Source")
+<a name="psetintial" href="#psetinitial">:link:</a> _project.**setInitialStates**(initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L145 "Source")
 
 Sets the initial states of a project, including an initial canvas (`initial_canvas`) to show when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the initial viewport, and an array (`initial_predicates`) of SQL predicates to filter the [transform](#tconstructor) of the [layers](#lconstructor) on the initial canvas. Consider the following example. 
 ```js
@@ -29,28 +29,28 @@ p.setInitialStates(employeeCanvas, 300, 400, ["age>30"]);
 ```
 This enables the visualization user to first see a canvas showing employees older than 30. The canvas coordinates of the top lefthand corner of the viewport is at (300, 400). Kyrix compiler will prompt error if this describe a viewport that is (partially) outside the initial canvas. 
 
-<a name="paddrenderingparam" href="#paddrenderingparam">:pencil:</a> _project_.**addRenderingParams**(_rendering_params_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L129 "Source")
+<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L129 "Source")
 
-Specifies rendering parameters that can be accessed by rendering functions, preprocess functions, etc. `rendering_params` should be a Javascript dictionary containing mappings names of parameters to things like int, string or functions. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L1). 
+Specifies rendering parameters that can be accessed by rendering functions, preprocess functions, etc. `rendering_params` should be a Javascript dictionary containing mappings names of parameters to things like int, string or functions. Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L1). 
 
 
 ## Canvas
-<a name="cconstructor" href="#cconstructor">:pencil:</a> **Canvas**(_id, w, h, w_string, h_string_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
 Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified by a SQL query (`w_string` and `h_string`) to the database. See [an example](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L49) here.
 
-<a name="cconstructor" href="#cconstructor">:pencil:</a> _canvas_.**addLayer**(_layer_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="cconstructor" href="#cconstructor">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
-Adds a [layer](#lconstructor) to a canvas.
+Adds a [layer](#lconstructor) to a canvas. Layers in a canvas are numbered from 0 in the order they are added. 
 
-<a name="cconstructor" href="#cconstructor">:pencil:</a> _canvas_.**addAxes**(_axes_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="cconstructor" href="#cconstructor">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
 Adds axes to the canvas. Note that this is for creating axes that will be dynamically updated as the viewport changes. Static axes can be created using static layers. `axes` is a function that is passed in the width and height of the canvas, and returns an array of axis objects. An axis object is a Javascript dictionary containing four fields: `dim` indicates the dimension (either `x` or `y`); `axis` is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis; `scale` is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) for specifying mapping from axes domain to visual range; `translate`: amount of translation of the axis relative to the top lefthand corner of the viewport. 
 
 Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/lZoomScatterPlot/renderers.js#L17).
 
 ## Transform
-<a name="tconstructor" href="#tconstructor">:pencil:</a> **Transform**(_id, query, db, transform_func, schema, separable_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
+<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(id, query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
 
 Constructs a transform object. Details on the arguments:
 * `id`: a string identifier of this transform;
@@ -63,7 +63,31 @@ Constructs a transform object. Details on the arguments:
 Users should clean/transform their data outside Kyrix if it's more convenient. 
 
 ## Layer
-<a name="lconstructor" href="#lconstructor">:pencil:</a> **Layer**(_transform, isStatic_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L6 "Source")
+<a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L6 "Source")
+
+Constructs a layer object. `transform` is a transform object, which is used as the data source for rendering this layer. `is_static` is a boolean representing whether this layer is static or not. 
+
+<a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L23 "Source")
+
+Associates a placement function with a layer. This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a Javascript dictionary having four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js#L1). 
+
+<a name="laddrendering" href="#laddplacement">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
+
+Associates a rendering function with a layer. This rendering function is passed in an HTML SVG element, a JS array containing a set of data rows, width and height of the canvas that this layer is on, and the rendering parameters. This function does not return anything, but there are several constraints on what the rendering function should do:
+* It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L58);
+* It should use D3's data joins to bind data to visual elements. This is used later by the frontend to perform data-driven zooms. Note that the data bound to visual elements should be from the original input argument, you should not modify them in any way.
+
+An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L57). 
 
 ## Jump
-<a name="jconstructor" href="#jconstructor">:pencil:</a> **Jump**(_sourceCanvas, destCanvas, selector, viewport, predicates, type, name_) [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Jump.js#L12 "Source")
+<a name="jconstructor" href="#jconstructor">:link:</a> _**Jump**(source_canvas, dest_canvas, selector, viewport, predicates, type, name)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Jump.js#L12 "Source")
+
+Creates a jump from the `source_canvas` to the `destination_canvas`. Details on the remaining arguments:
+
+* `type`: type of this jump. Currently, Kyrix offers three types of jumps, namely `literal_zoom_in`, `literal_zoom_out` and `semantic_zoom`. Note that if you construct a semantic zoom, the zooming-back is automatically enabled.
+* `selector`: a function that is passed in a data `row` and the `layer_id` (starting from 0) of the layer this row is on, and returns a boolean indicating whether visual objects to which `row` is bound to can trigger this jump. This argument is only needed for semantic zooms. For literal zooms, use an empty string `""` as a placeholder. 
+* `predicate`: a function that is passed in the data `row` bound to the visual object got clicked on the `source_canvas` (which we refer to as zooming record in the following), and returns an array of strings. The _i_-th element of the returned array is a SQL predicate used to select data of the _i_-th layer on the `destination_canvas`. This SQL predicate should make use of [schema](#tconstructor) specified in the data transform of the _i_-th layer. 
+* `viewport`: a function that is passed in zooming record, and returns an array of integers representing the viewport location after the jump. To return a constant viewport, make the 1st element of the returned array `0`, and make the 2nd and 3rd elements respectively the `x` and `y` coordinates of the top lefthand corner of the viewport (using the coordinate system set up by the `destination_canvas`). To return a viewport centered at certain visual object, make the first element of the returned array `1`, followed by _L_ strings, each being a SQL predicate. _L_ is the number of layers on the `destination_canvas`. Exactly one of the _L_ strings should be non-empty, which should filter exactly one record on the corresponding layer. The top lefthand corner of the bounding box of that record will be used as the top lefthand corner of the new viewport. This function is only for semantic zooms. For literal zooms, use an empty string `""` as a placeholder. 
+* `name`: a function that is passed in the zooming record, and returns the name of this jump. This name is shown in the popover menu after the visualization user clicks on a visual object. For literal zooms, use an empty string `""` as a placeholder. 
+
+An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L85).
