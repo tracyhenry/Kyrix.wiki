@@ -11,11 +11,11 @@ Constructs a project object, which holds all information about an application. D
 
 <a name="paddcanvas" href="#paddcanvas">:link:</a> _project.**addCanvas**(canvas)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L54 "Source")
 
-Adds a [canvas](#cconstructor) to a project. 
+Adds a [canvas](#canvas) to a project. 
 
 <a name="paddjump" href="#addjump">:link:</a> _project.**addJump**(jump)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L74 "Source")
 
-Adds a [jump](#jconstructor) to a project. 
+Adds a [jump](#jump) to a project. 
 
 <a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L205 "Source")
 
@@ -23,7 +23,7 @@ Serializes a project into a JSON string, saves it in the database and sends it t
 
 <a name="psetintial" href="#psetinitial">:link:</a> _project.**setInitialStates**(initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L145 "Source")
 
-Sets the initial states of a project, including an initial canvas (`initial_canvas`) to show when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the initial viewport, and an array (`initial_predicates`) of SQL predicates to filter the [transform](#tconstructor) of the [layers](#lconstructor) on the initial canvas. Consider the following example. 
+Sets the initial states of a project, including an initial canvas (`initial_canvas`) to show when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the initial viewport, and an array (`initial_predicates`) of SQL predicates to filter the [transform](#transform) of the [layers](#layer) on the initial canvas. Consider the following example. 
 ```js
 p.setInitialStates(employeeCanvas, 300, 400, ["age>30"]);
 ```
@@ -41,7 +41,7 @@ Constructs a canvas object. This constructor is passed in an `id` of the canvas,
 
 <a name="cconstructor" href="#cconstructor">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
-Adds a [layer](#lconstructor) to a canvas. Layers in a canvas are numbered from 0 in the order they are added. 
+Adds a [layer](#layer) to a canvas. Layers in a canvas are numbered from 0 in the order they are added. 
 
 <a name="cconstructor" href="#cconstructor">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
