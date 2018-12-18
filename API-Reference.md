@@ -1,4 +1,4 @@
-Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our tutorial wiki for more details on the concepts and their relationships in the Kyrix declarative model. 
+Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our [tutorial wiki](https://github.com/tracyhenry/Kyrix/wiki/Quick-start-Tutorial) for more details on the concepts and their relationships in the Kyrix declarative model. 
 
 ## Project 
 <a name="pconstructor" href="#pconstructor">:link:</a> _**Project**(name, config_file, viewport_width, viewportHeight)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L19 "Source")
