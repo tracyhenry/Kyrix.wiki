@@ -69,7 +69,7 @@ Constructs a layer object. `transform` is a transform object, which is used as t
 
 <a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L23 "Source")
 
-Associates a placement function with a layer. This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a Javascript dictionary having four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js#L1). 
+Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a Javascript dictionary having four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js#L1). 
 
 <a name="laddrendering" href="#laddplacement">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
 
