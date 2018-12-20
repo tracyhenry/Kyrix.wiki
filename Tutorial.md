@@ -1,0 +1,52 @@
+This tutorial serves as quick intro of Kyrix's architecture and declarative model and a step-by-step guide on how to develop a Kyrix application. 
+
+# System Architecture
+<p align="center">
+<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/architecture.png" width = "500"/>
+</p>
+
+Kyrix employs a simple client-server architecture. As a visualization developer, you will write a Kyrix specification in Javascript. [Kyrix compiler](https://github.com/tracyhenry/Kyrix/tree/master/compiler) compiles the spec you write and prompts errors if any. The spec is saved in the database and passed to the [backend server](https://github.com/tracyhenry/Kyrix/tree/master/tile-server), which then precomputes necessary database indexes offline to ensure interactive response to online user interactions. The [frontend](https://github.com/tracyhenry/Kyrix/tree/master/front-end) is in charge of listening to user interactions, firing data fetching request to fetch data from the backend, and rendering the visualizations. 
+
+# Declarative Model
+<p align="center">
+<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/model.png" width = "500"/>
+</p>
+Kyrix declarative model has a concise set of abstractions, as shown in the figure above. The most important notion is a canvas, which can be considered as a "zoom level". Canvases are connected by jumps, which enable zooming in/out between canvases. 
+
+A canvas is composed of one or more overlaid layers, which can be though of as layers in PhotoShop. Each layer is associated with a SQL query, the result of which is passed in the rendering function and placement function of this layer.  
+
+### Canvas and Layers
+When specifying a canvas, you need to [indicate its width and height](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#cconstructor). This sets up a shared rectangular coordinate system for its layers. The top left-hand corner of the canvas is (0, 0), while the bottom right-hand corner of the canvas is (_w_, _h_). For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension.
+
+Each layer is associated with a data transform, a rendering function and a placement function. These notions are described in detail in the following. 
+
+### Data Transform
+A data transform object can be seen as the data source for a layer and has two main components: a SQL query that fetches raw data and an _optional_ transform function that "cook" raw data into desired format. The result of the data transform is used as input to both rendering and placement functions. 
+
+### Rendering Function
+Rendering function converts data transform results to geometries on the screen. Currently, this is specified using a D3 script. 
+
+### Placement function
+Placement function specifies for each row in the transform result, a bounding rectangle representing where in the canvas coordinates system this row will appear. This is an additional piece of information for the backend to perform fast data fetching. Roughly speaking, the backend will fetch rows whose bounding boxes intersect with the viewport. 
+
+### Jump
+A jump can be simply constructed by a source canvas and a destination canvas. It can also be customized in many ways. 
+
+
+# An example
+<p align="center">
+<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/nba_demo.gif" width = "500"/>
+</p>
+
+### Four files
+
+
+# Typical Workflow to Create a Kyrix App
+
+### Compile
+
+### Modify Specification
+
+### Test Rendering Function
+
+### Avoid Re-computing
