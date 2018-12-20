@@ -31,7 +31,7 @@ This enables the visualization user to first see a canvas showing employees olde
 
 <a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L129 "Source")
 
-Specifies rendering parameters that can be accessed by rendering functions, preprocess functions, etc. `rendering_params` should be a Javascript dictionary containing mappings names of parameters to things like int, string or functions. Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L1). 
+Specifies rendering parameters that can be accessed by rendering functions, transform functions, etc. `rendering_params` should be a Javascript dictionary mapping names of parameters to things like int, string or functions. Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L1). 
 
 
 ## Canvas
