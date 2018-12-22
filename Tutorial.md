@@ -60,12 +60,18 @@ Keeping the backend running is recommended while you are writing a Kyrix app. To
 ### Compiling your specifications
 In the directory of your app (which have above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
 
-### Avoiding Re-computing
+### Avoiding re-computing
 Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/tile-server/src/main/java/server/ProjectRequestHandler.java#L72) to decide if the difference between your new spec and the previous one requires recomputing the DB index. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc.
 
 For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. 
 
-### Testing Rendering Function
+### Forcing recomputation
+Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. Right now, you need to compile the project while the backend is shutdown, then restart the backend. 
+
+### Testing rendering functions
 A good iterative way to debug the rendering function is to keep the backend server running, compile the project every time you modifies the rendering function and then refresh the browser. Note that only modifying a rendering function will not trigger a recomputation. 
 
 Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
+
+### Using Docker
+When using aforementioned commands in docker, simply use `docker-exec`. For example, to compile a spec in a certain directory, run `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js`. 
