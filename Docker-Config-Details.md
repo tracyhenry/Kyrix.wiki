@@ -10,7 +10,7 @@ debugging/developments, the postgres container exposes port 5432 so you can conn
 directly to postgres from the host OS. Again, this is totally optional - the Kyrix container
 talks directly to the postgres container, thanks to the magic of docker-compose.
 
-To learn more, read [docker-compose.yml](docker-compose.yml). We rely on docker-compose v3 features,
+To learn more, read [docker-compose.yml](https://github.com/tracyhenry/Kyrix/blob/master/docker-compose.yml). We rely on docker-compose v3 features,
 so please upgrade if you're using an older version.
 
 
