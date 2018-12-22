@@ -38,7 +38,18 @@ A jump can be simply constructed by a source canvas and a destination canvas. It
 <img src="https://github.com/tracyhenry/Kyrix/blob/master/img/nba_demo.gif" width = "500"/>
 </p>
 
+This example has a couple canvases connected by semantic zooms. 
+
 ### Four files
+For this basketball app, we write the spec in four files:
+
+* [`nba.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js): this file has definitions of projects, canvases, layers and jumps. 
+* [`transforms.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js): this file defines all data transform objects. 
+* [`renderers.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js): rendering functions of all layers are in this file. 
+* [`placements.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js): this file has all placement functions defined. 
+
+Examples in the [example folder](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples) all follow this four-file format, which we believe is good separation of the thinking process when writing a Kyrix app. We have provided templates of these four files [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/template). 
+
 
 
 # Typical Workflow to Create a Kyrix App
