@@ -1,3 +1,4 @@
+Before implementing a change, take a look at the [development workflow](https://github.com/tracyhenry/Kyrix/wiki/Kyrix-Development) of Kyrix. 
 #### Implementing a Change
 1. Make sure you're on the master branch.
 `git branch -l`
