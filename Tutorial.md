@@ -50,14 +50,22 @@ For this basketball app, we write the spec in four files:
 
 Examples in the [example folder](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples) all follow this four-file format, which we believe is good separation of the thinking process when writing a Kyrix app. We have provided templates of these four files [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/template). 
 
-
+For detailed information on the APIs, see our [API manual](https://github.com/tracyhenry/Kyrix/wiki/API-Reference). 
 
 # Typical Workflow to Create a Kyrix App
 
-### Compile
+### Starting the backend
+Keeping the backend running is recommended while you are writing a Kyrix app. To start the backend server, go to `tile-server`, run `mvn compile` then `mvn exec:java -Dexec.mainClass="main.Main"`.
 
-### Modify Specification
+### Compiling your specifications
+In the directory of your app (which have above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
 
-### Test Rendering Function
+### Avoiding Re-computing
+Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/tile-server/src/main/java/server/ProjectRequestHandler.java#L72) to decide if the difference between your new spec and the previous one requires recomputing the DB index. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc.
 
-### Avoid Re-computing
+For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. 
+
+### Testing Rendering Function
+A good iterative way to debug the rendering function is to keep the backend server running, compile the project every time you modifies the rendering function and then refresh the browser. Note that only modifying a rendering function will not trigger a recomputation. 
+
+Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
