@@ -55,7 +55,7 @@ Axes will be rendered in the order they are in the returned array. An example is
 Constructs a transform object. Details on the arguments:
 * `query`: the SQL query to fetch raw data;
 * `db`: the DB name that `query` is run in. 
-* `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L6). 
+* `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L6). This function can be specified as an empty string, which indicates that raw query results do not need to be "cooked" in anyway. 
 * `schema`: an array of strings representing the names of the fields of the transformed records. 
 * `separable`: a boolean representing whether `tranform_func` takes as input one row (separable) or all rows (non-separable) in the SQL query result. Right now the system only supports separable cases, so this argument has no effect. 
 
@@ -64,7 +64,7 @@ Users should clean/transform their data outside Kyrix if it's more convenient.
 ## Layer
 <a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L6 "Source")
 
-Constructs a layer object. `transform` is a transform object, which is used as the data source for rendering this layer. `is_static` is a boolean representing whether this layer is static or not. 
+Constructs a layer object. `transform` is a transform object, which is used as the data source for rendering this layer. For static layers, `transform` can be specified as `null`. `is_static` is a boolean representing whether this layer is static or not. 
 
 <a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L23 "Source")
 
