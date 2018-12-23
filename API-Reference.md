@@ -50,10 +50,9 @@ Adds axes to the canvas. Note that this is for creating axes that will be dynami
 Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/lZoomScatterPlot/renderers.js#L17).
 
 ## Transform
-<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(id, query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
+<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
 
 Constructs a transform object. Details on the arguments:
-* `id`: a string identifier of this transform. Two transforms used in the _same canvas_ cannot have the same identifier. 
 * `query`: the SQL query to fetch raw data;
 * `db`: the DB name that `query` is run in. 
 * `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L6). 
@@ -69,7 +68,7 @@ Constructs a layer object. `transform` is a transform object, which is used as t
 
 <a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L23 "Source")
 
-Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a Javascript dictionary having four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js#L1). 
+Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a Javascript dictionary having four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. To specify bounding boxes that span the entire canvas, a shortcut is to specify any of the fields as `full`. Some examples are [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js). 
 
 <a name="laddrendering" href="#laddplacement">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
 
