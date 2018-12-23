@@ -53,7 +53,7 @@ Axes will be rendered in the order they are in the returned array. An example is
 <a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(id, query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
 
 Constructs a transform object. Details on the arguments:
-* `id`: a string identifier of this transform;
+* `id`: a string identifier of this transform. Two transforms used in the _same canvas_ cannot have the same identifier. 
 * `query`: the SQL query to fetch raw data;
 * `db`: the DB name that `query` is run in. 
 * `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L6). 
