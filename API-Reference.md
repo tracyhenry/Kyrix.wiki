@@ -72,9 +72,11 @@ Associates a placement function with a _dynamic_ layer (do not call this functio
 
 <a name="laddrendering" href="#laddplacement">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
 
-Associates a rendering function with a layer. This rendering function is passed in an HTML SVG element, a JS array containing a set of data rows, width and height of the canvas that this layer is on, and the rendering parameters. This function does not return anything, but there are several constraints on what the rendering function should do:
+Associates a rendering function with a layer. This rendering function is passed in an HTML SVG element, a JS array containing a set of data rows, width and height of the canvas that this layer is on, and the rendering parameters. This function creates SVG elements based on data rows, and does not return anything. There are several constraints on what the rendering function should do:
 * It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L58);
 * It should use D3's data joins to bind data to visual elements. This is used later by the frontend to perform data-driven zooms. Note that the data bound to visual elements should be from the original input argument, you should not modify them in any way.
+
+Also note that values in the `data` argument is typed string by default. So make sure cast it to number format before assigning them to numeric visual properties. 
 
 An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L57). 
 
