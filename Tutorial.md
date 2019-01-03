@@ -7,6 +7,8 @@ This tutorial serves as quick intro of Kyrix's architecture and declarative mode
 
 Kyrix employs a simple client-server architecture. As a visualization developer, you will write a Kyrix specification in Javascript. [Kyrix compiler](https://github.com/tracyhenry/Kyrix/tree/master/compiler) compiles the spec you write and prompts errors if any. The spec is saved in the database and passed to the [backend server](https://github.com/tracyhenry/Kyrix/tree/master/tile-server), which then precomputes necessary database indexes offline to ensure interactive response to online user interactions. The [frontend](https://github.com/tracyhenry/Kyrix/tree/master/front-end) is in charge of listening to user interactions, firing data fetching request to fetch data from the backend, and rendering the visualizations. 
 
+One great thing about Kyrix is the declarative model it provides. Declarative design hides from you complex execution details such as frontend rendering and backend data fetching logic, and allows you to stay focused on designing your application. We describe this declarative model in the following. 
+
 # Declarative Model
 <p align="center">
 <img src="https://github.com/tracyhenry/Kyrix/blob/master/img/model.png" width = "500"/>
