@@ -71,9 +71,9 @@ For large datasets, recomputation can take a fair amount of time. We are working
 Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. Right now, you need to compile the project while the backend is shutdown, then restart the backend. 
 
 ### Testing rendering functions
-A good iterative way to debug the rendering function is to keep the backend server running, compile the project every time you modifies the rendering function and then refresh the browser. Note that only modifying a rendering function will not trigger a recomputation. 
+A good iterative way to debug the rendering function is to keep the backend server running, compile the project every time you modify the rendering function and then refresh the browser. Note that modifying a rendering function will not trigger a recomputation. 
 
 Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
 
 ### Using Docker
-When using aforementioned commands in docker, simply use `docker-exec`. For example, to compile a spec in a certain directory, run `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js`. 
+To develop inside the docker container, simply use `docker-exec`. For example, to compile a spec in a certain directory, run `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js`. 
