@@ -60,7 +60,7 @@ For detailed information on the APIs, see our [API manual](https://github.com/tr
 Keeping the backend running is recommended while you are writing a Kyrix app. To start the backend server, go to `tile-server`, run `mvn compile` then `mvn exec:java -Dexec.mainClass="main.Main"`.
 
 ### Compiling your specifications
-In the directory of your app (which have above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
+In the directory of your app (which has above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
 
 ### Avoiding re-computing
 Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/tile-server/src/main/java/server/ProjectRequestHandler.java#L72) to decide if the difference between your new spec and the previous one requires recomputing the DB index. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc.
