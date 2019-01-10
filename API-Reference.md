@@ -39,11 +39,11 @@ Specifies rendering parameters that can be accessed by rendering functions, tran
 
 Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified by a SQL query (`w_string` and `h_string`) to the database. See [an example](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L49) here.
 
-<a name="caddlayer" href="#cconstructor">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
 Adds a [layer](#layer) to a canvas. Layers in a canvas are numbered from 0 in the order they are added. 
 
-<a name="caddaxes" href="#cconstructor">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="caddaxes" href="#caddaxes">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
 Adds axes to the canvas. Note that this is for creating axes that will be dynamically updated as the viewport changes. Static axes can be created using static layers. `axes` is a function that is passed in the width and height of the canvas, and returns an array of axis objects. An axis object is a Javascript dictionary containing four fields: `dim` indicates the dimension (either `x` or `y`); `axis` is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis; `scale` is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) for specifying mapping from axes domain to visual range; `translate`: amount of translation of the axis relative to the top lefthand corner of the viewport. 
 
@@ -70,7 +70,7 @@ Constructs a layer object. `transform` is a transform object, which is used as t
 
 Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a Javascript dictionary having four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. To specify bounding boxes that span the entire canvas, a shortcut is to specify any of the fields as `full`. Some examples are [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js). 
 
-<a name="laddrendering" href="#laddplacement">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
+<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
 
 Associates a rendering function with a layer. This rendering function is passed in an HTML SVG element, a JS array containing a set of data rows, width and height of the canvas that this layer is on, and the rendering parameters. This function creates SVG elements based on data rows, and does not return anything. There are several constraints on what the rendering function should do:
 * It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L58);
