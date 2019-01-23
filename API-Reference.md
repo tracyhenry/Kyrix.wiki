@@ -17,7 +17,7 @@ Adds a [canvas](#canvas) to a project.
 
 Adds a [jump](#jump) to a project. 
 
-<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L205 "Source")
+<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L200 "Source")
 
 Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file. 
 
@@ -39,11 +39,11 @@ Specifies rendering parameters that can be accessed by rendering functions, tran
 
 Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified by a SQL query (`w_string` and `h_string`) to the database. See [an example](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L49). 
 
-<a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L46 "Source")
 
 Adds a [layer](#layer) to a canvas. Layers in a canvas are numbered from 0 in the order they are added. 
 
-<a name="caddaxes" href="#caddaxes">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
+<a name="caddaxes" href="#caddaxes">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L52 "Source")
 
 Adds axes to the canvas. Note that this is for creating axes that will be dynamically updated as the viewport changes. Static axes can be created using static layers. 
 
@@ -54,7 +54,7 @@ An axis object is a JS object containing four fields: `dim` indicates the dimens
 Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/mgh/compiler/examples/mgh/renderers.js#L18). 
 
 ## Transform
-<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L11 "Source")
+<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L10 "Source")
 
 Constructs a transform object. Details on the arguments:
 * `query`: the SQL query to fetch raw data;
@@ -66,15 +66,15 @@ Constructs a transform object. Details on the arguments:
 Users should clean/transform their data outside Kyrix if it's more convenient. 
 
 ## Layer
-<a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L6 "Source")
+<a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L8 "Source")
 
 Constructs a layer object. `transform` is a transform object, which is used as the data source for rendering this layer. For static layers, `transform` can be specified as `null`. `is_static` is a boolean representing whether this layer is static or not. 
 
-<a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L23 "Source")
+<a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L28 "Source")
 
 Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a JS object with four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. To specify bounding boxes that span the entire canvas, a shortcut is to specify any of the fields as `full`. Some examples are [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js). 
 
-<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L41 "Source")
+<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L46 "Source")
 
 Associates a rendering function with a layer. This rendering function is passed in the following:
 - an HTML SVG element where the SVG visualizations are drawn. 
@@ -88,7 +88,7 @@ This rendering function should create SVG elements based on data rows, and does 
 An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L57). 
 
 ## Jump
-<a name="jconstructor" href="#jconstructor">:link:</a> _**Jump**(source_canvas, dest_canvas, type, optional_args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Jump.js#L12 "Source")
+<a name="jconstructor" href="#jconstructor">:link:</a> _**Jump**(source_canvas, dest_canvas, type, optional_args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Jump.js#L8 "Source")
 
 Creates a jump from the `source_canvas` to the `destination_canvas`. Details on the remaining arguments:
 
