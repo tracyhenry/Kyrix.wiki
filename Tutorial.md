@@ -19,10 +19,10 @@ A canvas is composed of one or more overlaid layers, which can be though of as l
 
 A Kyrix visualization has one or more views. A view is effectively a "window" through which you can see canvases. Different views can be linked with some type of coordination, which is also defined using the "jump" notion. 
 
-### Views
+### View
 A view is defined by its size and location on the screen. Optionally, you can specify what canvas to show in the view when the application is first loaded. 
 
-### Canvas and Layers
+### Canvas and Layer
 When specifying a canvas, you need to [indicate its width and height](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#cconstructor). This sets up a shared rectangular coordinate system for its layers. The top left-hand corner of the canvas is (0, 0), while the bottom right-hand corner of the canvas is (_w_, _h_). For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension.
 
 Each layer is associated with a data transform, a rendering function and a placement function. These notions are described in detail in the following. 
