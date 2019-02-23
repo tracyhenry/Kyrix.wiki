@@ -1,38 +1,44 @@
 Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our [tutorial wiki](https://github.com/tracyhenry/Kyrix/wiki/Tutorial) for more details on the concepts and their relationships in the Kyrix declarative model. 
 
 ## Project 
-<a name="pconstructor" href="#pconstructor">:link:</a> _**Project**(name, config_file, viewport_width, viewportHeight)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L19 "Source")
+<a name="pconstructor" href="#pconstructor">:link:</a> _**Project**(name, config_file)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L13 "Source")
 
 Constructs a project object, which holds all information about an application. Details on the arguments:
 * `name`: the name of the project
 * `config_file`: path to the [config file](https://github.com/tracyhenry/Kyrix/blob/master/INSTALL.md#setup-kyrix). The config file in the docker image is directly in the Kyrix folder. 
-* `viewport_width`: the width of the viewport in number of pixels. The viewport size stays unchanged in a kyrix application. 
-* `viewport_height`: the height of the viewport in number of pixels.
 
-<a name="paddcanvas" href="#paddcanvas">:link:</a> _project.**addCanvas**(canvas)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L54 "Source")
+<a name="paddview" href="#paddview">:link:</a> _project.**addView**(view)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L42 "Source")
+
+Adds a [view](#view) to a project.
+
+<a name="paddcanvas" href="#paddcanvas">:link:</a> _project.**addCanvas**(canvas)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L59 "Source")
 
 Adds a [canvas](#canvas) to a project. 
 
-<a name="paddjump" href="#addjump">:link:</a> _project.**addJump**(jump)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L74 "Source")
+<a name="paddjump" href="#addjump">:link:</a> _project.**addJump**(jump)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L77 "Source")
 
 Adds a [jump](#jump) to a project. 
 
-<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L200 "Source")
+<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L203 "Source")
 
 Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file. 
 
-<a name="psetintial" href="#psetinitial">:link:</a> _project.**setInitialStates**(initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L145 "Source")
+<a name="psetintial" href="#psetinitial">:link:</a> _project.**setInitialStates**(view, initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L148 "Source")
 
-Sets the initial states of a project, including an initial canvas (`initial_canvas`) to show when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the initial viewport, and an array (`initial_predicates`) of predicates to filter the [transform](#transform) of the [layers](#layer) on the initial canvas. This predicate (optional) should be specified as a JS object representing a binary AND/OR/EQ expression tree. Consider the following example. 
+Sets the initial states of a view, including an initial canvas (`initial_canvas`) to show in the view when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the view, and an array (`initial_predicates`) of predicates to filter the [transform](#transform) of the [layers](#layer) on the initial canvas. This predicate (optional) should be specified as a JS object representing a binary AND/OR/EQ expression tree. Consider the following example. 
 ```js
-p.setInitialStates(employeeCanvas, 300, 400, {"==" : ["age", 30]});
+p.setInitialStates(leftView, employeeCanvas, 300, 400, {"==" : ["age", 30]});
 ```
-This enables the visualization user to first see a canvas showing employees with age 30. The canvas coordinates of the top lefthand corner of the viewport is at (300, 400). Kyrix compiler will prompt error if this describe a viewport that is (partially) outside the initial canvas. 
+This enables the visualization user to first see in the `leftView` a canvas showing employees with age 30. The canvas coordinates of the top lefthand corner of the viewport is at (300, 400). Kyrix compiler will prompt error if this describe a viewport that is (partially) outside the initial canvas. 
 
-<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L129 "Source")
+<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L132 "Source")
 
 Specifies rendering parameters that can be accessed by rendering functions, transform functions, etc. `rendering_params` should be a JS object mapping names of parameters to things like int, string or functions. Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L1). 
 
+## View
+<a name="vconstructor" href="#vconstructor">:link:</a> _**View**(id, minx, miny, width, height)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/View.js#L10 "Source")
+
+Constructs a view object. `id` is the identifier of this view. Two views cannot have the same id. `minx` and `miny` (non negative integers) define the top left-hand corner location of this view on a "view coordinate system". `width` and `height` determine the size of this view. 
 
 ## Canvas
 <a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
