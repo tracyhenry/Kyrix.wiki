@@ -11,11 +11,16 @@ One great thing about Kyrix is the declarative model it provides. Declarative de
 
 # Declarative Model
 <p align="center">
-<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/model.png" width = "500"/>
+<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/model.png" width = "800"/>
 </p>
 Kyrix declarative model has a concise set of abstractions, as shown in the figure above. The most important notion is a canvas, which can be considered as a "zoom level". Canvases are connected by jumps, which enable zooming in/out between canvases. 
 
 A canvas is composed of one or more overlaid layers, which can be though of as layers in PhotoShop. Each layer is associated with a SQL query, the result of which is passed in the rendering function and placement function of this layer.  
+
+A Kyrix visualization has one or more views. A view is effectively a "window" through which you can see canvases. Different views can be linked with some type of coordination, which is also defined using the "jump" notion. 
+
+### Views
+A view is defined by its size and location on the screen. Optionally, you can specify what canvas to show in the view when the application is first loaded. 
 
 ### Canvas and Layers
 When specifying a canvas, you need to [indicate its width and height](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#cconstructor). This sets up a shared rectangular coordinate system for its layers. The top left-hand corner of the canvas is (0, 0), while the bottom right-hand corner of the canvas is (_w_, _h_). For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension.
@@ -37,15 +42,15 @@ A jump can be simply constructed by a source canvas and a destination canvas. It
 
 # An example
 <p align="center">
-<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/nba_demo.gif" width = "500"/>
+<img src="https://github.com/tracyhenry/Kyrix/blob/master/img/nba_cmv.gif" width = "900"/>
 </p>
 
-This example has a couple canvases connected by semantic zooms. 
+This example has two views with `coordinated selection`, and a couple canvases connected by semantic zooms. 
 
 ### Four files
 For this basketball app, we write the spec in four files:
 
-* [`nba.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js): this file has definitions of projects, canvases, layers and jumps. 
+* [`nba.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js): this file has definitions of projects, views, canvases, layers and jumps. 
 * [`transforms.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js): this file defines all data transform objects. 
 * [`renderers.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js): rendering functions of all layers are in this file. 
 * [`placements.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js): this file has all placement functions defined. 
