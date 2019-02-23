@@ -80,7 +80,7 @@ Constructs a layer object. `transform` is a transform object, which is used as t
 
 Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a JS object with four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. To specify bounding boxes that span the entire canvas, a shortcut is to specify any of the fields as `full`. Some examples are [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js). 
 
-<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRendering**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L46 "Source")
+<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRenderingFunc**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Layer.js#L46 "Source")
 
 Associates a rendering function with a layer. This rendering function is passed in the following:
 - an HTML SVG element where the SVG visualizations are drawn. 
