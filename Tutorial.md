@@ -45,7 +45,7 @@ A jump can be simply constructed by a source canvas and a destination canvas. It
 <img src="https://github.com/tracyhenry/Kyrix/blob/master/img/nba_cmv.gif" width = "900"/>
 </p>
 
-This example has two views with `coordinated selection`, and a couple canvases connected by semantic zooms. 
+This example has two views with coordinated `loading` and `selection`, and a couple canvases connected by semantic zooms. 
 
 ### Four files
 For this basketball app, we write the spec in four files:
