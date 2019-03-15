@@ -5,7 +5,7 @@ This tutorial serves as quick intro of Kyrix's architecture and declarative mode
 <img src="https://github.com/tracyhenry/Kyrix/blob/master/img/architecture.png" width = "500"/>
 </p>
 
-Kyrix employs a simple client-server architecture. As a visualization developer, you will write a Kyrix specification in Javascript. [Kyrix compiler](https://github.com/tracyhenry/Kyrix/tree/master/compiler) compiles the spec you write and prompts errors if any. The spec is saved in the database and passed to the [backend server](https://github.com/tracyhenry/Kyrix/tree/master/tile-server), which then precomputes necessary database indexes offline to ensure interactive response to online user interactions. The [frontend](https://github.com/tracyhenry/Kyrix/tree/master/front-end) is in charge of listening to user interactions, firing data fetching request to fetch data from the backend, and rendering the visualizations. 
+Kyrix employs a simple client-server architecture. As a visualization developer, you will write a Kyrix specification in Javascript. [Kyrix compiler](https://github.com/tracyhenry/Kyrix/tree/master/compiler) compiles the spec you write and prompts errors if any. The spec is saved in the database and passed to the [backend server](https://github.com/tracyhenry/Kyrix/tree/master/back-end), which then precomputes necessary database indexes offline to ensure interactive response to online user interactions. The [frontend](https://github.com/tracyhenry/Kyrix/tree/master/front-end) is in charge of listening to user interactions, firing data fetching request to fetch data from the backend, and rendering the visualizations. 
 
 One great thing about Kyrix is the declarative model it provides. Declarative design hides from you complex execution details such as frontend rendering and backend data fetching logic, and allows you to stay focused on designing your application. We describe this declarative model in the following. 
 
@@ -68,9 +68,9 @@ Keeping the backend running is recommended while you are writing a Kyrix app. To
 In the directory of your app (which has above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
 
 ### Avoiding re-computing
-Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/tile-server/src/main/java/server/ProjectRequestHandler.java#L72) to decide if the difference between your new spec and the previous one requires recomputing the DB index. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
+Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L72) to decide if the difference between your new spec and the previous one requires recomputing the DB index. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
-For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To manually avoid triggering recomputation, add a `return` statement [here](https://github.com/tracyhenry/Kyrix/blob/master/tile-server/src/main/java/index/Indexer.java#L55). 
+For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To manually avoid triggering recomputation, add a `return` statement [here](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/index/Indexer.java#L55). 
 
 ### Forcing recomputation
 Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. Right now, you need to compile the project while the backend is shutdown, then restart the backend. 
