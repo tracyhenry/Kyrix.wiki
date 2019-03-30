@@ -15,11 +15,11 @@ If you change package.json, then run `npm install` i.e. `docker exec -w /kyrix/c
 Otherwise, if you change the compiler code (Node.JS JavaScript), simply re-run the spec compiler on your dataset(s) with `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js` (where nba.js is your spec)
 
 
-## tile server changes
+## Backend changes
 
-If you change the tile server code (Java), then run `mvn compile` and restart the server with `mvn  exec:java -Dexec.mainClass="main.Main"`. From outside docker: `docker exec -w /kyrix/tile-server -it kyrix_kyrix_1 mvn compile` and `docker exec -w /kyrix/tile-server -it kyrix_kyrix_1 sh -c "killall /usr/bin/java; mvn  exec:java -Dexec.mainClass=\"main.Main\""`
+If you change the backend code (Java), then run `mvn compile` and restart the server with `mvn  exec:java -Dexec.mainClass="main.Main"`. From outside docker: `docker exec -w /kyrix/back-end -it kyrix_kyrix_1 mvn compile` and `docker exec -w /kyrix/back-end -it kyrix_kyrix_1 sh -c "killall /usr/bin/java; mvn  exec:java -Dexec.mainClass=\"main.Main\""`
 
-If you change any indexing-related parameters in [Config.java](https://github.com/tracyhenry/Kyrix/blob/master/tile-server/src/main/java/main/Config.java), e.g., `tileW,tileH` or `indexingScheme`, you should force a recomputation by re-running the spec compiler: `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js` (where nba.js is your spec) with the server shutdown.
+If you change any indexing-related parameters in [Config.java](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/main/Config.java), e.g., `tileW,tileH` or `indexingScheme`, you should force a recomputation by re-running the spec compiler: `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js` (where nba.js is your spec) with the server shutdown.
 
 TODO: should enable an easy way to trigger recomputation
 
