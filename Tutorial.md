@@ -15,7 +15,7 @@ One great thing about Kyrix is the declarative model it provides. Declarative de
 </p>
 Kyrix declarative model has a concise set of abstractions, as shown in the figure above. The most important notion is a canvas, which can be considered as a "zoom level". Canvases are connected by jumps, which enable zooming in/out between canvases. 
 
-A canvas is composed of one or more overlaid layers, which can be though of as layers in PhotoShop. Each layer is associated with a SQL query, the result of which is passed in the rendering function and placement function of this layer.  
+A canvas is composed of one or more overlaid layers, which can be thought of as layers in PhotoShop. Each layer is associated with a SQL query, the result of which is passed in the rendering function and placement function of this layer.  
 
 A Kyrix visualization has one or more views. A view is effectively a "window" through which you can see canvases. Different views can be linked with some type of coordination, which is also defined using the "jump" notion. 
 
