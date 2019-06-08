@@ -59,10 +59,13 @@ Examples in the [example folder](https://github.com/tracyhenry/Kyrix/tree/master
 
 For detailed information on the APIs, see our [API manual](https://github.com/tracyhenry/Kyrix/wiki/API-Reference). 
 
+# Loading Data into Docker Container
+coming soon......!
+
 # Typical Workflow to Create a Kyrix App
 
 ### Starting the backend
-Keeping the backend running is recommended while you are writing a Kyrix app. To start the backend server, go to `tile-server`, run `mvn compile` then `mvn exec:java -Dexec.mainClass="main.Main"`.
+Keeping the backend running is recommended while you are writing a Kyrix app. To start the backend server, go to `back-end`, run `mvn compile` then `mvn exec:java -Dexec.mainClass="main.Main"`.
 
 ### Compiling your specifications
 In the directory of your app (which has above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
