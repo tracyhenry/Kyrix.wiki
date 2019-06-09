@@ -89,24 +89,31 @@ Note that this script has no type inference and every column is typed `TEXT`. To
 
 # Typical Workflow to Create a Kyrix App
 
-### Starting the backend
-Keeping the backend running is recommended while you are writing a Kyrix app. To start the backend server, go to `back-end`, run `mvn compile` then `mvn exec:java -Dexec.mainClass="main.Main"`.
+### Developing Using Docker
+We recommend using our docker images to avoid running into weird errors with manual installation. Note that using docker doesn't mean you have to develop inside the container. You can still write Kyrix specifications outside the kyrix container (`kyrix_kyrix_1`), and send them into the container through the following: 
+* In the directory of your app (which has above-mentioned four files), run `node app.js`;
+* Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will connect with the container using a REST request, save the specifications in the database container and send them to the backend. 
 
-### Compiling your specifications
-In the directory of your app (which has above-mentioned four files), run `node app.js`. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will save the specification in the database and send it to the backend. 
+To move beyond the NBA app, you need to change the first line of the config file (in the root directory) to the name of your app (defined in `new Project(...)`). You then need to restart the backend server by running the following:
+```
+> docker exec -it kyrix_kyrix_1 /bin/sh
+> pkill -f java
+> cd back-end/
+> mvn compile && mvn exec:java -Dexec.mainClass="main.Main"
+```
+In the ideal case, you shouldn't need to restart the server. We are working on fixing it ([#65](/tracyhenry/kyrix/issues/65)). 
+
+### Debugging 
+Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages. 
+
+A good iterative way to debug frontend errors is to keep the backend server running, compile the project every time you modify the rendering function and then refresh the browser. Note that modifying a rendering function will not trigger a recomputation of indexing. Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
+
+Backend errors are trickier to debug right now. Backend server will stop working if there are errors either during indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the backend following the steps mentioned above. 
 
 ### Avoiding re-computing
-Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L75) to decide if the difference between your new spec and the previous one requires recomputing the DB index. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
+Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L75) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
-For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To manually avoid triggering recomputation, add a `return` statement [here](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/index/Indexer.java#L55). 
+For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To manually avoid triggering recomputation, add a `return` statement [here](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/index/Indexer.java#L55). You can either 1) do it inside the container then restart the server, or 2) do it outside container then run `docker-compose build`. 
 
 ### Forcing recomputation
 Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. Right now, you need to compile the project while the backend is shutdown, then restart the backend. 
-
-### Testing rendering functions
-A good iterative way to debug the rendering function is to keep the backend server running, compile the project every time you modify the rendering function and then refresh the browser. Note that modifying a rendering function will not trigger a recomputation. 
-
-Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
-
-### Using Docker
-To develop inside the docker container, simply use `docker-exec`. For example, to compile a spec in a certain directory, run `docker exec -w /kyrix/compiler/examples/nba -it kyrix_kyrix_1 node nba.js`. 
