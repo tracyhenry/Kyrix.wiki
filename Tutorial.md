@@ -68,7 +68,7 @@ After you start the docker containers, you will see a working NBA app. To move b
 
 Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postgres database name and table name where you data is loaded to, as well as the delimiter of your csv file. Without OPTIONS, both database name and table name will default to the name of your csv file. Make sure that your CSV file contains proper header names. An example:
 ```
-./docker-scripts/load-csv.sh nba_celtics.csv --dbname nba --table celtics --delimiter "\t"
+./docker-scripts/load-csv.sh nba_celtics.csv --dbname nba --tablename celtics --delimiter "\t"
 ```
 will load the data in `nba_celtics.csv` (which uses tab as delimiter) into table `celtics` in the database `nba`. 
 
