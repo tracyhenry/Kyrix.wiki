@@ -116,4 +116,4 @@ Every time you run `node app.js`, the backend uses a [simple strategy](https://g
 For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To manually avoid triggering recomputation, add a `return` statement [here](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/index/Indexer.java#L55). You can either 1) do it inside the container then restart the server, or 2) do it outside container then run `docker-compose build`. 
 
 ### Forcing recomputation
-Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. Right now, you need to compile the project while the backend is shutdown, then restart the backend. 
+Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `FORCE=1 app.js`. 
