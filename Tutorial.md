@@ -113,7 +113,6 @@ Backend errors are trickier to debug right now. Backend server will stop working
 ### Avoiding re-computing
 Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L75) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
-For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To manually avoid triggering recomputation, add a `return` statement [here](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/index/Indexer.java#L55). You can either 1) do it inside the container then restart the server, or 2) do it outside container then run `docker-compose build`. 
-
+For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To skip recomputation, run `node app.js -s`. 
 ### Forcing recomputation
-Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `FORCE=1 app.js`. 
+Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `node app.js -f`. 
