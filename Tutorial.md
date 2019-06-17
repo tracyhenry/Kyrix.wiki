@@ -72,7 +72,7 @@ Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postg
 ```
 will load the data in `nba_celtics.csv` (which uses tab as delimiter) into table `celtics` in the database `nba`. 
 
-It is often useful to connect to the Postgres instance to see what's actually being loaded. To do so, run the following command to start an interactive Psql shell:
+It is often useful to connect to the Postgres instance to see what's actually being loaded. To do so, run the following command to start an interactive Psql shell in container `kyrix_db_1` (see [here](https://github.com/tracyhenry/Kyrix/wiki/Docker-Config-Details) for more details of Kyrix docker configs):
 ```
 > docker exec -it kyrix_db_1 /bin/sh                          # a shell session into the db container
 > psql postgresql://postgres:kyrixftw@localhost/postgres      # log into the postgres instance
