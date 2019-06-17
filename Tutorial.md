@@ -94,7 +94,7 @@ We recommend using our docker images to avoid running into weird errors with man
 * In the directory of your app (which has above-mentioned four files), run `node app.js`;
 * Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will connect with the container using a REST request, save the specifications in the database container and send them to the backend. 
 
-When you first start Kyrix's docker container, the backend server is by default serving the example NBA application. After you run other apps (by running `node app.js`), the backend server will start serving your app. 
+When you first start Kyrix's docker container, the backend server is by default serving the example NBA application. After you run `node app.js`, the backend server will start serving your app. 
 
 ### Debugging 
 Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages. 
