@@ -66,7 +66,7 @@ After you start the docker containers, you will see a working NBA app. To move b
 ./docker-scripts/load-csv.sh CSV_FILE [OPTIONS]
 ```
 
-Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postgres database name and table name where you data is loaded to, as well as the delimiter of your csv file. Without OPTIONS, both database name and table name will default to the name of your csv file. Make sure that your CSV file contains proper header names. An example:
+Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postgres database name and table name where you data is loaded to, as well as the delimiter of your csv file. Without OPTIONS, both database name and table name will default to the name of your csv file. Make sure that your CSV file contains proper header names that are [good for Postgres](http://etutorials.org/SQL/Postgresql/Part+I+General+PostgreSQL+Use/Chapter+3.+PostgreSQL+SQL+Syntax+and+Use/PostgreSQL+Naming+Rules/). An example:
 ```
 ./docker-scripts/load-csv.sh nba_celtics.csv --dbname nba --tablename celtics --delimiter "\t"
 ```
@@ -89,23 +89,40 @@ Note that this script has no type inference and every column is typed `TEXT`. To
 
 # Typical Workflow to Create a Kyrix App
 
-### Developing Using Docker
-We recommend using our docker images to avoid running into weird errors with manual installation. Note that using docker doesn't mean you have to develop inside the container. You can still write Kyrix specifications outside the kyrix container (`kyrix_kyrix_1`), and send them into the container through the following: 
-* In the directory of your app (which has above-mentioned four files), run `node app.js`;
-* Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will connect with the container using a REST request, save the specifications in the database container and send them to the backend. 
+### Developing locally with Docker containers running
+We recommend using our docker images to start a kyrix backend to avoid running into weird errors with manual installation. However, we do not recommend developing kyrix applications inside the containers. 
 
-When you first start Kyrix's docker container, the backend server is by default serving the example NBA application. After you run `node app.js`, the backend server will start serving your app. 
+You can write Kyrix specifications locally outside docker containers, and send them into the container by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix container (`kyrix_kyrix_1`)which will then save the specifications in the database container (`kyrix_db_1`). Note that this method assumes you have [NodeJS](https://nodejs.org/en/) installed locally.  
+
+When you first start the containers, the kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you run `node app.js`, the backend will start serving your app. 
+
+To see your app, simply go to localhost:8000. 
 
 ### Debugging 
-Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages. 
+Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages after running `node app.js`.
 
-A good iterative way to debug frontend errors is to keep the backend server running, compile the project every time you modify the rendering function and then refresh the browser. Note that modifying a rendering function will not trigger a recomputation of indexing. Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
+Frontend errors are typically notified by your browser's console. A good iterative way to debug them is to keep the kyrix backend running, compile the project every time you modify the rendering function and then refresh the browser. Note that only modifying a rendering function will not trigger a recomputation of indexes. Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
 
-Backend errors are trickier to debug right now. Backend server will stop working if there are errors either during indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker container. 
+Backend errors are trickier to debug right now. Backend server will stop working if there are errors during either indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker containers. 
 
-### Avoiding re-computing
+### Skipping reindexing
 Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L75) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
 For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To skip recomputation, run `node app.js -s`. 
-### Forcing recomputation
+
+### Forcing reindexing
 Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `node app.js -f`. 
+
+# A List of Useful Commands
+
+|                                           Command                                           |                                                                                         Description                                                                                         |
+|:-------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|                                     `docker-compose up`                                     |                                                                   Start Kyrix docker containers, run under root directory.                                                                  |
+|                                        `node app.js`                                        | Compile your app and send it to the Kyrix backend if there is no error. The Kyrix backend will compare the current specification with the previous one to decide if re-indexing is needed.  |
+|                                       `node app.js -s`                                      |                                      Compile your app and send it to the Kyrix backend if there is no error. The Kyrix backend will skip re-indexing.                                       |
+|                                       `node app.js -f`                                      |                                      Compile your app and send it to the Kyrix backend if there is no error. The Kyrix backend will force re-indexing.                                      |
+|                                    `docker-compose build`                                   |                         Rebuild docker containers. Run every time there are changes to Kyrix code (e.g. a git pull to fetch latest code). Run under root directory.                         |
+|                           `docker exec -it kyrix_kyrix_1 /bin/sh`                           |                                                                        Get a shell into the Kyrix backend container.                                                                        |
+|                             `docker exec -it kyrix_db_1 /bin/sh`                            |                                                                         Get a shell into the Postgres DB container.                                                                         |
+|                   `psql postgresql://postgres:kyrixftw@localhost/postgres`                  |                                                                           Get a shell into the Postgres instance.                                                                           |
+| `docker container stop $(docker container ls -a -q) && docker system prune -a -f --volumes` |                                                                              Clear every docker-related thing.                                                                              |
