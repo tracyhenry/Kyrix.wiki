@@ -94,21 +94,14 @@ We recommend using our docker images to avoid running into weird errors with man
 * In the directory of your app (which has above-mentioned four files), run `node app.js`;
 * Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will connect with the container using a REST request, save the specifications in the database container and send them to the backend. 
 
-To move beyond the NBA app, you need to change the first line of the config file (in the root directory) to the name of your app (defined in `new Project(...)`). You then need to restart the backend server by running the following:
-```
-> docker exec -it kyrix_kyrix_1 /bin/sh
-> pkill -f java
-> cd back-end/
-> mvn compile && mvn exec:java -Dexec.mainClass="main.Main"
-```
-In the ideal case, you shouldn't need to restart the server. We are working on fixing it ([#65](/tracyhenry/kyrix/issues/65)). 
+When you first start Kyrix's docker container, the backend server is by default serving the example NBA application. After you run other apps (by running `node app.js`), the backend server will start serving your app. 
 
 ### Debugging 
 Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages. 
 
 A good iterative way to debug frontend errors is to keep the backend server running, compile the project every time you modify the rendering function and then refresh the browser. Note that modifying a rendering function will not trigger a recomputation of indexing. Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
 
-Backend errors are trickier to debug right now. Backend server will stop working if there are errors either during indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the backend following the steps mentioned above. 
+Backend errors are trickier to debug right now. Backend server will stop working if there are errors either during indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker container. 
 
 ### Avoiding re-computing
 Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L75) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
