@@ -113,8 +113,7 @@ For large datasets, recomputation can take a fair amount of time. We are working
 ### Forcing reindexing
 Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `node app.js -f`. 
 
-# A List of Useful Commands
-
+# A List of Commonly Used Commands
 |                                           Command                                           |                                                                                         Description                                                                                         |
 |:-------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 |                                     `docker-compose up`                                     |                                                                   Start Kyrix docker containers, run under root directory.                                                                  |
@@ -124,5 +123,5 @@ Note that Kyrix is (currently) unable to detect changes in the database. So if t
 |                                    `docker-compose build`                                   |                         Rebuild docker containers. Run every time there are changes to Kyrix code (e.g. a git pull to fetch latest code). Run under root directory.                         |
 |                           `docker exec -it kyrix_kyrix_1 /bin/sh`                           |                                                                        Get a shell into the Kyrix backend container.                                                                        |
 |                             `docker exec -it kyrix_db_1 /bin/sh`                            |                                                                         Get a shell into the Postgres DB container.                                                                         |
-|                   `psql postgresql://postgres:kyrixftw@localhost/postgres`                  |                                                                           Get a shell into the Postgres instance. Run inside the Postgres DB container shell.                                                                            |
+|                   `docker exec -it kyrix_db_1 /bin/sh -c "psql postgresql://postgres:kyrixftw@localhost/postgres"`                  |                                                                           Get a shell into the Postgres instance.                                                                           |
 | `docker container stop $(docker container ls -a -q) && docker system prune -a -f --volumes` |                                                                              Clear every docker-related thing.                                                                              |
