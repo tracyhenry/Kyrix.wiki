@@ -50,7 +50,7 @@ This example has two views with coordinated `loading` and `selection`, and a cou
 ### Four files
 For this basketball app, we write the spec in four files:
 
-* [`nba.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js): this file has definitions of projects, views, canvases, layers and jumps. 
+* [`nba_cmv.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba_cmv/nba_cmv.js): this file has definitions of projects, views, canvases, layers and jumps. 
 * [`transforms.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js): this file defines all data transform objects. 
 * [`renderers.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js): rendering functions of all layers are in this file. 
 * [`placements.js`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/placements.js): this file has all placement functions defined. 
