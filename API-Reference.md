@@ -55,9 +55,14 @@ Adds axes to the canvas. Note that this is for creating axes that will be dynami
 
 `axes` is a JS function that is passed in an object containing some useful info (including canvas width&height, current viewport width&height, current predicates that filter the data of the canvas, rendering parameters, see [here](https://github.com/tracyhenry/Kyrix/blob/master/front-end/js/globalVar.js#L38) for exact naming), and returns an array of axis objects. 
 
-An axis object is a JS object containing four fields: `dim` indicates the dimension (either `x` or `y`); `axis` is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis; `scale` is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) for specifying mapping from axes domain to visual range; `translate`: amount of translation of the axis relative to the top lefthand corner of the viewport. 
+An axis object is a JS object containing a couple fields: 
+* `dim`, required, indicates the dimension (either `x` or `y`); 
+* `axis`, required, is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis;
+* `scale`, required, is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) for specifying mapping from axes domain to the "visual range", which is defined in the entire canvas space, e.g., `[0, args.canvasW/args.canvasH]`. 
+* `translate`, required, is the amount of translation of the axis relative to the top lefthand corner of the viewport;
+* `styling`, optional, is a custom function that styles axes elements. It's passed in a <g> where the axis is drawn. 
 
-Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/mgh/compiler/examples/mgh/renderers.js#L18). 
+Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/dots-uniform/renderers.js#L13). 
 
 ## Transform
 <a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L10 "Source")
