@@ -43,7 +43,7 @@ Constructs a view object. `id` is the identifier of this view. Two views cannot 
 ## Canvas
 <a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
-Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified as a SQL query (`w_string` and `h_string`) to the database. See an example [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L49). 
+Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified as a SQL query (`w_string` and `h_string`) to the database. For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension. See an example [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L49). 
 
 <a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L46 "Source")
 
