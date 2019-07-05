@@ -5,7 +5,7 @@ Kyrix offers a concise set of declarative primitives for creating scalable visua
 
 Constructs a project object, which holds all information about an application. Details on the arguments:
 * `name`: the name of the project
-* `config_file`: path to the [config file](https://github.com/tracyhenry/Kyrix/blob/master/INSTALL.md#setup-kyrix). The config file in the docker image is directly in the Kyrix folder. 
+* `config_file`: path to the [config file](https://github.com/tracyhenry/Kyrix/wiki/Installation-Details#setup-kyrix). The config file in the docker image is directly in the Kyrix folder. 
 
 <a name="paddview" href="#paddview">:link:</a> _project.**addView**(view)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/index.js#L42 "Source")
 
@@ -43,7 +43,7 @@ Constructs a view object. `id` is the identifier of this view. Two views cannot 
 ## Canvas
 <a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L8 "Source")
 
-Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified as a SQL query (`w_string` and `h_string`) to the database. For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension. See an example [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L49). 
+Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified as a SQL query (`w_string` and `h_string`) to the database. For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension. See an example [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/nba.js#L52). 
 
 <a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Canvas.js#L46 "Source")
 
@@ -62,7 +62,7 @@ An axis object is a JS object containing a couple fields:
 * `translate`, required, is the amount of translation of the axis relative to the top lefthand corner of the viewport;
 * `styling`, optional, is a custom function that styles axes elements. It's passed in a <g> where the axis is drawn. 
 
-Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/dots-uniform/renderers.js#L13). 
+Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/dots-uniform/renderers.js#L17). 
 
 ## Transform
 <a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Transform.js#L10 "Source")
@@ -70,7 +70,7 @@ Axes will be rendered in the order they are in the returned array. An example is
 Constructs a transform object. Details on the arguments:
 * `query`: the SQL query to fetch raw data;
 * `db`: the DB name that `query` is run in. 
-* `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L5). This function can be specified as an empty string, which indicates that raw query results do not need to be "cooked" in anyway. 
+* `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/transforms.js#L6). This function can be specified as an empty string, which indicates that raw query results do not need to be "cooked" in anyway. 
 * `schema`: an array of strings representing the names of the fields of the transformed records. If `transform_func` is an empty string, this array can be an empty array. The names will then be inferred from the SQL query result metadata. 
 * `separable`: a boolean representing whether `tranform_func` takes as input one row (separable) or all rows (non-separable) in the SQL query result. Right now the system only supports separable cases, so this argument has no effect. 
 
@@ -93,10 +93,10 @@ Associates a rendering function with a layer. This rendering function is passed 
 - a JS object containing some useful info. In addition to everything [here](https://github.com/tracyhenry/Kyrix/blob/master/front-end/js/globalVar.js#L38), there are also `viewportX` and `viewportY`, which are the current viewport coordinates (top left-hand corner). 
 
 This rendering function should create SVG elements based on data rows, and does not return anything. There are several constraints on what this function should do:
-* It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L58);
+* It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L25);
 * It should use D3's data joins to bind data to visual elements. This is used later by the frontend to perform data-driven zooms. Note that the data bound to visual elements should be from the original input argument, you should not modify them in any way.
 
-An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L57). 
+An example is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba/renderers.js#L24). 
 
 ## Jump
 <a name="jconstructor" href="#jconstructor">:link:</a> _**Jump**(sourceCanvas, destCanvas, type, optional_args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/Jump.js#L8 "Source")
@@ -117,4 +117,4 @@ More specifically, `optional_args` is a JS object containing several data-driven
 * `name`: returns the name of this jump. This name is shown in the popover menu after the visualization user clicks on a visual object. This argument if optional: the default name for a jump is the ID of `destCanvas`. 
 * `sourceView` and `destView`: two view objects used to indicate that view coordination only happens when `sourceCanvas` is in `sourceView` and `destCanvas` is in `destView`. 
 
-Some examples can be found [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba_cmv/nba_cmv.js#L93 "Source").
+Some examples can be found [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/nba_cmv/nba_cmv.js#L99 "Source").
