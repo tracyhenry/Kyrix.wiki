@@ -106,7 +106,7 @@ Frontend errors are typically notified by your browser's console. A good iterati
 Backend errors are trickier to debug right now. Backend server will stop working if there are errors during either indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker containers. 
 
 ### Skipping reindexing
-Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L75) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
+Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L103) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
 For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To skip recomputation, run `node app.js -s`. 
 
