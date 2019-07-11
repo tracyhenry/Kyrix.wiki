@@ -1,5 +1,7 @@
 ### Adding pre-commit hooks
-Before implementing any changes, you need to add pre-commit hooks we provide to check code styles. Under the git root directory, run `ln -s -f ../../docker-scripts/pre-commit .git/hooks/pre-commit`. After this, an automated script will check the code styles of your changes every time you make a commit. 
+Before implementing any changes, you need to add pre-commit hooks we provide to check code styles. Under the git root directory, run `ln -s -f ../../docker-scripts/pre-commit .git/hooks/pre-commit`. Note that you need to have `npm` and `java` installed. 
+
+After this, an automated script will check the code styles of your changes every time you make a commit. 
 
 ### Implementing a Change
 1. Make sure you're on the master branch.
