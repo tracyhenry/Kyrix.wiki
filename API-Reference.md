@@ -37,7 +37,7 @@ Specifies rendering parameters that can be accessed by rendering functions, tran
 
 <a name="paddstyles" href="#paddstyles">:link:</a> _project.**addStyles**(css_filepath)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L357 "Source")
 
-Specifies seperate CSS file for the project. Note that this works when correct selector properties(classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/nba.js#L214). 
+Specifies seperate CSS file for the project. Note that this works when correct selector properties (classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/nba.js#L214). 
 
 
 
