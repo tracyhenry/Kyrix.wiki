@@ -92,7 +92,7 @@ Note that this script has no type inference and every column is typed `TEXT`. To
 ### Developing locally with Docker containers running
 We recommend using our docker images to start a kyrix backend to avoid running into weird errors with manual installation. However, we do not recommend developing kyrix applications inside the containers. 
 
-You can write Kyrix specifications locally outside docker containers, and send them into the container by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix container (`kyrix_kyrix_1`) which will then save the specifications in the database container (`kyrix_db_1`). Note that this method assumes you have [NodeJS](https://nodejs.org/en/) installed locally.  
+You can write Kyrix specifications locally outside docker containers, and send them into the container by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix container (`kyrix_kyrix_1`) which will then save the specifications in the database container (`kyrix_db_1`). Note that this method assumes you have [NodeJS](https://nodejs.org/en/) installed locally, and renamed `config.txt.example` in the root folder to `config.txt`. 
 
 When you first start the containers, the kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you run `node app.js`, the backend will start serving your app. 
 
@@ -106,7 +106,7 @@ Frontend errors are typically notified by your browser's console. A good iterati
 Backend errors are trickier to debug right now. Backend server will stop working if there are errors during either indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker containers. 
 
 ### Skipping reindexing
-Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/master/back-end/src/main/java/server/ProjectRequestHandler.java#L103) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
+Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/back-end/src/main/java/server/ProjectRequestHandler.java#L103) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
 For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To skip recomputation, run `node app.js -s`. 
 
