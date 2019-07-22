@@ -60,8 +60,9 @@ Examples in the [example folder](https://github.com/tracyhenry/Kyrix/tree/master
 For detailed information on the APIs, see our [API manual](https://github.com/tracyhenry/Kyrix/wiki/API-Reference). 
 
 # Loading Data into Docker Container
-After you start the docker containers, you will see a working NBA app. To move beyond this app, you need to load custom data into the Postgres container (`kyrix_db_1`). We provide a useful script that lets you load a csv file using one command:
+After you start the docker containers, you will see a working NBA app. To move beyond this app, you need to load custom data into the Postgres container (`kyrix_db_1`). We provide useful scripts that let you load either a csv file or a Postgres SQL dump using one command. 
 
+### Loading CSV
 ```
 ./docker-scripts/load-csv.sh CSV_FILE [OPTIONS]
 ```
@@ -72,6 +73,21 @@ Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postg
 ```
 will load the data in `nba_celtics.csv` (which uses tab as delimiter) into table `celtics` in the database `nba`. 
 
+Note that this script has no type inference and every column is typed `TEXT`. To do more sophisticated csv loading, consider the following strategy:
+* copy your csv file into docker container using [docker cp](https://docs.docker.com/engine/reference/commandline/cp/);
+* create your database tables manually by connecting to the Postgres instance as above;
+* inside `kyrix_db_1`, load your csv using [Postgres COPY](https://www.postgresql.org/docs/10/sql-copy.html). 
+
+### Loading SQL Dump
+```
+./docker-scripts/load-sql.sh SQL_DUMP_FILE [OPTIONS]
+```
+Here, SQL_DUMP_FILE is the name of a Postgres sql dump file. OPTIONS allow you to specify the Postgres database name. Without OPTIONS, the database name will default to the name of your sql dump file. An example:
+```
+./docker-scripts/load-sql.sh forest_dump.sql --dbname forest
+```
+
+### Inspect what's loaded
 It is often useful to connect to the Postgres instance to see what's actually being loaded. To do so, run the following command to start an interactive Psql shell in container `kyrix_db_1` (see [here](https://github.com/tracyhenry/Kyrix/wiki/Docker-Config-Details) for more details of Kyrix docker configs):
 ```
 > docker exec -it kyrix_db_1 /bin/sh                          # a shell session into the db container
@@ -82,10 +98,8 @@ It is often useful to connect to the Postgres instance to see what's actually be
 > \d tablename                                                # see the schema of a table
 > select * from tablename;                                    # see what's in a table
 ```
-Note that this script has no type inference and every column is typed `TEXT`. To do more sophisticated data loading, consider the following strategy:
-* copy your csv file into docker container using [docker cp](https://docs.docker.com/engine/reference/commandline/cp/);
-* create your database tables manually by connecting to the Postgres instance as above;
-* inside `kyrix_db_1`, load your csv using [Postgres COPY](https://www.postgresql.org/docs/10/sql-copy.html). 
+
+
 
 # Typical Workflow to Create a Kyrix App
 
