@@ -23,7 +23,7 @@ Adds a [jump](#jump) to a project.
 
 Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file. 
 
-<a name="psetintial" href="#psetinitial">:link:</a> _project.**setInitialStates**(view, initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L372 "Source")
+<a name="psetinitial" href="#psetinitial">:link:</a> _project.**setInitialStates**(view, initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L372 "Source")
 
 Sets the initial states of a view, including an initial canvas (`initial_canvas`) to show in the view when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the view, and a predicate object (`initial_predicates`) used to filter the [transform](#transform) of the [layers](#layer) on the initial canvas. This predicate (optional) should be specified as a JS object mapping layers to binary AND/OR/EQ expression trees. Consider the following example. 
 ```js
