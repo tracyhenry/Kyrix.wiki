@@ -106,7 +106,7 @@ It is often useful to connect to the Postgres instance to see what's actually be
 ### Developing locally with Docker containers running
 We recommend using our docker images to start a kyrix backend to avoid running into weird errors with manual installation. 
 
-You can write Kyrix specifications inside docker containers, and compile them by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix back-end which will then save the specifications in the database container (`kyrix_db_1`). 
+You can write Kyrix specifications inside the kyrix container (`docker exec -it kyrix_kyrix_1 /bin/sh`), and compile them by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix back-end which will then save the specifications in the database container (`kyrix_db_1`). 
 <!--
 If you don't feel like writing code in a VM, you can develop locally as the following. First, get [NodeJS](https://nodejs.org/en/) installed locally, rename `config.txt.example` in the root folder to `config.txt`, and then run `npm install` under `compiler/`. Then you can run `node app.js` locally. Our compiler will send your project specification into the docker container using a REST request. 
 -->
