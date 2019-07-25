@@ -104,13 +104,13 @@ It is often useful to connect to the Postgres instance to see what's actually be
 # Typical Workflow to Create a Kyrix App
 
 ### Developing locally with Docker containers running
-We recommend using our docker images to start a kyrix backend to avoid running into weird errors with manual installation. However, we do not recommend developing kyrix applications inside the containers. 
+We recommend using our docker images to start a kyrix backend to avoid running into weird errors with manual installation. 
 
-You can write Kyrix specifications locally outside docker containers, and send them into the container by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix container (`kyrix_kyrix_1`) which will then save the specifications in the database container (`kyrix_db_1`). Note that this method assumes you have [NodeJS](https://nodejs.org/en/) installed locally, and renamed `config.txt.example` in the root folder to `config.txt`. 
+You can write Kyrix specifications inside docker containers, and compile them by running `node app.js` in the directory of your app. Assuming you have called [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject), this will send a REST request to the Kyrix container (`kyrix_kyrix_1`) which will then save the specifications in the database container (`kyrix_db_1`). 
 
-When you first start the containers, the kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you run `node app.js`, the backend will start serving your app. 
+If you don't feel like writing code in a VM, you can develop locally as the following. First, get [NodeJS](https://nodejs.org/en/) installed locally, rename `config.txt.example` in the root folder to `config.txt`, and then run `npm install` under `compiler/`. Then you can run `node app.js` locally. Our compiler will send your project specification into the docker container using a REST request. 
 
-To see your app, simply go to localhost:8000. 
+When you first start the containers, the kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you run `node app.js`, the backend will start serving your app. To see your app, simply go to localhost:8000. 
 
 ### Debugging 
 Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages after running `node app.js`.
