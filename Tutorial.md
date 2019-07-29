@@ -112,6 +112,8 @@ To assist you in developing locally, we provide an automated script ([`docker-sc
 ```
 `app.js` is where you [construct the project object](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#pconstructor) and call [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject). This will send a REST request to the Kyrix back-end (in container `kyrix_kyrix_1`) which will then save the specifications in the database container (`kyrix_db_1`). `OPTIONS` is either `-f` (force computing indexes) or `-s` (skip index computations). 
 
+Note that this script will put your specs under `/kyrix/compiler/examples/user_app/` in the `kyrix_kyrix_1` container. So make sure that any relative paths to files (e.g. require modules) follow this structure. 
+
 When you first start the containers, the kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you compile your spec, the backend will start serving your app. To see your app, simply go to localhost:8000. 
 
 ### Debugging 
