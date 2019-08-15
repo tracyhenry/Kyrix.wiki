@@ -23,7 +23,7 @@ To correctly render a Kyrix app in your web application, you need to import depe
 See example imports in [this example](https://github.com/tracyhenry/Kyrix/blob/master/front-end/js/embed/example_usmap.html). In the future, we plan to package all needed JS files into one big JS file and have it served online. 
 
 ## Getting a `<div>` Containing your Kyrix Vis
-Suppose you have a Kyrix back-end running at 127.0.0.1:8000 and serving a kyrix app of your choice. By running `kyrix.initializeApp("http://127.0.0.1:8000")`, you can get a `<div>` which contains an SVG with the desired Kyrix visualization. Then simply put the vis wherever you'd like to in your web app. 
+Suppose you have a Kyrix back-end running at 127.0.0.1:8000 and serving a kyrix app of your choice. By running `kyrix.initializeApp("http://127.0.0.1:8000")`, you can get a `<div>` which contains an SVG with the desired Kyrix visualization. Then simply put the vis wherever you'd like in your web app. 
 
 See the next section for the complete API references. 
 
