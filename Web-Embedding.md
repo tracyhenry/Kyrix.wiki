@@ -14,7 +14,7 @@ To correctly render a Kyrix app in your web application, you need to import depe
     $ cd front-end/js
     $ cat embed/API.js globalVar.js jump.js parameter.js staticLayers.js zoom.js zoomButton.js pageOnLoad.js dynamicLayers.js > embed/all.js
     $ cd embed/
-    $ rollup -c'    # requires rollup (https://www.npmjs.com/package/rollup) to be installed (e.g. `npm install rollup`).
+    $ rollup -c'    # requires rollup (https://www.npmjs.com/package/rollup) to be installed (e.g. `npm install -g rollup`).
     ```
     You will then find `kyrix.js` in `front-end/js/embed`. Importing this file will expose a global namespace `kyrix`, which contains a set of APIs for embedding and interacting with a kyrix visualization (described in the following). 
 * `D3.js`, `GPU.js` and `jQuery`: see [here](https://github.com/tracyhenry/Kyrix/blob/3df06d27893253580636a2e22376b19cf227b48e/front-end/index.html#L14-L17)
