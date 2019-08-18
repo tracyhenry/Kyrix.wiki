@@ -25,10 +25,70 @@ See example imports in [this example](https://github.com/tracyhenry/Kyrix/blob/m
 ## Getting a `<div>` Containing your Kyrix Vis
 Suppose you have a Kyrix back-end running at 127.0.0.1:8000 and serving a Kyrix app of your choice. By running `kyrix.initializeApp("http://127.0.0.1:8000")`, you can get a `<div>` containing an SVG visualization of that Kyrix app. You can then put this `<div>` wherever you'd like in your web app. 
 
-See the next section for complete API references. 
+See below for complete API references. 
 
 ## Embedding API References
-<a name="pconstructor" href="#pconstructor">:link:</a> kyrix._**initializeApp**(serverAddr)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L3 "Source")
+<a name="initialapp" href="#initialapp">:link:</a> kyrix._**initializeApp**(serverAddr)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L3 "Source")
 
 Returns a `<div>` which contains an `<svg>` element showing the kyrix app at `serverAddr`. `serverAddr` must start with `http` or `https`. 
 
+<a name="filterednodes" href="#filterednodes">:link:</a> kyrix._**filteredNodes**(viewId, layerId, filterFunc)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L7 "Source")
+
+Returns all HTML nodes in layer `layerId` of view `viewId` that pass a filter function `filterFunc`.`filterFunc` should receive the data bound to an HTML node, and returns whether this node passes the filter. 
+
+<a name="setfilterednodesopacity" href="#setfilterednodesopacity">:link:</a> kyrix._**setFilteredNodesOpacity**(viewId, layerId, filterFunc, opacity)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L19 "Source")
+
+Sets the opacity to `opacity` (between 0 and 1) for all HTML nodes in layer `layerId` of view `viewId` that pass a filter function `filterFunc`, and returns all HTML nodes that pass the filter. `filterFunc` should receive the data bound to an HTML node, and returns whether this node passes the filter. 
+
+<a name="displayonlyfilterednodes" href="#displayonlyfilterednodes">:link:</a> kyrix._**displayOnlyFilteredNodes**(viewId, layerId, filterFunc)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L27 "Source")
+
+Displays only HTML nodes in layer `layerId` of view `viewId` that pass a filter function `filterFunc`, and returns all visible HTML nodes. `filterFunc` should receive the data bound to an HTML node, and returns whether this node passes the filter.
+
+<a name="getcurrentcanvasid" href="#getcurrentcanvasid">:link:</a> kyrix._**getCurrentCanvasId**(viewId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L40 "Source")
+
+Returns the id of the current canvas in view `viewId`. 
+
+<a name="triggerpan" href="#triggerpan">:link:</a> kyrix._**triggerPan**(viewId, panX, panY)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L44 "Source")
+
+Programmatically pans in view `viewId`. The amount of panning along the X (Y) axis  is `panX` (`panY`) pixels. 
+
+<a name="getrenderdataoflayer" href="#getrenderdataoflayer">:link:</a> kyrix._**getRenderDataOfLayer**(viewId, layerId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L77 "Source")
+
+Returns the current data items of layer `layerId` in view `viewId`. 
+
+<a name="getrenderdata" href="#getrenderdata">:link:</a> kyrix._**getRenderData**(viewId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L67 "Source")
+
+Returns the current data items in view `viewId`. The returned object is an array with length equal to the number of layers in the canvas. The _i_-th element in the array is an array of data items of layer _i_ of the current canvas in view `viewId`. This is a shortcut to calling [_getRenderDataOfLayer_](#getrenderdataoflayer) on all layers. 
+
+<a name="getobjectdataoflayer" href="#getobjectdataoflayer">:link:</a> kyrix._**getObjectDataOfLayer**(viewId, layerId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L93 "Source")
+
+Returns all data items bound to the HTML nodes in layer `layerId` in view `viewId`. The returned data items differ from those returned by [_getRenderDataOfLayer_](#getrenderdataoflayer) in cases where the rendering function binds something rather than original input data items to HTML nodes. For example, some rendering functions aggregate original input data items into another set of data items, which are further bound to HTML nodes.
+
+<a name="getobjectdata" href="#getobjectdata">:link:</a> kyrix._**getObjectData**(viewId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L84 "Source")
+
+Returns all data items bound to the HTML nodes in view `viewId`. The returned object is an array with length equal to the number of layers in the canvas. The _i_-th element in the array is an array of data items of layer _i_ of the current canvas in view `viewId`. This is a shortcut to calling [_getObjectDataOfLayer_](#getobjectdataoflayer) on all layers. 
+
+<a name="getviewsvg" href="#getviewsvg">:link:</a> kyrix._**getViewSvg**(viewId)_ [<>]( https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L110 "Source")
+
+Returns an HTML `<svg>` element that has all objects in view `viewId`. 
+
+<a name="getmainsvg" href="#getmainsvg">:link:</a> kyrix._**getMainSvg**(viewId, layerId)_ [<>]( https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L114 "Source")
+
+Returns an HTML `<svg>` element that has all objects in layer `layerId` in view `viewId`. 
+
+<a name="getcurrentviewport" href="#getcurrentviewport">:link:</a> kyrix._**getCurrentViewport**(viewId)_ [<>]( https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L121 "Source")
+
+Returns the viewport location of view `viewId`. The returned object has four fields:
+* `vpX`: the x canvas coordinate of the top-lefthand corner of the viewport;
+* `vpY`: the y canvas coordinate of the top-lefthand corner of the viewport;
+* `vpW`: the width of the viewport;
+* `vpH`: the height of the viewport;
+
+<a name="on" href="#on">:link:</a> kyrix._**on**(evt, viewId, callback)_ [<>]( https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L145 "Source")
+
+Registers a callback listener `callback` when an event of type `evt` happens in view `viewId`. `evt` can be one of the following: `pan`, `zoom` or `jump`. You can use alias to register callbacks of the same type, e.g. `pan.one`, `pan.two`, etc. 
+On-jump listeners are triggered after the jump is completely finished. `callback` can be arbitrary JS functions. 
+
+<a name="rerender" href="#rerender">:link:</a> kyrix._**reRender**(viewId, layerId, additionalArgs)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L172 "Source")
+
+Re-runs the rendering function of `layerId` in view `viewId` with additional arguments `additionalArgs` (will be merged with [`args`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering)). 
