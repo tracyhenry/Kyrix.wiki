@@ -30,5 +30,5 @@ See the next section for complete API references.
 ## Embedding API References
 <a name="pconstructor" href="#pconstructor">:link:</a> kyrix._**initializeApp**(serverAddr)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L3 "Source")
 
-Returns a `<div>` which contains an `<svg>` element showing the kyrix app at `serverAddr`. 
+Returns a `<div>` which contains an `<svg>` element showing the kyrix app at `serverAddr`. `serverAddr` must start with `http` or `https`. 
 
