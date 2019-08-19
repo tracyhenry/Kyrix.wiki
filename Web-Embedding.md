@@ -54,7 +54,7 @@ Returns a dictionary containing useful status variables of view `viewId`. In the
 
 * `curCanvas`: an object containing lots of useful information about the current canvas (e.g. width, height, layers, etc);
 * `curJump`: an array of jump objects;
-* `curStaticData`: an array of array of data items. The _i_-th array is non-empty only if the _i_-th layer of the current canvas is static. 
+* `curStaticData`: an array of arrays of data items. The _i_-th array is non-empty only if the _i_-th layer of the current canvas is static. 
 * `initialViewportX`: the x canvas coordinate of the top-lefthand corner of the initial viewport;
 * `initialViewportY`: the y canvas coordinate of the top-lefthand corner of the initial viewport;
 * `viewportWidth`: the width of the current view;
