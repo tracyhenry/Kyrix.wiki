@@ -27,7 +27,10 @@ Suppose you have a Kyrix back-end running at 127.0.0.1:8000 and serving a Kyrix 
 
 See below for complete API references. 
 
-## Embedding API References
+## Two Examples
+We provide two examples based on the [NBA application](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/compiler/examples/nba/nba.js) and the [USMap application](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/compiler/examples/USMap_cmv/USMap_cmv.js). To run these two examples, you need to have the corresponding Kyrix application running, and change the server URL in the following two files: [example_nba.html](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/example_nba.html) and [example_usmap.html](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/example_usmap.html). Afterwards, you can just open the HTML file in a browser and starts interacting with both the Kyrix vis and any HTML stuff you can see. 
+
+## API References
 <a name="initialapp" href="#initialapp">:link:</a> kyrix._**initializeApp**(serverAddr)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L3 "Source")
 
 Returns a `<div>` which contains an `<svg>` element showing the kyrix app at `serverAddr`. `serverAddr` must start with `http` or `https`. 
@@ -87,8 +90,41 @@ Returns the viewport location of view `viewId`. The returned object has four fie
 <a name="on" href="#on">:link:</a> kyrix._**on**(evt, viewId, callback)_ [<>]( https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L145 "Source")
 
 Registers a callback listener `callback` when an event of type `evt` happens in view `viewId`. `evt` can be one of the following: `pan`, `zoom` or `jump`. You can use alias to register callbacks of the same type, e.g. `pan.one`, `pan.two`, etc. 
-On-jump listeners are triggered after the jump is completely finished. `callback` can be arbitrary JS functions. 
+On-jump listeners are triggered after the jump is completely finished. `callback` can be arbitrary JS functions. If `callback` is not specified, returns the current listener, if any. If `callback` is `null`, removes the current listener. 
 
 <a name="rerender" href="#rerender">:link:</a> kyrix._**reRender**(viewId, layerId, additionalArgs)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L172 "Source")
 
 Re-runs the rendering function of `layerId` in view `viewId` with additional arguments `additionalArgs` (will be merged with [`args`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering)). 
+
+<a name="triggerjump" href="#triggerjump">:link:</a> kyrix._**triggerJump**(viewId, selector, layerId, jumpId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L204 "Source")
+
+Programmatically triggers a jump. `selector` is a CSS selector selecting one HTML node that the "user" clicks on. If multiple nodes qualify, the first one is used. `selector` can also simply be the HTML node (which can be retrieved by [_displayOnlyFilteredNodes_](#displayonlyfilterednodes), for example). `LayerId` is the layer that this node is in. `jumpId` is the index of the jump (which can be looked up in [_getGlobalVarDictionary_](#getglobalvardictionary)). 
+
+<a name="addrenderingparameters" href="#addrenderingparameters">:link:</a> kyrix._**addRenderingParameters**(params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L219 "Source")
+
+Add additional parameters `params` into the rendering parameters of the current Kyrix application. `params` will be seen as a JS dictionary, and will be merged with the current rendering parameter dictionary. 
+
+<a name="getrenderingparameters" href="#getrenderingparameters">:link:</a> kyrix._**getRenderingParameters**(params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L225 "Source")
+
+Returns the rendering parameters of the current Kyrix application. 
+
+<a name="getglobalvardictionary" href="#getglobalvardictionary">:link:</a> kyrix._**getGlobalVarDictionary**(viewId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b1d4d94ebb4cc9c282aeee6c710913d36ee6689b/front-end/js/embed/API.js#L229 "Source")
+
+Returns a dictionary containing useful status variables of view `viewId`. In the returned dictionary, there are the following:
+
+* `curCanvas`: an object containing lots of useful information about the current canvas (e.g. width, height, layers, etc);
+* `curJump`: an array of jump objects;
+* `curStaticData`: an array of array of data items. The _i_-th array is non-empty only if the _i_-th layer of the current canvas is static. 
+* `initialViewportX`: the x canvas coordinate of the top-lefthand corner of the initial viewport;
+* `initialViewportY`: the y canvas coordinate of the top-lefthand corner of the initial viewport;
+* `viewportWidth`: the width of the current view;
+* `viewportHeight`: the height of the current view;
+
+
+
+
+
+
+
+
+
