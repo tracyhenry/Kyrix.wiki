@@ -124,12 +124,12 @@ Frontend errors are typically notified by your browser's console. A good iterati
 Backend errors are trickier to debug right now. Backend server will stop working if there are errors during either indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker containers. 
 
 ### Skipping reindexing
-Every time you run `node app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/back-end/src/main/java/server/ProjectRequestHandler.java#L103) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
+Every time you run `./compile.sh app.js`, the backend uses a [simple strategy](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/back-end/src/main/java/server/ProjectRequestHandler.java#L103) to decide if the difference between your new spec and the previous one requires recomputing the DB indexes. Things that can trigger a recomputation include modifying the data transforms, adding or deleting layers, etc. 
 
-For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To skip recomputation, run `node app.js -s`. 
+For large datasets, recomputation can take a fair amount of time. We are working on ways to reduce this turnaround time. Stay tuned. To skip recomputation, run `./compile.sh app.js -s`. 
 
 ### Forcing reindexing
-Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `node app.js -f`. 
+Note that Kyrix is (currently) unable to detect changes in the database. So if the data corresponding to one canvas is updated, you need to force the backend to recompute the index. To do so, run `./compile.sh app.js -f`. 
 
 # A List of Commonly Used Commands
 |                                           Command                                           |                                                                                         Description                                                                                         |
