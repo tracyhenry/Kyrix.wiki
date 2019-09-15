@@ -104,9 +104,9 @@ It is often useful to connect to the Postgres instance to see what's actually be
 # Typical Workflow to Create a Kyrix App
 
 ### Developing locally with Docker containers running
-We recommend using our docker images to start a kyrix backend to avoid running into weird errors with manual installation. However, we do not recommend writing kyrix specifications inside the containers since it's slower and your are most likely more used to your local environment. 
+We recommend using our docker images to start a Kyrix backend to avoid running into weird errors with manual installation. However, we do not recommend writing Kyrix specifications inside the containers since it's slower and you are most likely more used to your local environment. 
 
-To assist you in developing locally, we provide an automated script ([`docker-scripts/compile.sh`](https://github.com/tracyhenry/Kyrix/blob/master/docker-scripts/compile.sh)) to help you compile your Kyrix specs inside the containers. Simply copy this script to the directory where all your kyrix specs are in, then run it as the following (you may have to make it executable first, e.g. `chmod +x compile.sh`):
+To assist you in developing locally, we provide an automated script ([`docker-scripts/compile.sh`](https://github.com/tracyhenry/Kyrix/blob/master/docker-scripts/compile.sh)) to help you compile your Kyrix specs inside the containers. Simply copy this script to the directory where all your Kyrix specs are in, then run it as the following (you may have to make it executable first, e.g. `chmod +x compile.sh`):
 ```
 ./compiler.sh app.js [OPTIONS]
 ```
@@ -114,12 +114,12 @@ To assist you in developing locally, we provide an automated script ([`docker-sc
 
 Note that this script will put your specs under `/kyrix/compiler/examples/user_app/` in the `kyrix_kyrix_1` container. So make sure that any relative paths to files (e.g. require modules) follow this structure. 
 
-When you first start the containers, the kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you compile your spec, the backend will start serving your app. To see your app, simply go to localhost:8000. 
+When you first start the containers, the Kyrix backend (in `kyrix_kyrix_1`) is by default serving the example NBA application. After you compile your spec, the backend will start serving your app. To see your app, simply go to localhost:8000. 
 
 ### Debugging 
 Generally, there are three types of errors: compiler errors, frontend errors and backend errors. Compiler errors can be relatively easily fixed with the help of error messages after running `./compile.sh app.js`.
 
-Frontend errors are typically notified by your browser's console. A good iterative way to debug them is to keep the kyrix backend running, compile the project every time you modify the rendering function and then refresh the browser. Note that only modifying a rendering function will not trigger a recomputation of indexes. Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
+Frontend errors are typically notified by your browser's console. A good iterative way to debug them is to keep the Kyrix backend running, compile the project every time you modify the rendering function and then refresh the browser. Note that only modifying a rendering function will not trigger a recomputation of indexes. Another way would be to embed your rendering function into an HTML file, and use some sample data to see if it looks correct. 
 
 Backend errors are trickier to debug right now. Backend server will stop working if there are errors during either indexing or online querying. We are working on fixing it ([#15](/tracyhenry/kyrix/issues/15)). Now, if you see exceptions in backend, please restart the docker containers. 
 
