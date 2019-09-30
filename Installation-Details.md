@@ -1,4 +1,4 @@
-Recommended for advanced users only! Most users should use docker-compose instead (see README.md).
+# No longer maintaining - please use Docker if possible
 
 ## Dependencies
 ### Node.js
