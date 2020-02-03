@@ -108,7 +108,7 @@ We recommend using our docker images to start a Kyrix backend to avoid running i
 
 To assist you in developing locally, we provide an automated script ([`docker-scripts/compile.sh`](https://github.com/tracyhenry/Kyrix/blob/master/docker-scripts/compile.sh)) to help you compile your Kyrix specs inside the containers. Simply copy this script to the directory where all your Kyrix specs are in, then run it as the following (you may have to make it executable first, e.g. `chmod +x compile.sh`):
 ```
-./compiler.sh app.js [OPTIONS]
+./compile.sh app.js [OPTIONS]
 ```
 `app.js` is where you [construct the project object](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#pconstructor) and call [`project.saveProject()`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#psaveproject). This will send a REST request to the Kyrix back-end (in container `kyrix_kyrix_1`) which will then save the specifications in the database container (`kyrix_db_1`). `OPTIONS` is either `-f` (force computing indexes) or `-s` (skip index computations). 
 
