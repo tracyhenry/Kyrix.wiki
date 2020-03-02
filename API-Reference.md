@@ -66,7 +66,7 @@ An axis object is a JS object containing a couple fields:
 * `axis`, required, is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis;
 * `scale`, required, is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) for specifying mapping from axes domain to the "visual range", which is defined in the entire canvas space, e.g., `[0, args.canvasW/args.canvasH]`. 
 * `translate`, required, is the amount of translation of the axis relative to the top lefthand corner of the viewport;
-* `styling`, optional, is a custom function that styles axes elements. It's passed in a <g> where the axis is drawn. 
+* `styling`, optional, is a custom function that styles axes elements. It's passed in a `<g>` where the axis is drawn. 
 
 Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/dots-uniform/renderers.js#L17). 
 
