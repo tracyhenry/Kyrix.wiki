@@ -20,6 +20,12 @@ Adds a [canvas](#canvas) to a project.
 
 Adds a [jump](#jump) to a project. 
 
+<a name="paddssv" href="#addssv">:link:</a> _project.**addSSV**(ssv, args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L259 "Source")
+
+Adds a Scalable Scatterplot Visualization (SSV) to the project. `ssv` is a JSON object with specifications of the SSV in the declarative grammar offered by Kyrix-S. Details of the grammar can be found in the documentation of Kyrix-S. `args`, which is optional, is an object with two optional fields: `view` and `pyramid`. `view` is a [view object](#View). If `view` is not specified, this method creates a new view with the initial canvas being the first zoom level of the SSV. Specifying a `view` serves as an indication that no new view needs to be created. `pyramid` is an array of canvases. If `pyramid` is specified, this method adds a new layer to each canvas in the array, resulting in `pyramid.length` zoom levels in the SSV. If `pyramid` is not specified, this methods adds a set of new canvases into the project, each with one layer representing one zoom level. The number of canvases created is specified in `ssv`. 
+
+This method returns an object with two fields `view` and `pyramid`. `view` is either the new view created or  `args.view`. `pyramid` is either the set of new canvases created or `args.pyramid`. This returned object can be useful in doing a variety of things. For example, more layers can be added to canvases in `pyramid`. One can also pass this returned object as `args` in another `addSSV()` to overlay multiple SSVs. 
+
 <a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L426 "Source")
 
 Specifies rendering parameters that can be accessed by rendering functions and transform functions. `rendering_params` should be a JS object mapping names of parameters to numbers, strings or functions (nested objects are not supported). Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L1). In general, the name of a rendering parameter can be any that is allowed by Javascript. When the application has SSVs authored with Kyrix-S, however, names like `ssv0`, `ssv1`, `ssv2` will be reserved. So be sure not to use them. 
@@ -27,7 +33,6 @@ Specifies rendering parameters that can be accessed by rendering functions and t
 <a name="paddstyles" href="#paddstyles">:link:</a> _project.**addStyles**(css_filepath)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L444 "Source")
 
 Specifies a separate CSS file for the project. Note that this works when correct selector properties (classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/nba.js#L214). 
-
 
 <a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L567 "Source")
 
@@ -43,11 +48,11 @@ which enables the visualization user to first see in the `leftView` a canvas sho
 
 <a name="psetfetchingscheme" href="#psetfetchingscheme">:link:</a> _project.**setFetchingScheme**(fetchingScheme, deltaBox)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L520 "Source")
 
-Sets the scheme of data fetching for **all** layers in the project. `fetchingScheme` can be either `dbox` (dynamic boxes) or `tiling` (using tiles). If specified as `dbox`, you can optionally specify whether to use `deltaBox`. If `deltaBox` is set to true, more performance gain should be observed but the [renderer of any layer](#laddrendering) must be able to render a subset of all data in the viewport. 
+Sets the scheme of data fetching for **all** layers in the project. `fetchingScheme` can be either `dbox` (dynamic boxes) or `tiling` (using tiles). If specified as `dbox`, you can optionally specify whether to use `deltaBox`. If `deltaBox` is set to true, performance gain should be observed but the [renderer of any layer](#laddrendering) must be able to render a subset of all data in the viewport. 
 
 By default, all layers use `dbox` and have `deltaBox=true`, which should work the best in most cases. In some cases, using `tiling` or `deltaBox=false` might be desirable. For example, when rendering a heatmap layer, the renderer must accept all data items in the viewport to be able to render a heatmap, thus requiring either `tiling` or `deltaBox=false`.
 
-Alternatively, you can configure the fetching scheme of a layer using Layer.setFetchingScheme. 
+Alternatively, you can configure the fetching scheme of a layer using [Layer.setFetchingScheme](#lsetfetchingscheme). 
 
 
 ## View
@@ -112,6 +117,9 @@ This rendering function should create SVG elements based on data rows, and does 
 * It should use D3's data joins to bind data to visual elements. This is used later by the frontend to perform data-driven zooms. Note that the data bound to visual elements should be from the original input argument, you should not modify them in any way.
 
 An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/renderers.js#L24). 
+
+<a name="lsetfetchingscheme" href="#lsetfetchingscheme">:link:</a> _Layer.**setFetchingScheme**(fetchingScheme, deltaBox)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L77 "Source")
+
 
 ## Jump
 <a name="jconstructor" href="#jconstructor">:link:</a> _**Jump**(sourceCanvas, destCanvas, type, optional_args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Jump.js#L8 "Source")
