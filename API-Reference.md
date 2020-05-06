@@ -20,6 +20,15 @@ Adds a [canvas](#canvas) to a project.
 
 Adds a [jump](#jump) to a project. 
 
+<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L426 "Source")
+
+Specifies rendering parameters that can be accessed by rendering functions and transform functions. `rendering_params` should be a JS object mapping names of parameters to numbers, strings or functions (nested objects are not supported). Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L1). In general, the name of a rendering parameter can be any that is allowed by Javascript. When the application has SSVs authored with Kyrix-S, however, names like `ssv0`, `ssv1`, `ssv2` will be reserved. So be sure not to use them. 
+
+<a name="paddstyles" href="#paddstyles">:link:</a> _project.**addStyles**(css_filepath)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L444 "Source")
+
+Specifies a separate CSS file for the project. Note that this works when correct selector properties (classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/nba.js#L214). 
+
+
 <a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L567 "Source")
 
 Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file (`kyrix` by default in docker containers). 
@@ -32,14 +41,13 @@ p.setInitialStates(leftView, employeeCanvas, 300, 400, {"layer0" : {"==" : ["age
 ```
 which enables the visualization user to first see in the `leftView` a canvas showing employees with age 30. The canvas coordinates of the top lefthand corner of the viewport is at (300, 400). Kyrix compiler will prompt error if this describe a viewport that is (partially) outside the initial canvas. 
 
-<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L426 "Source")
+<a name="psetfetchingscheme" href="#psetfetchingscheme">:link:</a> _project.**setFetchingScheme**(fetchingScheme, deltaBox)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L520 "Source")
 
-Specifies rendering parameters that can be accessed by rendering functions and transform functions. `rendering_params` should be a JS object mapping names of parameters to numbers, strings or functions (nested objects are not supported). Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L1). In general, the name of a rendering parameter can be any that is allowed by Javascript. When the application has SSVs authored with Kyrix-S, however, names like `ssv0`, `ssv1`, `ssv2` will be reserved. So be sure not to use them. 
+Sets the scheme of data fetching for **all** layers in the project. `fetchingScheme` can be either `dbox` (dynamic boxes) or `tiling` (using tiles). If specified as `dbox`, you can optionally specify whether to use `deltaBox`. If `deltaBox` is set to true, more performance gain should be observed but the [renderer of any layer](#laddrendering) must be able to render a subset of all data in the viewport. 
 
-<a name="paddstyles" href="#paddstyles">:link:</a> _project.**addStyles**(css_filepath)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L444 "Source")
+By default, all layers use `dbox` and have `deltaBox=true`, which should work the best in most cases. In some cases, using `tiling` or `deltaBox=false` might be desirable. For example, when rendering a heatmap layer, the renderer must accept all data items in the viewport to be able to render a heatmap, thus requiring either `tiling` or `deltaBox=false`.
 
-Specifies a separate CSS file for the project. Note that this works when correct selector properties (classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/nba.js#L214). 
-
+Alternatively, you can configure the fetching scheme of a layer using Layer.setFetchingScheme. 
 
 
 ## View
