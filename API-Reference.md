@@ -1,43 +1,44 @@
+
 Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our [tutorial wiki](https://github.com/tracyhenry/Kyrix/wiki/Tutorial) for more details on the concepts and their relationships in the Kyrix declarative model. 
 
 ## Project 
-<a name="pconstructor" href="#pconstructor">:link:</a> _**Project**(name, config_file)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L18 "Source")
+<a name="pconstructor" href="#pconstructor">:link:</a> _**Project**(name, config_file)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L18 "Source")
 
 Constructs a project object, which holds all information about an application. Details on the arguments:
 * `name`: the name of the project
-* `config_file`: path to the [config file](https://github.com/tracyhenry/Kyrix/wiki/Installation-Details#setup-kyrix). The config file in the docker image is directly in the Kyrix folder. 
+* `config_file`: path to the [config file](https://github.com/tracyhenry/Kyrix/wiki/Installation-Details#setup-kyrix). Normally, if you use our docker image and the [compile script](https://github.com/tracyhenry/Kyrix/blob/master/docker-scripts/compile.sh), `config_file` should be `../../../config.txt`.
 
-<a name="paddview" href="#paddview">:link:</a> _project.**addView**(view)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L58 "Source")
+<a name="paddview" href="#paddview">:link:</a> _project.**addView**(view)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L58 "Source")
 
 Adds a [view](#view) to a project.
 
-<a name="paddcanvas" href="#paddcanvas">:link:</a> _project.**addCanvas**(canvas)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L78 "Source")
+<a name="paddcanvas" href="#paddcanvas">:link:</a> _project.**addCanvas**(canvas)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L78 "Source")
 
 Adds a [canvas](#canvas) to a project. 
 
-<a name="paddjump" href="#addjump">:link:</a> _project.**addJump**(jump)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L105 "Source")
+<a name="paddjump" href="#addjump">:link:</a> _project.**addJump**(jump)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L105 "Source")
 
 Adds a [jump](#jump) to a project. 
 
-<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L443 "Source")
+<a name="psaveproject" href="#psaveproject">:link:</a> _project.**saveProject**()_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L567 "Source")
 
-Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file. 
+Serializes a project into a JSON string, saves it in the database and sends it to the backend. If the backend is not running, Kyrix compiler will prompt an error that can be ignored. Note that after this function is called, Kyrix will create (if not existed) a database and a `project` table to store the serialized definitions of projects. The database name is specified in the config file (`kyrix` by default in docker containers). 
 
-<a name="psetinitial" href="#psetinitial">:link:</a> _project.**setInitialStates**(view, initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L372 "Source")
+<a name="psetinitial" href="#psetinitial">:link:</a> _project.**setInitialStates**(view, initial_canvas, initial_viewport_x,  initial_viewport_y, initial_predicates)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L468 "Source")
 
-Sets the initial states of a view, including an initial canvas (`initial_canvas`) to show in the view when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the view, and a predicate object (`initial_predicates`) used to filter the [transform](#transform) of the [layers](#layer) on the initial canvas. This predicate (optional) should be specified as a JS object mapping layers to binary AND/OR/EQ expression trees. Consider the following example. 
+Sets the initial states of a `view` object, including an initial canvas (`initial_canvas`) to show in the view when the app is first loaded, the canvas coordinates (`initial_viewport_x` and `initial_viewport_y`) of the top left-hand corner of the view, and a predicate object (`initial_predicates`) used to filter the [transform](#transform) data of the [layers](#layer) on the initial canvas. The predicates should be specified as a JS object mapping layers to binary AND/OR/EQ expression trees. Consider the following example:
 ```js
 p.setInitialStates(leftView, employeeCanvas, 300, 400, {"layer0" : {"==" : ["age", 30]}});
 ```
-This enables the visualization user to first see in the `leftView` a canvas showing employees with age 30. The canvas coordinates of the top lefthand corner of the viewport is at (300, 400). Kyrix compiler will prompt error if this describe a viewport that is (partially) outside the initial canvas. 
+which enables the visualization user to first see in the `leftView` a canvas showing employees with age 30. The canvas coordinates of the top lefthand corner of the viewport is at (300, 400). Kyrix compiler will prompt error if this describe a viewport that is (partially) outside the initial canvas. 
 
-<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L339 "Source")
+<a name="paddrenderingparam" href="#paddrenderingparam">:link:</a> _project.**addRenderingParams**(rendering_params)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L426 "Source")
 
-Specifies rendering parameters that can be accessed by rendering functions, transform functions, etc. `rendering_params` should be a JS object mapping names of parameters to things like int, string or functions. Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/renderers.js#L1). 
+Specifies rendering parameters that can be accessed by rendering functions and transform functions. `rendering_params` should be a JS object mapping names of parameters to numbers, strings or functions (nested objects are not supported). Note that the name of a function must have `_func` as a suffix. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L1). In general, the name of a rendering parameter can be any that is allowed by Javascript. When the application has SSVs authored with Kyrix-S, however, names like `ssv0`, `ssv1`, `ssv2` will be reserved. So be sure not to use them. 
 
-<a name="paddstyles" href="#paddstyles">:link:</a> _project.**addStyles**(css_filepath)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/index.js#L357 "Source")
+<a name="paddstyles" href="#paddstyles">:link:</a> _project.**addStyles**(css_filepath)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L444 "Source")
 
-Specifies seperate CSS file for the project. Note that this works when correct selector properties (classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/nba.js#L214). 
+Specifies a separate CSS file for the project. Note that this works when correct selector properties (classes, ids) are applied in rendering functions. Simple usage: `p.addStyles("project.css")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/nba.js#L214). 
 
 
 
