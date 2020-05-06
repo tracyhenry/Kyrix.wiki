@@ -60,7 +60,10 @@ Alternatively, you can configure the fetching scheme of a layer using [Layer.set
 
 Constructs a view object. `id` is the identifier of this view. Two views cannot have the same id. `minx` and `miny` (non negative integers) define the location of the top left-hand corner of this view on a "view coordinate system". `width` and `height` are the size of this view in number of pixels. Note that for each view, Kyrix's front-end reserves a surrounding padding area for rendering axes. The size of the padding is 100 pixels. Therefore, the real width/height of the view is `width+200`/`height+200`. `minx` and `miny` still are the real coordinates of the top left-hand corner. See the image below for an illustration. 
 
-![alt text](https://live.staticflickr.com/65535/49863876238_90125b443c_b.jpg =700x)
+<p align="center">
+<img src="https://live.staticflickr.com/65535/49863876238_90125b443c_b.jpg" width = "700"/>
+</p>
+
 
 ## Canvas
 <a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Canvas.js#L8 "Source")
