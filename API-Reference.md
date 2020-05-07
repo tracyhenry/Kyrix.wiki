@@ -1,4 +1,3 @@
-
 Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our [tutorial wiki](https://github.com/tracyhenry/Kyrix/wiki/Tutorial) for more details on the concepts and their relationships in the Kyrix declarative model. 
 
 ## Project 
@@ -66,28 +65,40 @@ Constructs a view object. `id` is the identifier of this view. Two views cannot 
 
 
 ## Canvas
-<a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Canvas.js#L8 "Source")
+<a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Canvas.js#L8 "Source")
 
-Constructs a canvas object. This constructor is passed in an `id` of the canvas, and width and height of the canvas (in number of pixels). The width (or height) can also optionally be specified as a SQL query (`w_string` and `h_string`) to the database. For any dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension. See an example [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/nba.js#L52). 
+Constructs a canvas object. This constructor is passed in the identifier, width and height of the canvas (in number of pixels). The width (or height) can also be specified as a SQL query (`w_string` and `h_string`) to the database. For either dimension, if the size of the canvas is larger than the viewport size, panning is automatically enabled in that dimension. See an example [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/nba.js#L52). 
 
-<a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Canvas.js#L47 "Source")
+<a name="caddlayer" href="#caddlayer">:link:</a> _canvas.**addLayer**(layer)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Canvas.js#L48 "Source")
 
 Adds a [layer](#layer) to a canvas. Layers in a canvas are numbered from 0 in the order they are added. 
 
-<a name="caddaxes" href="#caddaxes">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Canvas.js#L52 "Source")
+<a name="caddaxes" href="#caddaxes">:link:</a> _canvas.**addAxes**(axes)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Canvas.js#L53 "Source")
 
 Adds axes to the canvas. Note that this is for creating axes that will be dynamically updated as the viewport changes. Static axes can be created using static layers. 
 
-`axes` is a JS function that is passed in an object containing some useful info (including canvas width&height, current viewport width&height, current predicates that filter the data of the canvas, rendering parameters, see [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/front-end/js/globalVar.js#L38) for exact naming), and returns an array of axis objects. 
-
-An axis object is a JS object containing a couple fields: 
+`axes` is a JS function being passed in an object containing some useful info about the **current view** that the canvas is displayed in:
+| Parameter         | Description                                          |
+|-------------------|------------------------------------------------------|
+| `canvasId`        | The id of the current canvas.                        |
+| `canvasW`         | The width of the current canvas.                     |
+| `canvasH`         | The height of the current canvas.                    |
+| `pyramidLevel`    | The zoom level of the current canvas (0-based).      |
+| `viewportW`       | The width of the current view, excluding padding.    |
+| `viewportH`       | The height of the current view, excluding padding.   |
+| `predicates`      | An array of predicate objects applied on the canvas. |
+| `tileW`           | The width of a tile (for tiling fetching scheme).    |
+| `tileH`           | The height of a tile (for tiling fetching scheme).   |
+| `viewId`          | The id of the current view.                          |
+| `renderingParams` | The rendering parameters of the current project.     |
+and returns an array of axis objects. An axis object is a JS object containing a couple fields: 
 * `dim`, required, indicates the dimension (either `x` or `y`); 
 * `axis`, required, is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis;
-* `scale`, required, is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) for specifying mapping from axes domain to the "visual range", which is defined in the entire canvas space, e.g., `[0, args.canvasW/args.canvasH]`. 
-* `translate`, required, is the amount of translation of the axis relative to the top lefthand corner of the viewport;
-* `styling`, optional, is a custom function that styles axes elements. It's passed in a `<g>` where the axis is drawn. 
+* `scale`, required, is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) specifying the mapping from the axis domain to the "visual canvas range",  e.g., `[0, args.canvasW/args.canvasH]`;
+* `translate`, required, is the amount of translation of the axis relative to the top lefthand corner of the view;
+* `styling`, optional, is a custom function that styles axis elements. It's passed in a `<g>` where the axis is drawn. 
 
-Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/dots-uniform/renderers.js#L17). 
+Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/dots-uniform/renderers.js#L21). 
 
 ## Transform
 <a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Transform.js#L30 "Source")
