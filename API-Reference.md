@@ -91,6 +91,7 @@ Adds axes to the canvas. Note that this is for creating axes that will be dynami
 | `tileH`           | The height of a tile (for tiling fetching scheme).   |
 | `viewId`          | The id of the current view.                          |
 | `renderingParams` | The rendering parameters of the current project.     |
+
 and returns an array of axis objects. An axis object is a JS object containing a couple fields: 
 * `dim`, required, indicates the dimension (either `x` or `y`); 
 * `axis`, required, is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis;
