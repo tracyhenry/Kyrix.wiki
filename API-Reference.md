@@ -181,7 +181,7 @@ Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be
 
 **`load`**.  Loads a canvas in a view:
 <p align="center">
-<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba_cmv">
+<a target="_blank" href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba_cmv">
 <img src="https://media.giphy.com/media/MZvlkZ9G57BNHEG2Ga/giphy.gif" width = "500"/>
 </a>
 </p>
