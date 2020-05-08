@@ -141,7 +141,7 @@ This rendering function should create SVG elements based on data rows, and does 
 
 An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L24). 
 
-<a name="laddtooltip" href="#laddtooltip">:link:</a> _Layer.**addTooltip**(tooltipColumns, tooltipAliases)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L77 "Source")
+<a name="laddtooltip" href="#laddtooltip">:link:</a> _Layer.**addTooltip**(tooltipColumns, tooltipAliases)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L71 "Source")
 
 Enables the user to see a tooltip of data fields when hovering over a visual mark on this layer. `tooltipColumns` is an array of data fields to be displayed. `tooltipAliases`, an optional array of strings, allows the fields to be displayed differently than the original database field name. For example, when`tooltipColumns=[studentName, courseId]`, setting `tooltipAliases=["Name of student", "Course ID"]` would make the tooltip more readable. If `tooltipAliases` is present, it must have the same number of elements as `tooltipColumns`. 
 
