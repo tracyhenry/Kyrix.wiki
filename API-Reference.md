@@ -181,7 +181,7 @@ Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be
 
 **`load`**.  Loads a canvas in a view:
 <p align="center">
-<a target="_blank" href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba_cmv">
+<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba_cmv">
 <img src="https://media.giphy.com/media/MZvlkZ9G57BNHEG2Ga/giphy.gif" width = "500"/>
 </a>
 </p>
@@ -198,12 +198,23 @@ Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be
 ---
 For literal zooms, `optional_args` is not needed. Kyrix will automatically enable double-click-based literal zooming. For the rest of the jump types, several additional parameters need to be provided in `optional_args`. Despite having sharp differences in looks, these jump types actually have one thing in common: they are all triggered by clicking on a visual object in one canvas, and then another canvas gets updated in some way (e.g. being zoomed into, being loaded). 
 
-More specifically, `optional_args` is a JS object containing several data-driven functions and variables. All data-driven functions are passed in an input `row`, which is the data bound to the visual object got clicked, and a JS object containing useful info in [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/front-end/js/globalVar.js#L38). More details:
-* `selector`: returns a boolean indicating whether visual objects to which `row` is bound to can trigger this jump. This function is required for all jump types except literal zooms. 
-* `predicate`: returns a set of predicates (JS objects that describe an AND/OR/EQ binary expression tree) in a JS object. Similar to [_project.setInitialStates_](#psetinitial), each predicate specified is used to select data of the _i_-th layer on `destCanvas`. Note that for `highlight`, this selection is done in the frontend and highlights all selected objects (and dims non-selected objects). For other jump types, this filtering is done in the backend (i.e. non-selected data is not passed to frontend). This parameter is optional. 
-* `viewport`: returns the viewport location after the jump, required for `semantic_zoom`, `geometric_semantic_zoom` and `load`. To return a constant viewport, return a JS object with one property `constant` mapping to an array of two numbers, which are respectively the `x` and `y` coordinates of the top lefthand corner of the viewport (in the coordinate system set up by `destCanvas`). To return a viewport centered at certain visual object, return a JS object with one property `tuplecenter` mapping to an array of _L_ predicates (a JS object which describes an AND/OR/EQ binary expression tree). _L_ is the number of layers on `destCanvas`. Exactly one of the _L_ predicates should be non-empty, which should filter exactly one record on the corresponding layer. The new viewport will center at the centroid of that record. 
+More specifically, `optional_args` is a JS object containing several data-driven functions and variables. All data-driven functions are passed in an input `row`, which is the data bound to the visual object got clicked, as well as a JS object `args` containing useful info about the current view (see the table in [Canvas.addAxes](#caddaxes)). More details:
+
+* `selector`: returns a boolean indicating whether visual objects to which `row` is bound to can trigger this jump. This function is required for all jump types except literal zooms. Generally, if `row` is null, this function should return false to avoid making things like axes labels/ticks trigger a jump or become clickable. 
+* `predicate`: returns a set of predicates (JS objects that describe an AND/OR/EQ binary expression tree) in a JS object. Similar to [_project.setInitialStates_](#psetinitial), each predicate is used to select data of the one layer on `destCanvas`. Note that for `highlight`, this selection is done in the frontend and highlights all selected objects (and dims non-selected objects). For other jump types, this filtering is done in the backend (i.e. non-selected data is not passed to frontend). 
+
+	Also note that predicates of the current canvas can be retrieved from `args.predicates`, some of which can be included in the returned predicates to enable predicate chaining. 
+	
+	
+* `viewport`: returns the viewport location after the jump, required for `semantic_zoom`, `geometric_semantic_zoom` and `load`. To specify a constant viewport, return a JS object with one property `constant` mapping to an array of two numbers, which are respectively the `x` and `y` coordinates of the top lefthand corner of the viewport (in the coordinate system set up by `destCanvas`). 
 * `name`: returns the name of this jump. This name is shown in the popover menu after the visualization user clicks on a visual object. This argument if optional: the default name for a jump is the ID of `destCanvas`. 
 * `sourceView` and `destView`: two view objects used to indicate that view coordination only happens when `sourceCanvas` is in `sourceView` and `destCanvas` is in `destView`. 
-* `noPrefix`: if this key is used and set to be true (JavaScript Boolean), there will be no automatic prefix like "ZOOM IN" or "LOAD SOME VIEW with", just the name designated to the jump itself.
+* `noPrefix`: if set to true, there will be no automatic prefix like "ZOOM IN" or "LOAD SOME VIEW with" attached to a jump option. By default this is set to false. 
+* `slideDirection`: a number in [0, 360) indicating the direction of the `slide` jump. By default the sliding direction is 0, i.e., sliding towards east. 
+* `slideSuperman`: if set to true, the sliding animation will have a superman flying. By default this is set to false. 
 
-Some examples can be found [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba_cmv/nba_cmv.js#L100 "Source").
+Some examples can be found [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba_cmv/nba_cmv.js#L100-L243"Source").
+
+<!--
+To specify a viewport centered at certain visual object, return a JS object with one property `tuplecenter` mapping to an array of _L_ predicates (a JS object which describes an AND/OR/EQ binary expression tree). _L_ is the number of layers on `destCanvas`. Exactly one of the _L_ predicates should be non-empty, which should filter exactly one record on the corresponding layer. The new viewport will center at the centroid of that record. 
+-->
