@@ -94,8 +94,8 @@ Adds axes to the canvas. Note that this is for creating axes that will be dynami
 
 and returns an array of axis objects. An axis object is a JS object containing a couple fields: 
 * `dim`, required, indicates the dimension (either `x` or `y`); 
-* `axis`, required, is a [d3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis;
-* `scale`, required, is a [d3 scale object](https://github.com/d3/d3-axis#axis_scale) specifying the mapping from the axis domain to the "visual canvas range",  e.g., `[0, args.canvasW/args.canvasH]`;
+* `axis`, required, is a [D3 axis object](https://github.com/d3/d3-axis#axisTop) indicating the orientation of the axis;
+* `scale`, required, is a [D3 scale object](https://github.com/d3/d3-axis#axis_scale) specifying the mapping from the axis domain to the "visual canvas range",  e.g., `[0, args.canvasW/args.canvasH]`;
 * `translate`, required, is the amount of translation of the axis relative to the top lefthand corner of the view;
 * `styling`, optional, is a custom function that styles axis elements. It's passed in a `<g>` where the axis is drawn. 
 
@@ -117,28 +117,37 @@ Alternatively, users should clean/transform their data outside Kyrix if it's mor
 
 
 ## Layer
-<a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Layer.js#L8 "Source")
+<a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L8 "Source")
 
-Constructs a layer object. `transform` is a transform object, which is used as the data source for rendering this layer. For static layers, `transform` can be specified as `null`. `is_static` is a boolean representing whether this layer is static or not. 
+Constructs a layer object. `transform` is a [transform object](#tconstructor), which is used as the data source for rendering this layer. For static layers, `transform` can be specified as `null`. `is_static` is a boolean representing whether this layer is static. If `is_static=false`, the layer is a called a dynamic layer. Static layers do not change when the user pans or zooms. Dynamic layers respond to user actions, and trigger dynamic data fetching. 
 
-<a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Layer.js#L29 "Source")
+<a name="laddplacement" href="#laddplacement">:link:</a> _Layer.**addPlacement**(placement)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L34 "Source")
 
-Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a JS object with four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. To specify bounding boxes that span the entire canvas, a shortcut is to specify any of the fields as `full`. Some examples are [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/placements.js#L1). 
+Associates a placement function with a _dynamic_ layer (do not call this function for static layers). This placement function calculates a bounding box for each row in the transform result of this layer, and should be specified as a JS object with four fields: `centroid_x`, `centroid_y`, `width` and `height`. Each of these fields can be either a constant or a column from the data transform result. To specify bounding boxes that span the entire canvas, a shortcut is to specify any of the fields as `full`. Some examples are [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/placements.js#L1). 
 
-<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRenderingFunc**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Layer.js#L53 "Source")
+<a name="laddrendering" href="#laddrendering">:link:</a> _Layer.**addRenderingFunc**(rendering)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L58 "Source")
 
 Associates a rendering function with a layer. This rendering function is passed in the following:
-- an HTML SVG element where the SVG visualizations are drawn. 
-- a JS array containing a set of data rows. Each row is a JS object mapping field names (specified in the data transform of this layer) to data values. These data rows are all rows whose bounding boxes (specified in the placement function) intersect with the current viewport. So they are only a small part of all data on the current canvas. Note that a data value is typed string by default. So make sure to cast it to number format before assigning them to numeric visual properties.  
-- a JS object containing some useful info. In addition to everything [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/front-end/js/globalVar.js#L38), there are also `viewportX` and `viewportY`, which are the current viewport coordinates (top left-hand corner). 
+- `svg`: an HTML SVG element which the rendering function attaches visual marks to;
+- `data`: a JS array containing a set of data rows. Each row is a JS object mapping field names (specified in/generated by the data transform of this layer) to data values. These are all rows whose bounding boxes (specified in the placement function) intersect with the current viewport. So they are only a subset of all data on the current canvas. Note that a data value is **typed string** by default. So make sure to cast it to number format before assigning them to numeric visual properties;
+- `args`: a JS object containing some useful info about the current **view** that the layer is displayed in. In addition to everything shown in the table in [Canvas.addAxes](#caddaxes), there are also `viewportX`/`viewportY`, which are the current viewport coordinates (top left-hand corner), and the id of the layer `layerId`. 
 
-This rendering function should create SVG elements based on data rows, and does not return anything. There are several constraints on what this function should do:
+This rendering function should create SVG elements based on data rows, and does not return anything. There are several constraints on this function:
 * It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/renderers.js#L25);
-* It should use D3's data joins to bind data to visual elements. This is used later by the frontend to perform data-driven zooms. Note that the data bound to visual elements should be from the original input argument, you should not modify them in any way.
+* To enable data-driven [jumps](#jconstructor), you should use D3's data joins to bind data to visual elements.   
+* Do not modify `data` in any way. 
+* The renderer should not register any mouse-dragging related event listeners such as `dragstart` or `d3.zoom`. Mouse movement event listeners (e.g. `mouseover` or `mouseout`) used to show things upon hover are fine.
 
-An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/renderers.js#L24). 
+An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L24). 
+
+<a name="laddtooltip" href="#laddtooltip">:link:</a> _Layer.**addTooltip**(tooltipColumns, tooltipAliases)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L77 "Source")
+Enables the user to see a tooltip of data fields when hovering over a visual mark on this layer. `tooltipColumns` is an array of data fields to be displayed. `tooltipAliases`, an optional array of strings, allows the fields to be displayed differently than the original database field name. For example, when`tooltipColumns=[studentName, courseId]`, setting `tooltipAliases=["Name of student", "Course ID"]` would make the tooltip more readable. If `tooltipAliases` is present, it must have the same number of elements as `tooltipColumns`. 
+
+Enabling tooltip requires that data is bound to visual marks. A common mistake is often made when using data generated by some D3 APIs (e.g. [d3-treemap](https://github.com/d3/d3-hierarchy#treemap)). The data items generated often have the meaningful data fields stored in a nested `data` field, i.e. `data.data`. You need to flat them out as the outermost fields to make this `addTooltip` API work. 
+
 
 <a name="lsetfetchingscheme" href="#lsetfetchingscheme">:link:</a> _Layer.**setFetchingScheme**(fetchingScheme, deltaBox)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Layer.js#L77 "Source")
+Sets the scheme of data fetching for this layer. `fetchingScheme` can be either `dbox` (dynamic boxes) or `tiling` (using tiles). If specified as `dbox`, you can optionally specify whether to use `deltaBox`. If `deltaBox` is set to true, performance gain should be observed but the renderer of this layer must be able to render a subset of all data in the viewport. See also [Project.setFetchingScheme](#psetfetchingscheme).
 
 
 ## Jump
