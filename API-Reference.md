@@ -133,7 +133,7 @@ Associates a rendering function with a layer. This rendering function is passed 
 - `args`: a JS object containing some useful info about the current **view** that the layer is displayed in. In addition to everything shown in the table in [Canvas.addAxes](#caddaxes), there are also `viewportX`/`viewportY`, which are the current viewport coordinates (top left-hand corner), and the id of the layer `layerId`. 
 
 This rendering function should create SVG elements based on data rows, and does not return anything. There are several constraints on this function:
-* It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/renderers.js#L25);
+* It should create a `<g>` element [at the beginning](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L25);
 * To enable data-driven [jumps](#jconstructor), you should use D3's data joins to bind data to visual elements.   
 * Do not modify `data` in any way. 
 * The renderer should not register any mouse-dragging related event listeners such as `dragstart` or `d3.zoom`. Mouse movement event listeners (e.g. `mouseover` or `mouseout`) used to show things upon hover are fine.
