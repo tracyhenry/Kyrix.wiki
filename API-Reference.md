@@ -1,3 +1,4 @@
+
 Kyrix offers a concise set of declarative primitives for creating scalable visualizations. This wiki serves as an API reference. Users should refer to our [tutorial wiki](https://github.com/tracyhenry/Kyrix/wiki/Tutorial) for more details on the concepts and their relationships in the Kyrix declarative model. 
 
 ## Project 
@@ -155,13 +156,46 @@ Sets the scheme of data fetching for this layer. `fetchingScheme` can be either 
 ## Jump
 <a name="jconstructor" href="#jconstructor">:link:</a> _**Jump**(sourceCanvas, destCanvas, type, optional_args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Jump.js#L8 "Source")
 
-Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be one of following:
-* `literal_zoom_in` or `literal_zoom_out`: the [rainforest example](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/img/forest_demo.gif) uses literal zooms. 
-* `semantic_zoom`: the [NBA example](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/img/nba_demo.gif) adopts semantic zooms. Zooming-back is automatically enabled for semantic zoom.
-* `geometric_semantic_zoom`: the [USMap example](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/img/usmap_demo.gif) has a geometric semantic zoom. For two canvases connected by a geometric semantic zoom, one canvas is simply a higher-resolution version of the other (e.g. state-level and county-level crime rates). This is different from semantic zoom where two canvases can have completely unrelated coordinate systems. Zooming-back is automatically enabled for geometric semantic zoom.
-* `load`: this jump type loads a canvas in a view. The [multi-view version](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/img/nba_cmv.gif) of the NBA example has such a jump. 
-* `highlight`: this type of jump implements coordinated highlighting between two views. The [multi-view version](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/img/nba_cmv.gif) of the NBA example has such a jump. 
+Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be one of following (you can click on the a GIF to see the code for that example):
 
+**`literal_zoom_in`** or **`literal_zoom_out`**. Similar to Google Maps, the user can spin the mouse wheel or click on a zoom button to zoom in/out, and use mouse dragging to pan:
+<p align="center">
+<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/forest">
+<img src="https://media.giphy.com/media/efIVT8V355s9Ot0xqH/giphy.gif" width = "450"/>
+</a>
+</p>
+
+**`semantic_zoom`**. Zoom-like transition to connect two canvases with different coordinate systems. Zooming-back is automatically enabled for a semantic zoom:
+<p align="center">
+<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba">
+<img src="https://media.giphy.com/media/Uqk3O8tezy9p9XT0Pp/giphy.gif" width = "400"/>
+</a>
+</p>
+
+**`geometric_semantic_zoom`**. A mix of a literal zoom and a semantic zoom. Similar to a literal zoom, for two canvases connected by a geometric semantic zoom, one canvas is simply a higher-resolution version of the other (e.g. state-level and county-level crime rates). Similar to a semantic zoom,  it allows the user to click on a object and zoom into the viewport centered at that object. Zooming-back is automatically enabled for a geometric semantic zoom:
+<p align="center">
+<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/USMap">
+<img src="https://media.giphy.com/media/ifY54Kuou1tXooFQTW/giphy.gif" width = "450"/>
+</a>
+</p>
+
+**`load`**.  Loads a canvas in a view:
+<p align="center">
+<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba_cmv">
+<img src="https://media.giphy.com/media/MZvlkZ9G57BNHEG2Ga/giphy.gif" width = "500"/>
+</a>
+</p>
+
+
+
+**`highlight`**. Coordinated highlighting between two views. See the GIF immediately above. 
+
+**`slide`**. Slide transition to connect two canvases with possibly different coordinates:
+<p align="center">
+<img src="https://media.giphy.com/media/IzWxU2Zwub16HMOauh/giphy.gif" width = "400"/>
+</p>
+
+---
 For literal zooms, `optional_args` is not needed. Kyrix will automatically enable double-click-based literal zooming. For the rest of the jump types, several additional parameters need to be provided in `optional_args`. Despite having sharp differences in looks, these jump types actually have one thing in common: they are all triggered by clicking on a visual object in one canvas, and then another canvas gets updated in some way (e.g. being zoomed into, being loaded). 
 
 More specifically, `optional_args` is a JS object containing several data-driven functions and variables. All data-driven functions are passed in an input `row`, which is the data bound to the visual object got clicked, and a JS object containing useful info in [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/front-end/js/globalVar.js#L38). More details:
