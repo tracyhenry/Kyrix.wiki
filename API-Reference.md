@@ -77,7 +77,7 @@ Adds a [layer](#layer) to a canvas. Layers in a canvas are numbered from 0 in th
 
 Adds axes to the canvas. Note that this is for creating axes that will be dynamically updated as the viewport changes. Static axes can be created using static layers. 
 
-`axes` is a JS function being passed in an object containing some useful info about the **current view** that the canvas is displayed in:
+`axes` is a JS function being passed in a parameter `args`, which is a JS object with some useful info about the **view** that the canvas is displayed in:
 | Parameter         | Description                                          |
 |-------------------|------------------------------------------------------|
 | `canvasId`        | The id of the current canvas.                        |
@@ -102,16 +102,19 @@ and returns an array of axis objects. An axis object is a JS object containing a
 Axes will be rendered in the order they are in the returned array. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/dots-uniform/renderers.js#L21). 
 
 ## Transform
-<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Transform.js#L30 "Source")
+<a name="tconstructor" href="#tconstructor">:link:</a> _**Transform**(query, db, transform_func, schema, separable)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Transform.js#L26 "Source")
 
 Constructs a transform object. Details on the arguments:
 * `query`: the SQL query to fetch raw data;
 * `db`: the DB name that `query` is run in. 
-* `tranform_func`: a function that transforms SQL query result into desired format. It is passed in a row in the SQL query result, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/examples/nba/transforms.js#L6). This function can be specified as an empty string, which indicates that raw query results do not need to be "cooked" in anyway. 
+* `tranform_func`: a function that transforms the SQL query results into desired format. It is passed in a row in the SQL query results, the width & height of the canvas, and the [rendering parameters](#paddrenderingparam), and returns a transformed row. Currently, you need to specify a new JS array `ret` at the beginning of the function body and return `Java.to(ret ,"java.lang.String[]")`. An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/transforms.js#L6). This function can be specified as an empty string, which indicates that raw query results do not need to be "cooked" in anyway. 
 * `schema`: an array of strings representing the names of the fields of the transformed records. If `transform_func` is an empty string, this array can be an empty array. The names will then be inferred from the SQL query result metadata. 
 * `separable`: a boolean representing whether `tranform_func` takes as input one row (separable) or all rows (non-separable) in the SQL query result. Right now the system only supports separable cases, so this argument has no effect. 
 
-Users should clean/transform their data outside Kyrix if it's more convenient. 
+Note that a null value in the query result is converted to an empty string before being passed into `transform_func`. To avoid unexpected behaviors, make sure to clean up null values in the database beforehand. 
+
+Alternatively, users should clean/transform their data outside Kyrix if it's more convenient. 
+
 
 ## Layer
 <a name="lconstructor" href="#lconstructor">:link:</a> _**Layer**(transform, is_static)_ [<>](https://github.com/tracyhenry/Kyrix/blob/c6ed85052dc8144f08cb15221bec889840e79611/compiler/src/Layer.js#L8 "Source")
