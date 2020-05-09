@@ -138,6 +138,7 @@ This rendering function should create SVG elements based on data rows, and does 
 * To enable data-driven [jumps](#jconstructor), you should use D3's data joins to bind data to visual elements.   
 * Do not modify `data` in any way. 
 * The renderer should not register any mouse-dragging related event listeners such as `dragstart` or `d3.zoom`. Mouse movement event listeners (e.g. `mouseover` or `mouseout`) used to show things upon hover are fine.
+* To make an SVG element stay size-invariant during a literal zoom (see [Jumps](#jump)), you need to add a class `kyrix-retainsizezoom` to it. Points of interests (e.g. restaurants) on Google Maps are an example of where this is useful. If this class does not exist on an SVG element, this element will be scaled during a literal zoom. Background maps are an example. 
 
 An example is [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/nba/renderers.js#L24). 
 
