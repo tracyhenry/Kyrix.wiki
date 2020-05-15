@@ -1,0 +1,3 @@
+Kyrix-S is an extension to the core Kyrix system, providing a simple declarative grammar for authoring large-scale zooming-based scatterplots, which we call _**Scalable Scatterplot Visualizations**_ (or _**SSV**_). Kyrix-S's declarative grammar is a high-level concise grammar built on top of the lower-level Kyrix grammar, which enables authoring of a complex SSV in tens of lines of JSON.
+
+# An Example
