@@ -12,7 +12,7 @@ The above GIF shows an SSV of NBA basketball games in the season of 2017~2018. T
 
 
 To author this SSV using Kyrix-S, you only need to write the following JSON specification:
-```JSON
+```javascript
 {
     data: {  
         db: "nba",  
