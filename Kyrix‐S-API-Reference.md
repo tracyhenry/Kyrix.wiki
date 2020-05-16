@@ -1,5 +1,7 @@
 
 
+
+
 Kyrix-S is an extension to the core Kyrix system, providing a simple declarative grammar for authoring large-scale zooming-based scatterplots, which we call _**Scalable Scatterplot Visualizations**_ (or _**SSV**_). Kyrix-S's declarative grammar is a high-level concise grammar built on top of the lower-level Kyrix grammar, which enables authoring of a complex SSV in tens of lines of JSON.
 
 # An Example
@@ -60,41 +62,60 @@ Run the following commands in the root folder to bring up this application after
 ```
 More examples can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/template-api-examples). 
 
-# Author an SSV with Kyrix-S
+# Authoring an SSV with Kyrix-S
 An an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#addssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify an SSV in JSON in the following. 
 
 ## A Declarative Grammar for SSVs
 There are several components in this grammar, some of which have subcomponents. Here we provide a detailed description. 
 
-* `data`
-  This component defines the data being visualized. 
-  * `query`
-    A SQL query to fetch data for the SSV. Each record in the query result should correspond to one object in the scatterplot. 
-  * `db`
-  The database in which `data.query` should be run.
-  * `columnNames`
-  An optional array specifying the field names for the query results. This is used in specifying [layout](#layout)-related information or [tooltips](#markshovertooltip). If not specified, Kyrix-S will use the column names returned by the database. 
-* `layout`
-  This component controls the placement of the marks in the multi-scale zooming space. 
-  * `x`
-    This subcomponent defines the horizontal axis of the SSV.
-	* `field`
-	A quantitative field in the query result that maps to the horizontal axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
-	* `extent`
-	An optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
+* **`data`**: defines the data being visualized. 
+  * **`query`**: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one object in the scatterplot. 
+  * **`db`**: the database in which `data.query` should be run.
+  * **`columnNames`**: an optional array specifying the field names for the query results. This is used in specifying [layout](#layout)-related information, [aggregation](#marksclusteraggregate) or [tooltips](#markshovertooltip). If not specified, Kyrix-S will use the column names returned by the database. 
+* **`layout`**: controls the placement of the marks in the multi-scale zooming space. 
+  * **`x`**: defines the horizontal axis of the SSV.
+	* **`field`**: a quantitative field in the query result that maps to the horizontal axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
+	* **`extent`**: an optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
     
-  * `y`
-     This subcomponent defines the vertical axis of the SSV.
-	* `field`
-	A quantitative field in the query result that maps to the vertical axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
-	* `extent`
-	An optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
+  * **`y`**: defines the vertical axis of the SSV.
+	* **`field`**: a quantitative field in the query result that maps to the vertical axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
+	* **`extent`**: an optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
 
-  * `z`
-    This component defines how objects are distributed across zoom levels. 
-    * `field`
-    A quantitative field in the query result which indicates that distribution of objects across zoom levels is based on ranking of this field. 
-    * `order`
-    Can be either `asc` or `desc`, indicating that the smaller/larger `field` is, the more likely that an object will appear on top zoom levels. 
-  * `overlap`
-  A number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _lower bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
+  * **`z`**: defines how objects are distributed across zoom levels. 
+    * **`field`**: a quantitative field in the query result which indicates that distribution of objects across zoom levels is based on ranking of this field. 
+    * **`order`**: can be either `asc` or `desc`, indicating that the smaller/larger `field` is, the more likely that an object will appear on top zoom levels. 
+  * **`overlap`**: a number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _lower bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
+
+* **`marks`**: defines the visual representation of one or more objects, and is consisted of two components, `cluster` and `hover`. 
+  * **`cluster`**: cluster marks are static marks rendering one or a cluster of objects. 
+    * **`mode`**: defines one of the five types of visual marks: [`circle`](#an-example), [`heatmap`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_heatmap.js), [`radar`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_radar.js), [`pie`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_pie.js) or [`custom`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). The last mode `custom` requires a custom renderer (see [marks.cluster.custom](#marksclustercustom)), and the maximum width/height of an object (see [marks.cluster.config.bboxW](#marksclusterconfigbboxw)). 
+    * **`aggregate`**: defines the aggregation information needed to render a cluster of objects, and is consisted of an array of `measures` and `dimensions`, which together forming a SQL aggregation query. 
+      * **`measures`**: defines what aggregation statistic to be calculated and on what fields, and is optional. If not specified, by default Kyrix-S computes `count(*)` for each cluster of objects. If specified, it should be an array with each element being an object with the following fields:
+	      * **`field`**: name of the field on which this aggregation statistic is calculated, which should be either `*` when specifying `count`, or a quantitative field from the query results. 
+	      * **`function`**: the aggregation statistic to be calculated, and can be one of `count`, `sum`, `avg`, `min`, `max`and `sqrsum`. 
+	      * **`extent`**: an optional two-number array specifying the range of the calculated aggregation statistic. Required for `radar`. 
+
+         In the case where you want to specify the same function for many fields, you can instead specify this component as an object, with `field` being an array of field names, `function` being the aggregation statistic, and `extent` being the range for all measures. See [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/template-api-examples/SSV_radar.js#L43-L56) for an example.
+         For modes `circle`, `heatmap` and `pie`, at most one measure can be specified. 
+      * **`dimensions`**: defines how objects are grouped when calculating aggregation statistics, and is optional. If not specified, no grouping is performed. If specified, it should be an array with each element being an object with the following fields:
+        * **`field`**: name of the field of a grouping column, which should be a categorical field from the query results. 
+        * **`domain`**: an array of strings indicating all possible values of `field`.
+
+         For modes `circle`, `heatmap` and `radar`, grouping is not supported. So you do not need to specify `dimensions` for those modes. 
+
+    * **`custom`**: a rendering function `f(svg, data, args)` for the [`custom` mode](#marksclustermode) which converts a set of data items `data` to visual marks, and attaches them to `svg`. Each data item in `data` is the representative object of a cluster of objects, with an additional  field`clusterAgg` containing aggregation statistics of this cluster. To access the size of the cluster, you can write `d.clusterAgg["count(*)"]` where `d` is the data item. If there is grouping, you can write `d.clusterAgg["medical_male_avg(salary)"]`, which is the average salary of male employees in the medical department in this cluster. 
+    This rendering function is very similar to a Kyrix layer renderer. See more constraints in the [Kyrix API reference](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering), as well as [an example](). 
+    * **`config`**: a set of optional parameters for customizing the looks of the cluster marks. 
+      * **`bboxW`**: the width of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
+      * **`bboxH`**: the height of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
+      * **`circleMinSize`**: the minimum size of the circles in the `circle` mode. Default is 
+      * **`circleMaxSize`**: the maximum size of the circles in the `circle` mode. 
+      * **`heatmapRadius`**: the radius of an object in the `heatmap` mode.
+      * **`heatmapOpacity`**: the opacity of heatmaps in the `heatmap` mode.
+      * **`radarRadius`**: the radius of a radar in the `radar` mode.
+      * **`radarTicks`**: the number of ticks on an axis of a radar in the `radar` mode. 
+      * **`pieInnerRadius`**: the inner radius of a pie in the `pie` mode.
+      * **`pieOuterRadius`**: the outer radius of a pie in the `pie` mode. 
+      * **`pieCornerRadius`**: the corner radius of a pie in the `pie` mode.
+      * **`padAngle`**: the amount of padding between pies in the `pie` mode. 
+  * **`hover`**: 
