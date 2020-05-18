@@ -103,8 +103,7 @@ There are several components in this grammar, some of which have subcomponents. 
 
          For modes `circle`, `heatmap` and `radar`, grouping is not supported. So you do not need to specify `dimensions` for those modes. 
 
-    * **`custom`**: a rendering function `f(svg, data, args)` for the [`custom` mode](#marksclustermode) which converts a set of data items `data` to visual marks, and attaches them to `svg`. Each data item in `data` is the representative object of a cluster of objects, with an additional  field`clusterAgg` containing aggregation statistics of this cluster. To access the size of the cluster, you can write `d.clusterAgg["count(*)"]` where `d` is the data item. If there is grouping, you can write `d.clusterAgg["medical_male_avg(salary)"]`, which is the average salary of male employees in the medical department in this cluster. 
-    This rendering function is very similar to a Kyrix layer renderer. See more constraints in the [Kyrix API reference](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering), as well as [an example](). 
+    * **`custom`**: a rendering function `f(svg, data, args)` for the [`custom` mode](#marksclustermode) which converts a set of data items `data` to visual marks, and attaches them to `svg`. Each data item in `data` is the representative object of a cluster of objects, with an additional  field`clusterAgg` containing aggregation statistics of this cluster. To access the size of the cluster, you can write `d.clusterAgg["count(*)"]` where `d` is the data item. If there is grouping, you can write `d.clusterAgg["medical_male_avg(salary)"]`, which is the average salary of male employees in the medical department in this cluster. `args` is a dictionary containing lots of useful information about the encompassing Kyrix application, similar to the input of a [Kyrix layer renderer](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering), as well as [an example](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). 
     * **`config`**: a set of optional parameters for customizing the looks of the cluster marks. 
       * **`bboxW`**: the width of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
       * **`bboxH`**: the height of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
@@ -118,4 +117,30 @@ There are several components in this grammar, some of which have subcomponents. 
       * **`pieOuterRadius`**: the outer radius of a pie in the `pie` mode. 
       * **`pieCornerRadius`**: the corner radius of a pie in the `pie` mode.
       * **`padAngle`**: the amount of padding between pies in the `pie` mode. 
-  * **`hover`**: 
+  * **`hover`**: hover marks are shown when the user mouses over a cluster mark. This component is optional. 
+    * **`rankList`**: hover marks that show representative objects from a cluster. The ranking of objects is defined in [`layout.z`](#layoutz).  Cannot be specified together with [`marks.hover.tooltip`](#markshovertooltip). 
+      * **`mode`**: either `tabular` which displays representative objects in a table, or `custom`, which is used to customize how objects are rendered. For `custom`, `bboxW` and `bboxH` must be specified in [`marks.hover.rankList.config`](#markshoverranklistconfig) indicating the size of the bounding box of an object. 
+      * **`topk`**: an integer greater than 0, indicating how many representative objects are displayed upon hovering. 
+      * **`fields`**: an array of fields that will be displayed in the `tabular` mode. 
+      * **`custom`**: the custom renderer for the `custom` mode. See more descriptions at [marks.cluster.custom](#marksclustercustom). 
+      * **`orientation`**: the direction in which representative objects are positioned, could be either `horizontal` or `vertical`. 
+      * **`config`**: a set of optional parameters for customizing the looks of the hover marks.
+        * **`bboxW`**: the width of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
+        * **`bboxH`**: the height of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
+        * **`hoverTableCellWidth`**: the width of a cell in the `tabular` mode. Default is 100. 
+        * **`hoverTableCellHeight`**: the height of a cell in the `tabular` mode. Default is 50. 
+
+    * **`tooltip`**: shows simple tooltips about a cluster, instead of a ranked list of objects. Cannot be specified together with [`marks.hover.rankList`](#markshoverranklist). 
+      * **`columns`**: an array of fields of the representative object to be displayed. The fields should exist in [`data.columnNames`](#datacolumnnames) if it is specified, or in the result returned by [`data.query`](#dataquery). 
+      * **`aliases`**: an array of aliases for the fields specified in [`columns`](#markshovertooltipcolumns). Should have the same number of elements as [`columns`](#markshovertooltipcolumns).
+    * **`boundary`**: hover marks that show the boundary of clusters. Can be either `bbox`, which shows the boundary as the boundingbox, or `convexhull`, which shows a polygonal enclosure of the cluster. 
+* **`config`**: a set of optional _global_ parameters for customizing the SSV. 
+  * **`axis`**: a boolean representing whether axes are displayed. Default to `false`. 
+  * **`xAxisTitle`**: the title of the x axis. Default to [`layout.x.field`](#layoutxfield).
+  * **`yAxisTitle`**: the title of the y axis. Default to [`layout.y.field`](#layoutyfield).
+  * **`numLevels`**: number of zoom levels in the SSV. Default to 10.
+  * **`topLevelWidth`**: width of the top level. Default to 1000.
+  * **`topLevelHeight`**: height of the top level. Default to 1000. 
+  * **`zoomFactor`**: zoom factor between adjacent levels. Default to 2. 
+  * **`legendTitle`**: title of the legend panel. Default to `"legend"`. Currently only applicable in pie charts.
+  * **`legendDomain`**: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
