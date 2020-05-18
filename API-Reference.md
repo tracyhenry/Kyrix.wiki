@@ -20,7 +20,7 @@ Adds a [canvas](#canvas) to a project.
 
 Adds a [jump](#jump) to a project. 
 
-<a name="paddssv" href="#addssv">:link:</a> _project.**addSSV**(ssv, args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L259 "Source")
+<a name="paddssv" href="#paddssv">:link:</a> _project.**addSSV**(ssv, args)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/index.js#L259 "Source")
 
 Adds a Scalable Scatterplot Visualization (SSV) to the project. `ssv` is a JSON object with specifications of the SSV in the declarative grammar offered by Kyrix-S. Details of the grammar can be found in the [documentation of Kyrix-S](https://github.com/tracyhenry/Kyrix/wiki/Kyrix%E2%80%90S-API-Reference). `args`, which is optional, is an object with two optional fields: `view` and `pyramid`. `view` is a [view object](#View). If `view` is not specified, this method creates a new view with the initial canvas being the first zoom level of the SSV. Specifying a `view` serves as an indication that no new view needs to be created. `pyramid` is an array of canvases. If `pyramid` is specified, this method adds a new layer to each canvas in the array, resulting in `pyramid.length` zoom levels in the SSV. If `pyramid` is not specified, this methods adds a set of new canvases into the project, each with one layer representing one zoom level. The number of canvases created is specified in `ssv`. 
 
