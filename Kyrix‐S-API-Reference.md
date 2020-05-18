@@ -68,79 +68,77 @@ An an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](h
 ## A Declarative Grammar for SSVs
 There are several components in this grammar, some of which have subcomponents. Here we provide a detailed description. 
 
-* **`data`**: defines the data being visualized. 
-  * **`query`**: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one object in the scatterplot. 
-  * **`db`**: the database in which `data.query` should be run.
-  * **`columnNames`**: an optional array specifying the field names for the query results. This is used in specifying [layout](#layout)-related information, [aggregation](#marksclusteraggregate) or [tooltips](#markshovertooltip). If not specified, Kyrix-S will use the column names returned by the database. 
-* **`layout`**: controls the placement of the marks in the multi-scale zooming space. 
-  * **`x`**: defines the horizontal axis of the SSV.
-	* **`field`**: a quantitative field in the query result that maps to the horizontal axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
-	* **`extent`**: an optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
-    
-  * **`y`**: defines the vertical axis of the SSV.
-	* **`field`**: a quantitative field in the query result that maps to the vertical axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
-	* **`extent`**: an optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
+* <a name="data" href="#data">**`data`**</a>: defines the data being visualized. 
+  *  <a name="dataquery" href="#dataquery">**`query`**</a>: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one object in the scatterplot. 
+  *  <a name="datadb" href="#datadb">**`db`**</a>: the database in which `data.query` should be run.
+  *  <a name="datacolumnnames" href="#datacolumnnames">**`columnNames`**</a>: an optional array specifying the field names for the query results. This is used in specifying [layout](#layout)-related information, [aggregation](#marksclusteraggregate) or [tooltips](#markshovertooltip). If not specified, Kyrix-S will use the column names returned by the database. 
+* <a name="layout" href="#layout">**`layout`**</a>: controls the placement of the marks in the multi-scale zooming space. 
+  * <a name="layoutx" href="#layoutx">**`x`**</a>: defines the horizontal axis of the SSV.
+     * <a name="layoutxfield" href="#layoutxfield">**`field`**</a>: a quantitative field in the query result that maps to the horizontal axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
+	* <a name="layoutxextent" href="#layoutxextent">**`extent`**</a>: an optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
+  * <a name="layouty" href="#layouty">**`y`**</a>: defines the vertical axis of the SSV.
+	* <a name="layoutyfield" href="#layoutyfield">**`field`**</a>: a quantitative field in the query result that maps to the vertical axis of the SSV. This should be one of [`data.columnNames`](#datacolumnnames) (if specified), or one of the column names returned in the query results by the database. 
+	* <a name="layoutyextent" href="#layoutyextent">**`extent`**</a>: an optional two-number array `[a, b]` indicating the visible range of the field. `a` can be larger than `b`. If not specified, min/max value of `x.field` will be used as the visible range. 
+  * <a name="layoutz" href="#layoutz">**`z`**</a>: defines how objects are distributed across zoom levels. 
+    * <a name="layoutzfield" href="#layoutzfield">**`field`**</a>: a quantitative field in the query result which indicates that distribution of objects across zoom levels is based on ranking of this field. 
+    * <a name="layoutzorder" href="#layoutzorder">**`order`**</a>: can be either `asc` or `desc`, indicating that the smaller/larger `field` is, the more likely that an object will appear on top zoom levels. 
+  * <a name="layoutoverlap" href="#layoutoverlap">**`overlap`**</a>: a number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _lower bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
 
-  * **`z`**: defines how objects are distributed across zoom levels. 
-    * **`field`**: a quantitative field in the query result which indicates that distribution of objects across zoom levels is based on ranking of this field. 
-    * **`order`**: can be either `asc` or `desc`, indicating that the smaller/larger `field` is, the more likely that an object will appear on top zoom levels. 
-  * **`overlap`**: a number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _lower bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
-
-* **`marks`**: defines the visual representation of one or more objects, and is consisted of two components, `cluster` and `hover`. 
-  * **`cluster`**: cluster marks are static marks rendering one or a cluster of objects. 
-    * **`mode`**: defines one of the five types of visual marks: [`circle`](#an-example), [`heatmap`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_heatmap.js), [`radar`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_radar.js), [`pie`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_pie.js) or [`custom`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). The last mode `custom` requires a custom renderer (see [marks.cluster.custom](#marksclustercustom)), and the maximum width/height of an object (see [marks.cluster.config.bboxW](#marksclusterconfigbboxw)). 
-    * **`aggregate`**: defines the aggregation information needed to render a cluster of objects, and is consisted of an array of `measures` and `dimensions`, which together forming a SQL aggregation query. 
-      * **`measures`**: defines what aggregation statistic to be calculated and on what fields, and is optional. If not specified, by default Kyrix-S computes `count(*)` for each cluster of objects. If specified, it should be an array with each element being an object with the following fields:
-	      * **`field`**: name of the field on which this aggregation statistic is calculated, which should be either `*` when specifying `count`, or a quantitative field from the query results. 
-	      * **`function`**: the aggregation statistic to be calculated, and can be one of `count`, `sum`, `avg`, `min`, `max`and `sqrsum`. 
-	      * **`extent`**: an optional two-number array specifying the range of the calculated aggregation statistic. Required for `radar`. 
+* <a name="marks" href="#marks">**`marks`**</a>: defines the visual representation of one or more objects, and is consisted of two components, `cluster` and `hover`. 
+  * <a name="markscluster" href="#markscluster">**`cluster`**</a>: cluster marks are static marks rendering one or a cluster of objects. 
+    * <a name="marksclustermode" href="#marksclustermode">**`mode`**</a>: defines one of the five types of visual marks: [`circle`](#an-example), [`heatmap`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_heatmap.js), [`radar`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_radar.js), [`pie`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_pie.js) or [`custom`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). The last mode `custom` requires a custom renderer (see [marks.cluster.custom](#marksclustercustom)), and the maximum width/height of an object (see [marks.cluster.config.bboxW](#marksclusterconfigbboxw)). 
+    * <a name="marksclusteraggregate" href="#marksclusteraggregate">**`aggregate`**</a>: defines the aggregation information needed to render a cluster of objects, and is consisted of an array of `measures` and `dimensions`, which together forming a SQL aggregation query. 
+      * <a name="marksclusteraggregatemeasures" href="#marksclusteraggregatemeasures">**`measures`**</a>: defines what aggregation statistics to be calculated and on what fields, and is optional. If not specified, by default Kyrix-S computes `count(*)` for each cluster of objects. If specified, it should be an array with each element being an object with the following fields:
+	      * <a name="marksclusteraggregatemeasuresfield" href="#marksclusteraggregatemeasuresfield">**`field`**</a>: name of the field on which this aggregation statistic is calculated, which should be either `*` when specifying `count`, or a quantitative field from the query results. 
+	      * <a name="marksclusteraggregatemeasuresfunction" href="#marksclusteraggregatemeasuresfunction">**`function`**</a>: the aggregation statistic to be calculated, and can be one of `count`, `sum`, `avg`, `min`, `max`and `sqrsum`. 
+	      * <a name="marksclusteraggregatemeasuresextent" href="#marksclusteraggregatemeasuresextent">**`extent`**</a>: an optional two-number array specifying the range of the calculated aggregation statistic. Required for `radar`. 
 
          In the case where you want to specify the same function for many fields, you can instead specify this component as an object, with `field` being an array of field names, `function` being the aggregation statistic, and `extent` being the range for all measures. See [here](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/examples/template-api-examples/SSV_radar.js#L43-L56) for an example.
          For modes `circle`, `heatmap` and `pie`, at most one measure can be specified. 
-      * **`dimensions`**: defines how objects are grouped when calculating aggregation statistics, and is optional. If not specified, no grouping is performed. If specified, it should be an array with each element being an object with the following fields:
-        * **`field`**: name of the field of a grouping column, which should be a categorical field from the query results. 
-        * **`domain`**: an array of strings indicating all possible values of `field`.
+      * <a name="marksclusteraggregatedimensions" href="#marksclusteraggregatedimensions">**`dimensions`**</a>: defines how objects are grouped when calculating aggregation statistics, and is optional. If not specified, no grouping is performed. If specified, it should be an array with each element being an object with the following fields:
+        * <a name="marksclusteraggregatedimensionsfield" href="#marksclusteraggregatedimensionsfield">**`field`**</a>: name of the field of a grouping column, which should be a categorical field from the query results. 
+        * <a name="marksclusteraggregatedimensionsdomain" href="#marksclusteraggregatedimensionsdomain">**`domain`**</a>: an array of strings indicating all possible values of `field`.
 
          For modes `circle`, `heatmap` and `radar`, grouping is not supported. So you do not need to specify `dimensions` for those modes. 
 
-    * **`custom`**: a rendering function `f(svg, data, args)` for the [`custom` mode](#marksclustermode) which converts a set of data items `data` to visual marks, and attaches them to `svg`. Each data item in `data` is the representative object of a cluster of objects, with an additional  field`clusterAgg` containing aggregation statistics of this cluster. To access the size of the cluster, you can write `d.clusterAgg["count(*)"]` where `d` is the data item. If there is grouping, you can write `d.clusterAgg["medical_male_avg(salary)"]`, which is the average salary of male employees in the medical department in this cluster. `args` is a dictionary containing lots of useful information about the encompassing Kyrix application, similar to the input of a [Kyrix layer renderer](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering), as well as [an example](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). 
-    * **`config`**: a set of optional parameters for customizing the looks of the cluster marks. 
-      * **`bboxW`**: the width of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
-      * **`bboxH`**: the height of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
-      * **`circleMinSize`**: the minimum size of the circles in the `circle` mode. Default is 
-      * **`circleMaxSize`**: the maximum size of the circles in the `circle` mode. 
-      * **`heatmapRadius`**: the radius of an object in the `heatmap` mode.
-      * **`heatmapOpacity`**: the opacity of heatmaps in the `heatmap` mode.
-      * **`radarRadius`**: the radius of a radar in the `radar` mode.
-      * **`radarTicks`**: the number of ticks on an axis of a radar in the `radar` mode. 
-      * **`pieInnerRadius`**: the inner radius of a pie in the `pie` mode.
-      * **`pieOuterRadius`**: the outer radius of a pie in the `pie` mode. 
-      * **`pieCornerRadius`**: the corner radius of a pie in the `pie` mode.
-      * **`padAngle`**: the amount of padding between pies in the `pie` mode. 
-  * **`hover`**: hover marks are shown when the user mouses over a cluster mark. This component is optional. 
-    * **`rankList`**: hover marks that show representative objects from a cluster. The ranking of objects is defined in [`layout.z`](#layoutz).  Cannot be specified together with [`marks.hover.tooltip`](#markshovertooltip). 
-      * **`mode`**: either `tabular` which displays representative objects in a table, or `custom`, which is used to customize how objects are rendered. For `custom`, `bboxW` and `bboxH` must be specified in [`marks.hover.rankList.config`](#markshoverranklistconfig) indicating the size of the bounding box of an object. 
-      * **`topk`**: an integer greater than 0, indicating how many representative objects are displayed upon hovering. 
-      * **`fields`**: an array of fields that will be displayed in the `tabular` mode. 
-      * **`custom`**: the custom renderer for the `custom` mode. See more descriptions at [marks.cluster.custom](#marksclustercustom). 
-      * **`orientation`**: the direction in which representative objects are positioned, could be either `horizontal` or `vertical`. 
-      * **`config`**: a set of optional parameters for customizing the looks of the hover marks.
-        * **`bboxW`**: the width of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
-        * **`bboxH`**: the height of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
-        * **`hoverTableCellWidth`**: the width of a cell in the `tabular` mode. Default is 100. 
-        * **`hoverTableCellHeight`**: the height of a cell in the `tabular` mode. Default is 50. 
+    * <a name="marksclustercustom" href="#marksclustercustom">**`custom`**</a>: a rendering function `f(svg, data, args)` for the [`custom` mode](#marksclustermode) which converts a set of data items `data` to visual marks, and attaches them to `svg`. Each data item in `data` is the representative object of a cluster of objects, with an additional  field`clusterAgg` containing aggregation statistics of this cluster. To access the size of the cluster, you can write `d.clusterAgg["count(*)"]` where `d` is the data item. If there is grouping, you can write `d.clusterAgg["medical_male_avg(salary)"]`, which is the average salary of male employees in the medical department in this cluster. `args` is a dictionary containing lots of useful information about the encompassing Kyrix application, similar to the input of a [Kyrix layer renderer](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#laddrendering), as well as [an example](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). 
+    * <a name="marksclusterconfig" href="#marksclusterconfig">**`config`**</a>: a set of optional parameters for customizing the looks of the cluster marks. 
+      * <a name="marksclusterconfigbboxw" href="#marksclusterconfigbboxw">**`bboxW`**</a>: the width of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
+      * <a name="marksclusterconfigbboxh" href="#marksclusterconfigbboxh">**`bboxH`**</a>: the height of the bounding box of all cluster marks. You need to specify this if and only if you are using the `custom` mode.
+      * <a name="marksclusterconfigcircleminsize" href="#marksclusterconfigcircleminsize">**`circleMinSize`**</a>: the minimum size of the circles in the `circle` mode. Default is 
+      * <a name="marksclusterconfigcirclemaxsize" href="#marksclusterconfigcirclemaxsize">**`circleMaxSize`**</a>: the maximum size of the circles in the `circle` mode. 
+      * <a name="marksclusterconfigheatmapradius" href="#marksclusterconfigheatmapradius">**`heatmapRadius`**</a>: the radius of an object in the `heatmap` mode.
+      * <a name="marksclusterconfigheatmapopacity" href="#marksclusterconfigheatmapopacity">**`heatmapOpacity`**</a>: the opacity of heatmaps in the `heatmap` mode.
+      * <a name="marksclusterconfigradarradius" href="#marksclusterconfigradarradius">**`radarRadius`**</a>: the radius of a radar in the `radar` mode.
+      * <a name="marksclusterconfigradarticks" href="#marksclusterconfigradarticks">**`radarTicks`**</a>: the number of ticks on an axis of a radar in the `radar` mode. 
+      * <a name="marksclusterconfigpieinnerradius" href="#marksclusterconfigpieinnerradius">**`pieInnerRadius`**</a>: the inner radius of a pie in the `pie` mode.
+      * <a name="marksclusterconfigpieouterradius" href="#marksclusterconfigpieouterradius">**`pieOuterRadius`**</a>: the outer radius of a pie in the `pie` mode. 
+      * <a name="marksclusterconfigpiecornerradius" href="#marksclusterconfigpiecornerradius">**`pieCornerRadius`**</a>: the corner radius of a pie in the `pie` mode.
+      * <a name="marksclusterconfigpadangle" href="#marksclusterconfigpadangle">**`padAngle`**</a>: the amount of padding between pies in the `pie` mode. 
+  * <a name="markshover" href="#markshover">**`hover`**</a>: hover marks are shown when the user mouses over a cluster mark. This component is optional. 
+    * <a name="markshoverranklist" href="#markshoverranklist">**`rankList`**</a>: hover marks that show representative objects from a cluster. The ranking of objects is defined in [`layout.z`](#layoutz).  Cannot be specified together with [`marks.hover.tooltip`](#markshovertooltip). 
+      * <a name="markshoverranklistmode" href="#markshoverranklistmode">**`mode`**</a>: either `tabular` which displays representative objects in a table, or `custom`, which is used to customize how objects are rendered. For `custom`, `bboxW` and `bboxH` must be specified in [`marks.hover.rankList.config`](#markshoverranklistconfig) indicating the size of the bounding box of an object. 
+      * <a name="markshoverranklisttopk" href="#markshoverranklisttopk">**`topk`**</a>: an integer greater than 0, indicating how many representative objects are displayed upon hovering. 
+      * <a name="markshoverranklistfields" href="#markshoverranklistfields">**`fields`**</a>: an array of fields that will be displayed in the `tabular` mode. 
+      * <a name="markshoverranklistcustom" href="#markshoverranklistcustom">**`custom`**</a>: the custom renderer for the `custom` mode. See more descriptions at [marks.cluster.custom](#marksclustercustom). 
+      * <a name="markshoverranklistorientation" href="#markshoverranklistorientation">**`orientation`**</a>: the direction in which representative objects are positioned, could be either `horizontal` or `vertical`. 
+      * <a name="markshoverranklistconfig" href="#markshoverranklistconfig">**`config`**</a>: a set of optional parameters for customizing the looks of the hover marks.
+        * <a name="markshoverranklistconfigbboxw" href="#markshoverranklistconfigbboxw">**`bboxW`**</a>: the width of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
+        * <a name="markshoverranklistconfigbboxh" href="#markshoverranklistconfigbboxh">**`bboxH`**</a>: the height of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
+        * <a name="markshoverranklistconfighovertablecellwidth" href="#markshoverranklistconfighovertablecellwidth">**`hoverTableCellWidth`**</a>: the width of a cell in the `tabular` mode. Default is 100. 
+        * <a name="markshoverranklistconfighovertablecellheight" href="#markshoverranklistconfighovertablecellheight">**`hoverTableCellHeight`**</a>: the height of a cell in the `tabular` mode. Default is 50. 
 
-    * **`tooltip`**: shows simple tooltips about a cluster, instead of a ranked list of objects. Cannot be specified together with [`marks.hover.rankList`](#markshoverranklist). 
-      * **`columns`**: an array of fields of the representative object to be displayed. The fields should exist in [`data.columnNames`](#datacolumnnames) if it is specified, or in the result returned by [`data.query`](#dataquery). 
-      * **`aliases`**: an array of aliases for the fields specified in [`columns`](#markshovertooltipcolumns). Should have the same number of elements as [`columns`](#markshovertooltipcolumns).
-    * **`boundary`**: hover marks that show the boundary of clusters. Can be either `bbox`, which shows the boundary as the boundingbox, or `convexhull`, which shows a polygonal enclosure of the cluster. 
-* **`config`**: a set of optional _global_ parameters for customizing the SSV. 
-  * **`axis`**: a boolean representing whether axes are displayed. Default to `false`. 
-  * **`xAxisTitle`**: the title of the x axis. Default to [`layout.x.field`](#layoutxfield).
-  * **`yAxisTitle`**: the title of the y axis. Default to [`layout.y.field`](#layoutyfield).
-  * **`numLevels`**: number of zoom levels in the SSV. Default to 10.
-  * **`topLevelWidth`**: width of the top level. Default to 1000.
-  * **`topLevelHeight`**: height of the top level. Default to 1000. 
-  * **`zoomFactor`**: zoom factor between adjacent levels. Default to 2. 
-  * **`legendTitle`**: title of the legend panel. Default to `"legend"`. Currently only applicable in pie charts.
-  * **`legendDomain`**: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
+    * <a name="markshovertooltip" href="#markshovertooltip">**`tooltip`**</a>: shows simple tooltips about a cluster, instead of a ranked list of objects. Cannot be specified together with [`marks.hover.rankList`](#markshoverranklist). 
+      * <a name="markshovertooltipcolumns" href="#markshovertooltipcolumns">**`columns`**</a>: an array of fields of the representative object to be displayed. The fields should exist in [`data.columnNames`](#datacolumnnames) if it is specified, or in the result returned by [`data.query`](#dataquery). 
+      * <a name="markshovertooltipaliases" href="#markshovertooltipaliases">**`aliases`**</a>: an array of aliases for the fields specified in [`columns`](#markshovertooltipcolumns). Should have the same number of elements as [`columns`](#markshovertooltipcolumns).
+    * <a name="markshoverboundary" href="#markshoverboundary">**`boundary`**</a>: hover marks that show the boundary of clusters. Can be either `bbox`, which shows the boundary as the boundingbox, or `convexhull`, which shows a polygonal enclosure of the cluster. 
+* <a name="config" href="#config">**`config`**</a>: a set of optional _global_ parameters for customizing the SSV. 
+  * <a name="configaxis" href="#configaxis">**`axis`**</a>: a boolean representing whether axes are displayed. Default to `false`. 
+  * <a name="configxaxistitle" href="#configxaxistitle">**`xAxisTitle`**</a>: the title of the x axis. Default to [`layout.x.field`](#layoutxfield).
+  * <a name="configyaxistitle" href="#configyaxistitle">**`yAxisTitle`**</a>: the title of the y axis. Default to [`layout.y.field`](#layoutyfield).
+  * <a name="confignumlevels" href="#confignumlevels">**`numLevels`**</a>: number of zoom levels in the SSV. Default to 10.
+  * <a name="configtoplevelwidth" href="#configtoplevelwidth">**`topLevelWidth`**</a>: width of the top level. Default to 1000.
+  * <a name="configtoplevelheight" href="#configtoplevelheight">**`topLevelHeight`**</a>: height of the top level. Default to 1000. 
+  * <a name="configzoomfactor" href="#configzoomfactor">**`zoomFactor`**</a>: zoom factor between adjacent levels. Default to 2. 
+  * <a name="configlegendtitle" href="#configlegendtitle">**`legendTitle`**</a>: title of the legend panel. Default to `"legend"`. Currently only applicable in pie charts.
+  * <a name="configlegenddomain" href="#configlegenddomain">**`legendDomain`**</a>: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
