@@ -85,7 +85,7 @@ To move beyond the example applications, you need to load custom data into the P
 ./docker-scripts/load-csv.sh CSV_FILE [OPTIONS]
 ```
 
-Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postgres database name and table name where you data is loaded, as well as the delimiter of your csv file. Without OPTIONS, both database name and table name will default to the name of your csv file. Make sure that your CSV file contains proper header names that are [good for Postgres](http://etutorials.org/SQL/Postgresql/Part+I+General+PostgreSQL+Use/Chapter+3.+PostgreSQL+SQL+Syntax+and+Use/PostgreSQL+Naming+Rules/). An example:
+Here, CSV_FILE is the name of a csv file. OPTIONS allow you to specify the Postgres database name and table name where your data is loaded, as well as the delimiter of your csv file. Without OPTIONS, both database name and table name will default to the name of your csv file. Make sure that your CSV file contains proper header names that are [good for Postgres](http://etutorials.org/SQL/Postgresql/Part+I+General+PostgreSQL+Use/Chapter+3.+PostgreSQL+SQL+Syntax+and+Use/PostgreSQL+Naming+Rules/). An example:
 ```
 ./docker-scripts/load-csv.sh nba_celtics.csv --dbname nba --tablename celtics --delimiter "\t"
 ```
