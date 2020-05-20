@@ -47,7 +47,7 @@ Returns the current data items in view `viewId`. The returned object is an array
 <a name="on" href="#on">:link:</a> kyrix._**on**(evt, viewId, callback)_ [<>]( https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L145 "Source")
 
 Registers a callback listener `callback` when an event of type `evt` happens in view `viewId`. `evt` can be one of the following: `pan`, `zoom`, `jumpstart` or `jumpend`. You can use aliases to register callbacks of the same type, e.g. `pan.one`, `pan.two`, etc. 
-`jumpstart` listeners are called before the jump is started. `jumpend` listeners are called after the jump is completed. `callback` can be arbitrary JS functions. If `callback` is not specified, returns the current listener, if any. If `callback` is `null`, removes the current listener. 
+`jumpstart` listeners are called before the jump is started. `jumpend` listeners are called after the jump is completed. `callback` can be arbitrary JS functions. If `callback` is not specified, returns the current listener, if any. If `callback` is `null`, removes the current listener. `jumpstart` and `jumpend` callbacks can both take in an argument `jump` which is a "jump object" containing some useful information about the current jump.
 
 <a name="getglobalvardictionary" href="#getglobalvardictionary">:link:</a> kyrix._**getGlobalVarDictionary**(viewId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L231 "Source")
 
