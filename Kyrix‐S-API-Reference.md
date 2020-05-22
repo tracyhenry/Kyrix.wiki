@@ -63,7 +63,7 @@ Run the following commands in the root folder to bring up this application after
 More examples can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/template-api-examples). 
 
 # Authoring an SSV with Kyrix-S
-An an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify an SSV in JSON in the following. 
+An an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify an SSV in JSON down below. 
 
 ## A Declarative Grammar for SSVs
 There are several components in this grammar, some of which have subcomponents. Here we provide a detailed description. 
@@ -145,4 +145,11 @@ There are several components in this grammar, some of which have subcomponents. 
   * <a name="configlegendtitle" href="#configlegendtitle">**`legendTitle`**</a>: title of the legend panel. Default to `"legend"`. Currently only applicable in pie charts.
   * <a name="configlegenddomain" href="#configlegenddomain">**`legendDomain`**</a>: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
 
-## Memory Consumption
+## A Note on Memory Consumption 
+In the current release, Kyrix-S only works on a single node with sufficient main memory that can hold all data. To allocate memory to the kyrix container , run the following:
+```
+> sudo ./run-kyrix.sh --mavenopts -Xmx700m      # allocate 700MB memory to the kyrix container
+```
+if not specified, the default memory allocated is 512MB. Generally, if the size of raw data is X, you'll need to allocate 10X memory to the kyrix container. 
+
+We do have a multi-node Kyrix-S that can scale to billions of objects. We are working on test it more thoroughly and include it in a future release. Stay tuned!
