@@ -27,7 +27,7 @@ More example applications and their data can be found [here](https://github.com/
 
 # Declarative Authoring
 <p align="center">
-<img src="https://raw.githubusercontent.com/tracyhenry/Kyrix/master/img/model.png" width = "800"/>
+<img src="https://live.staticflickr.com/65535/49924508172_3ca28691cd_b.jpg" width = "800"/>
 </p>
 
 One great thing about Kyrix is the declarative authoring in Javascript. Declarative design hides from you complex execution details such as frontend rendering and backend data fetching logic, and allows you to stay focused on designing your application. We describe this declarative model in the following. 
@@ -62,7 +62,7 @@ See the [API reference](https://github.com/tracyhenry/Kyrix/wiki/API-Reference) 
 
 # An example
 <p align="center">
-<img src="https://raw.githubusercontent.com/tracyhenry/Kyrix/master/img/nba_cmv.gif" width = "900"/>
+<img src="https://media.giphy.com/media/LSoUc3oBfbTa484WEy/giphy.gif" width = "900"/>
 </p>
 
 This example has two views with coordinated `loading` and `selection`, and a couple canvases connected by semantic zooms. 
