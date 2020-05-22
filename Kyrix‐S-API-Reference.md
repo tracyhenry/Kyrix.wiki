@@ -84,6 +84,8 @@ There are several components in this grammar, some of which have subcomponents. 
     * <a name="layoutzorder" href="#layoutzorder">**`order`**</a>: can be either `asc` or `desc`, indicating that the smaller/larger `field` is, the more likely that an object will appear on top zoom levels. 
   * <a name="layoutoverlap" href="#layoutoverlap">**`overlap`**</a>: a number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _lower bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
 
+   Note that null values in [layout.x.field](#layoutxfield), [layout.y.field](#layoutyfield) and [layout.z.field](#layoutzfield) will be regarded as 0. So make sure the missing values in the data are properly imputed. 
+
 * <a name="marks" href="#marks">**`marks`**</a>: defines the visual representation of one or more objects, and is consisted of two components, `cluster` and `hover`. 
   * <a name="markscluster" href="#markscluster">**`cluster`**</a>: cluster marks are static marks rendering one or a cluster of objects. 
     * <a name="marksclustermode" href="#marksclustermode">**`mode`**</a>: defines one of the five types of visual marks: [`circle`](#an-example), [`heatmap`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_heatmap.js), [`radar`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_radar.js), [`pie`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_pie.js) or [`custom`](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/SSV_custom.js). The last mode `custom` requires a custom renderer (see [marks.cluster.custom](#marksclustercustom)), and the maximum width/height of an object (see [marks.cluster.config.bboxW](#marksclusterconfigbboxw)). 
@@ -142,3 +144,5 @@ There are several components in this grammar, some of which have subcomponents. 
   * <a name="configzoomfactor" href="#configzoomfactor">**`zoomFactor`**</a>: zoom factor between adjacent levels. Default to 2. 
   * <a name="configlegendtitle" href="#configlegendtitle">**`legendTitle`**</a>: title of the legend panel. Default to `"legend"`. Currently only applicable in pie charts.
   * <a name="configlegenddomain" href="#configlegenddomain">**`legendDomain`**</a>: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
+
+## Memory Consumption
