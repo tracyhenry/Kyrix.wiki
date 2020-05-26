@@ -152,4 +152,4 @@ In the current release, Kyrix-S only works on a single node with sufficient main
 ```
 if not specified, the default memory allocated is 512MB. Generally, if the size of raw data is X, you'll need to allocate 10X memory to the kyrix container. 
 
-We do have a multi-node Kyrix-S that can scale to billions of objects. We are working on test it more thoroughly and include it in a future release. Stay tuned!
+We do have a multi-node Kyrix-S that can scale to billions of objects. We are working on testing it more thoroughly and include it in a future release. Stay tuned!
