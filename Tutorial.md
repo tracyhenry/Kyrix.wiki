@@ -21,7 +21,7 @@ Then it's time to see a more different one which shows the crime rates in the Un
 > sudo ./compile.sh USMap.js                                        # compile the application
 ```
 
-More example applications and their data can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples). See [Loading your data](#loading-data-into-your-container) section for more instructions on how to load different data sources into the database. You can run `./run-kyrix.sh --help` to see more options provided by the script. 
+More example applications and their data can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples). See [Loading your data](#loading-data-into-docker-container) section for more instructions on how to load different data sources into the database. You can run `./run-kyrix.sh --help` to see more options provided by the script. 
 
 
 
