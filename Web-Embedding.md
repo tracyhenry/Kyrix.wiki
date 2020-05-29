@@ -75,7 +75,7 @@ Reloads view `viewId` using a new set of predicates as specified by `predDict`. 
 
 <a name="rerender" href="#rerender">:link:</a> kyrix._**reRender**(viewId, layerId, additionalArgs)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L172 "Source")
 
-Re-runs the rendering function of layer `layerId` of the canvas in view `viewId` with additional arguments `additionalArgs` (will be merged with [`args`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#lcaddaxes)). 
+Re-runs the rendering function of layer `layerId` of the canvas in view `viewId` with additional arguments `additionalArgs` (will be merged with [`args`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#caddaxes)). 
 
 <a name="getobjectdata" href="#getobjectdata">:link:</a> kyrix._**getObjectData**(viewId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L84 "Source")
 
