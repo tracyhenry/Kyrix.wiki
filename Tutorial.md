@@ -13,8 +13,7 @@ After following the [installation instructions](https://github.com/tracyhenry/ky
 Then it's time to see a more different one which shows the crime rates in the United States:
 ```
 > wget https://www.dropbox.com/s/youvfap909mk1m3/usmap_db_psql.sql     # download data
-> sudo ./docker-scripts/load-sql.sh usmap_db_psql.sql --dbname usmap   # load data into the database
-                                                                       # must be run in root folder
+> sudo ./docker-scripts/load-sql.sh usmap_db_psql.sql --dbname usmap   # load data into the database, must be run in root folder
 > cp docker-scripts/compile.sh compiler/examples/USMap/compile.sh      # copy the compile script
 > cd compiler/examples/USMap                                           # go to the app directory
 > chmod +x compile.sh                                                  # make the compile script excutable
