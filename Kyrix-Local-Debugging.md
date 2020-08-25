@@ -1,3 +1,4 @@
+# For expert users only - requires local manual installation
 Note: this is the setup for local debugging for the nba example, but it should generalize to 
 any kyrix visualization ideally
 
