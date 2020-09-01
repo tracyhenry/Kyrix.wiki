@@ -2,7 +2,7 @@
 This tutorial serves as quick intro of how to run and develop a kyrix application.
 
 # Running Example Kyrix Applications
-After following the [installation instructions](https://github.com/tracyhenry/kyrix#installation-instructions-for-the-impatient), you will be able to interact with a Kyrix application showing NBA basketball data. Now let's try running another version of this application, which has two coordinated views:
+After following the [installation instructions](https://github.com/tracyhenry/kyrix#installation-instructions-for-the-impatient), you will be able to interact with a Kyrix application showing NBA basketball data. Now let's try running another version of this application which has two coordinated views. Open another terminal tab, and run the following commands:
 ```
 > cp docker-scripts/compile.sh compiler/examples/nba_cmv/compile.sh   # copy the compile script 
 > cd compiler/examples/nba_cmv                                        # go to the app directory
