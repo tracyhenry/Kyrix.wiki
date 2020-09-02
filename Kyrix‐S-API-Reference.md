@@ -82,7 +82,10 @@ There are several components in this grammar, some of which have subcomponents. 
   * <a name="layoutz" href="#layoutz">**`z`**</a>: defines how objects are distributed across zoom levels. 
     * <a name="layoutzfield" href="#layoutzfield">**`field`**</a>: a quantitative field in the query result which indicates that distribution of objects across zoom levels is based on ranking of this field. 
     * <a name="layoutzorder" href="#layoutzorder">**`order`**</a>: can be either `asc` or `desc`, indicating that the smaller/larger `field` is, the more likely that an object will appear on top zoom levels. 
-  * <a name="layoutoverlap" href="#layoutoverlap">**`overlap`**</a>: a number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _lower bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
+  * <a name="layoutoverlap" href="#layoutoverlap">**`overlap`**</a>: a number between 0 and 1 indicating how much overlap between objects is desired, with 0 meaning arbitrary overlap is allowed and 1 meaning **no** overlap is allowed. Note that this only sets the _upper bound_ on the amount of overlap. Kyrix-S will space the objects more if visual density becomes too high in some regions. 
+  * <a name="layoutgeo" href="#layoutgeo">**`geo`**</a>: defines the initial viewport location for geographic dimensions. If this field exists, Kyrix-S assumes that [x](#layoutx) is longitude and [y](#layouty) is latitude, and will add to the database table specified in [data.query](#dataquery) two columns `kyrix_geo_x` and `kyrix_geo_y` representing the screen coordinates on the top zoom level. Therefore, if you'd like Kyrix-S to help you transform lat/lon into screen coordinates, make sure the query has only one table in the `FROM` clause. Also, no [`extent`](#layoutxextent) is allowed when `layout.geo` exists. Lastly, to make sure Kyrix-S successfully transforms the coordinates, you need to make sure either [`data.db`](#datadb) equals `kyrix`, or run the following command to install d3 in your database: `sudo docker exec -it kyrix_db_1 su - postgres -c "./install-d3.sh [dbname]`
+    * <a name="layoutgeocenter" href="#layoutgeocenter">**`center`**</a>: a two-number array specifying the center of the initial geo viewport. The first number is latitude. The second number is longitude. 
+    * <a name="layoutgeolevel" href="#layoutgeolevel">**`level`**</a>: an integer between 0 and 19 specifying the zoom level of the initial geo viewport. On zoom level 0, the entire world is projected onto a 256*256 tile. To specify a US-centric viewport, use `layout.geo.center=[39.5, -98.5]` and `layout.geo.level=5`. 
 
    Note that null values in [layout.x.field](#layoutxfield), [layout.y.field](#layoutyfield) and [layout.z.field](#layoutzfield) will be regarded as 0. So make sure the missing values in the data are properly imputed. 
 
@@ -144,9 +147,10 @@ There are several components in this grammar, some of which have subcomponents. 
   * <a name="configzoomfactor" href="#configzoomfactor">**`zoomFactor`**</a>: zoom factor between adjacent levels. Default to 2. 
   * <a name="configlegendtitle" href="#configlegendtitle">**`legendTitle`**</a>: title of the legend panel. Default to `"legend"`. Currently only applicable in pie charts.
   * <a name="configlegenddomain" href="#configlegenddomain">**`legendDomain`**</a>: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
+  * <a name="configmap" href="#configmap">**`map`**</a>: a boolean indicating whether an OpenStreetMap background is rendered. Default to true if [`layout.geo`](#layoutgeo) exists and false otherwise. 
 
 ## A Note on Memory Consumption 
-In the current release, Kyrix-S only works on a single node with sufficient main memory that can hold all data. To allocate memory to the kyrix container , run the following:
+In the current release, Kyrix-S only works on a single node with sufficient main memory that can hold all data. To allocate memory to the kyrix container, run the following:
 ```
 > sudo ./run-kyrix.sh --mavenopts -Xmx700m      # allocate 700MB memory to the kyrix container
 ```
