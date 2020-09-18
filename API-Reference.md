@@ -165,6 +165,7 @@ Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be
 <img src="https://media.giphy.com/media/efIVT8V355s9Ot0xqH/giphy.gif" width = "450"/>
 </a>
 </p>
+Note that for literal zooms, `sourceCanvas` and `destCanvas` must have at least one dynamic layer. 
 
 **`semantic_zoom`**. Zoom-like transition to connect two canvases with different coordinate systems. Zooming-back is automatically enabled for a semantic zoom:
 <p align="center">
