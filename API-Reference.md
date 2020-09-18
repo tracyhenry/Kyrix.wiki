@@ -159,13 +159,13 @@ Sets the scheme of data fetching for this layer. `fetchingScheme` can be either 
 
 Creates a jump of type `type` from `sourceCanvas` to `destCanvas`. `type` can be one of following (you can click on the a GIF to see the code for that example):
 
-**`literal_zoom_in`** or **`literal_zoom_out`**. Similar to Google Maps, the user can spin the mouse wheel or click on a zoom button to zoom in/out, and use mouse dragging to pan:
+**`literal_zoom_in`** or **`literal_zoom_out`**. Similar to Google Maps, the user can spin the mouse wheel or click on a zoom button to zoom in/out, and use mouse dragging to pan (note that for literal zooms, `sourceCanvas` and `destCanvas` must have at least one dynamic layer): 
 <p align="center">
 <a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/forest">
 <img src="https://media.giphy.com/media/efIVT8V355s9Ot0xqH/giphy.gif" width = "450"/>
 </a>
 </p>
-Note that for literal zooms, `sourceCanvas` and `destCanvas` must have at least one dynamic layer. 
+
 
 **`semantic_zoom`**. Zoom-like transition to connect two canvases with different coordinate systems. Zooming-back is automatically enabled for a semantic zoom:
 <p align="center">
