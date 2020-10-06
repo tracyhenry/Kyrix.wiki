@@ -4,20 +4,20 @@ This tutorial serves as quick intro of how to run and develop a kyrix applicatio
 # Running Example Kyrix Applications
 After following the [installation instructions](https://github.com/tracyhenry/kyrix#installation-instructions-for-the-impatient), you will be able to interact with a Kyrix application showing NBA basketball data. Now let's try running another version of this application which has two coordinated views. Open another terminal tab, and run the following commands:
 ```
-> cp docker-scripts/compile.sh compiler/examples/nba_cmv/compile.sh   # copy the compile script 
-> cd compiler/examples/nba_cmv                                        # go to the app directory
-> chmod +x compile.sh                                                 # make the compile script executable
-> sudo ./compile.sh nba_cmv.js                                        # compile the application
+cp docker-scripts/compile.sh compiler/examples/nba_cmv/compile.sh   # copy the compile script 
+cd compiler/examples/nba_cmv                                        # go to the app directory
+chmod +x compile.sh                                                 # make the compile script executable
+sudo ./compile.sh nba_cmv.js                                        # compile the application
 ```
 
 Then it's time to see a more different one which shows the crime rates in the United States:
 ```
-> wget https://www.dropbox.com/s/youvfap909mk1m3/usmap_db_psql.sql     # download data
-> sudo ./docker-scripts/load-sql.sh usmap_db_psql.sql --dbname usmap   # load data into the database, must be run in root folder
-> cp docker-scripts/compile.sh compiler/examples/USMap/compile.sh      # copy the compile script
-> cd compiler/examples/USMap                                           # go to the app directory
-> chmod +x compile.sh                                                  # make the compile script excutable
-> sudo ./compile.sh USMap.js                                           # compile the application
+wget https://www.dropbox.com/s/youvfap909mk1m3/usmap_db_psql.sql     # download data
+sudo ./docker-scripts/load-sql.sh usmap_db_psql.sql --dbname usmap   # load data into the database, must be run in root folder
+cp docker-scripts/compile.sh compiler/examples/USMap/compile.sh      # copy the compile script
+cd compiler/examples/USMap                                           # go to the app directory
+chmod +x compile.sh                                                  # make the compile script excutable
+sudo ./compile.sh USMap.js                                           # compile the application
 ```
 
 More example applications and their data can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples). See [Loading your data](#loading-data-into-docker-container) section for more instructions on how to load different data sources into the database. You can run `./run-kyrix.sh --help` to see more options provided by the script. 
@@ -107,13 +107,13 @@ Here, SQL_DUMP_FILE is the name of a Postgres sql dump file. OPTIONS allow you t
 ### Inspect what's loaded
 It is often useful to connect to the Postgres instance to see what's actually being loaded. To do so, run the following commands to start an interactive Psql shell in container `kyrix_db_1` (see [here](https://github.com/tracyhenry/Kyrix/wiki/Docker-Config-Details) for more details of Kyrix docker configs):
 ```
-> docker exec -it kyrix_db_1 /bin/sh                          # a shell session into the db container
-> psql postgresql://postgres:kyrixftw@localhost/postgres      # log into the postgres instance
-> \list                                                       # see the list of databases
-> \c dbname                                                   # connect to one database
-> \d                                                          # see the list of tables
-> \d tablename                                                # see the schema of a table
-> select * from tablename;                                    # see what's in a table
+docker exec -it kyrix_db_1 /bin/sh                          # a shell session into the db container
+psql postgresql://postgres:kyrixftw@localhost/postgres      # log into the postgres instance
+\list                                                       # see the list of databases
+\c dbname                                                   # connect to one database
+\d                                                          # see the list of tables
+\d tablename                                                # see the schema of a table
+select * from tablename;                                    # see what's in a table
 ```
 
 
