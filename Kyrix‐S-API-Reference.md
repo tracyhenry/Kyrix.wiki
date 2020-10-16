@@ -69,7 +69,7 @@ An an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](h
 There are several components in this grammar, some of which have subcomponents. Here we provide a detailed description. 
 
 * <a name="data" href="#data">**`data`**</a>: defines the data being visualized. 
-  *  <a name="dataquery" href="#dataquery">**`query`**</a>: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one **base object** in the scatterplot, regardless of whether the SSV shows aggregated information. For example, if the SSV shows aggregated circles of NBA games, the query should select NBA games. Do not worry about the aggregation, which is handled by Kyrix-S.
+  *  <a name="dataquery" href="#dataquery">**`query`**</a>: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one **base object** in the scatterplot, regardless of whether the SSV shows aggregated information. For example, if the SSV shows aggregated circles of NBA games, the query should select NBA games. Do not worry about the aggregation, which is handled by Kyrix-S. The query should not contain "LIMIT". 
 
   *  <a name="datadb" href="#datadb">**`db`**</a>: the database in which `data.query` should be run.
   *  <a name="datacolumnnames" href="#datacolumnnames">**`columnNames`**</a>: an optional array specifying the field names for the query results. This is used in specifying [layout](#layout)-related information, [aggregation](#marksclusteraggregate) or [tooltips](#markshovertooltip). If not specified, Kyrix-S will use the column names returned by the database. 
