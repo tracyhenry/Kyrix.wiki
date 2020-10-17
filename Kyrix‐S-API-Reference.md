@@ -63,7 +63,7 @@ Run the following commands in the root folder to bring up this application after
 More examples can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/template-api-examples). 
 
 # Authoring an SSV with Kyrix-S
-An an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify an SSV in JSON down below. 
+As an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify an SSV in JSON down below. 
 
 ## A Declarative Grammar for SSVs
 There are several components in this grammar, some of which have subcomponents. Here we provide a detailed description. 
