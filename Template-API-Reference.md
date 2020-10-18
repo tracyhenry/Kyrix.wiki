@@ -35,6 +35,6 @@ By passing a JSON specification of a choropleth map into [`Project.addUSMap`](ht
 
 * <a name="usmaplegendtitle" href="#usmaplegendtitle">**`legendTitle`**</a>: Title of the color legends, a string with 80 characters maximum. This parameter is optional and defaults to an empty string.
 
-* <a name="usmaptooltipalias" href="#usmaptooltipalias">**`tooltipAlias`**</a>: An alias (e.g. "Crime rates") for "Rate" in the tooltip popovers (shown when the user hovers over states or counties), 20 characters maximum. This parameter is optional and defaults to "Rate". 
+* <a name="usmaptooltipalias" href="#usmaptooltipalias">**`tooltipAlias`**</a>: An alias (e.g. "Crime rate") for "Rate" in the tooltip popovers (shown when the user hovers over states or counties), 20 characters maximum. This parameter is optional and defaults to "Rate". 
 
 
