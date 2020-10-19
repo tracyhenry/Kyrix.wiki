@@ -1,5 +1,5 @@
 ### Adding pre-commit hooks
-Before implementing any changes, you need to add pre-commit hooks we provide to check code styles. Under the git root directory, run `ln -s -f $PATH_TO_KYRIX_FOLDER/docker-scripts/pre-commit $PATH_TO_KYRIX_FOLDER/.git/hooks/pre-commit`. Note that you need to have `npm` and `java` installed. 
+Before implementing any changes, you need to add pre-commit hooks we provide to check code styles. Under the git root directory, run `ln -s -f $PATH_TO_KYRIX/docker-scripts/pre-commit $PATH_TO_KYRIX/.git/hooks/pre-commit`. `PATH_TO_KYRIX` is the *absolute* path to your Kyrix root directory. Note that you need to have `npm` and `java` installed. 
 
 After this, an automated script will check the code styles of your changes every time you make a commit. 
 
