@@ -63,14 +63,9 @@ Alternatively, you can configure the fetching scheme of a layer using [Layer.set
 
 
 ## View
-<a name="vconstructor" href="#vconstructor">:link:</a> _**View**(id, minx, miny, width, height)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/View.js#L10 "Source")
+<a name="vconstructor" href="#vconstructor">:link:</a> _**View**(id, width, height)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/View.js#L10 "Source")
 
-Constructs a view object. `id` is the identifier of this view. Two views cannot have the same id. `minx` and `miny` (non negative integers) define the location of the top left-hand corner of this view on a "view coordinate system". `width` and `height` are the size of this view in number of pixels. Note that for each view, Kyrix's front-end reserves a surrounding padding area for rendering axes. The size of the padding is 100 pixels. Therefore, the real width/height of the view is `width+200`/`height+200`. `minx` and `miny` still are the real coordinates of the top left-hand corner. See the image below for an illustration. 
-
-<p align="center">
-<img src="https://live.staticflickr.com/65535/49863876238_90125b443c_b.jpg" width = "700"/>
-</p>
-
+Constructs a view object. `id` is the identifier of this view. Two views cannot have the same id. `width` and `height` are the size of this view in number of pixels. Note that for each view, Kyrix's front-end reserves a surrounding padding area for rendering axes. The size of the padding is 70 pixels. Therefore, the real width/height of the view is `width+140`/`height+140`. 
 
 ## Canvas
 <a name="cconstructor" href="#cconstructor">:link:</a> _**Canvas**(id, w, h, w_string, h_string)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/Canvas.js#L8 "Source")
