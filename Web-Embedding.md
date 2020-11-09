@@ -23,8 +23,8 @@ To correctly render a Kyrix app in your web application, you need to import depe
 
 See example imports in [this example](https://github.com/tracyhenry/Kyrix/blob/master/front-end/js/embed/example_usmap.html). In the future, we plan to package all needed JS files into one big JS file and have it served online. 
 
-## Getting a `<div>` Containing your Kyrix Vis
-Suppose you have a Kyrix back-end running at 127.0.0.1:8000 and serving a Kyrix app of your choice. By running `kyrix.initializeApp("http://127.0.0.1:8000")`, you can get a `<div>` containing an SVG visualization of that Kyrix app. You can then put this `<div>` wherever you'd like in your web app. 
+## Putting your Kyrix Vis into a `<div>`
+Suppose you have a Kyrix back-end running at 127.0.0.1:8000 and serving a Kyrix app of your choice. By running `kyrix.initializeApp("http://127.0.0.1:8000", div)`, you can put the SVG visualization of that Kyrix app into `div`, which can be any div in your web application. 
 
 See below for complete API references. 
 
@@ -32,9 +32,9 @@ See below for complete API references.
 We provide two examples based on the [NBA application](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/nba) and the [USMap application](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/USMap). To run these two examples, you need to have the corresponding Kyrix application running, and change the server URL in the following two files: [example_nba.html](https://github.com/tracyhenry/Kyrix/blob/master/front-end/js/embed/example_nba.html) and [example_usmap.html](https://github.com/tracyhenry/Kyrix/blob/master/front-end/js/embed/example_usmap.html). Afterwards, you can just open the HTML file in a browser and start interacting with both the Kyrix vis and any HTML elements you can see. 
 
 ## API References
-<a name="initialapp" href="#initialapp">:link:</a> kyrix._**initializeApp**(serverAddr)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L3 "Source")
+<a name="initialapp" href="#initialapp">:link:</a> kyrix._**initializeApp**(serverAddr, div)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L3 "Source")
 
-Returns a `<div>` which contains an `<svg>` element showing the kyrix app at `serverAddr`. `serverAddr` must start with `http` or `https`. 
+Attaches to `div` an `<svg>` element showing the kyrix app at `serverAddr`. `serverAddr` must start with `http` or `https`. `div` should be an HTML `<div>` element. Returns a JS promise that resolves when the `<svg>` is loaded (note - not necessarily rendered). 
 
 <a name="getrenderdataoflayer" href="#getrenderdataoflayer">:link:</a> kyrix._**getRenderDataOfLayer**(viewId, layerId)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/front-end/js/embed/API.js#L77 "Source")
 
