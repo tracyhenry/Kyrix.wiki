@@ -63,7 +63,7 @@ Alternatively, you can configure the fetching scheme of a layer using [Layer.set
 
 
 ## View
-<a name="vconstructor" href="#vconstructor">:link:</a> _**View**(id, width, height)_ [<>](https://github.com/tracyhenry/Kyrix/blob/e724c2f6469f77130fbc19a71ffa794ad4bc8b3b/compiler/src/View.js#L10 "Source")
+<a name="vconstructor" href="#vconstructor">:link:</a> _**View**(id, width, height)_ [<>](https://github.com/tracyhenry/Kyrix/blob/b8623670a83847c8dfb51b2c4d8bfc4baf5326d3/compiler/src/View.js#L8 "Source")
 
 Constructs a view object. `id` is the identifier of this view. Two views cannot have the same id. `width` and `height` are the size of this view in number of pixels. Note that for each view, Kyrix's front-end reserves a surrounding padding area for rendering axes. The size of the padding is 70 pixels. Therefore, the real width/height of the view is `width+140`/`height+140`. 
 
