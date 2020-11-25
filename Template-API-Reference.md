@@ -39,7 +39,15 @@ By passing a JSON specification of a choropleth map into [`Project.addUSMap`](ht
 
 # Pie Charts
 
-By passing a JSON specification of a pie chart into [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie), you can add a pie chart into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. For more details, please refer to the Kyrix API reference. We document how to specify a pie chart in JSON down below. An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/Pie.js). 
+By passing a JSON specification of a pie chart into [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie), you can add a pie chart into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
+
+### Layers and Data Bindings
+[`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
+* the aggregation layer, which consists of pies. Each pie is bound with columns in [query.dimensions](#piequerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation of the pie. 
+* an invisible non-aggregation layer, which holds a sample subset of data items being aggregated. The columns present in these data items are from [query.dimensions](#piequerydimensions), [query.measure](#piequerymeasure) and [query.sampleFields](#piequerysamplefields). This layer is normally used to show the underlying data being aggregated in a web application, using the [web embedding APIs](https://github.com/tracyhenry/Kyrix/wiki/Web-Embedding). 
+
+### JSON Schema
+We document how to specify a pie chart in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/Pie.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/Pie.js). 
 
 * <a name="piedb" href="#piedb">**`db`**</a>: defines the database in which data is stored, **required**.
 
