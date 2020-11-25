@@ -36,7 +36,7 @@ This method returns an object with two fields `view` and `pyramid`. `view` is ei
 
 Adds a pie chart to the project. `pie` is a JSON object defining the pie chart based on the [template Pie Chart API](https://github.com/tracyhenry/Kyrix/wiki/Template-API-Reference#pie-charts). `args`, which is optional, is an object with two optional fields: `view` and `canvas`. `view` is a [view object](#View). If `view` is not specified, this method creates a new view with the initial canvas showing the pie chart. Specifying a `view` serves as an indication that no new view needs to be created. `canvas` is a [canvas object](#Canvas). If `canvas` is specified, this method adds two layers to the canvas. If `canvas` is not specified, this methods adds a new canvas into the project, with two layers. The two new layers are respectively the pie chart aggregation layer and a invisible layer for non-aggregated data. 
 
-This method returns an object with two fields `view` and `canvas`. `view` is either the new view created or  `args.view`. `canvas` is either the new canvas created or `args.canvas`. This returned object can be useful in doing a variety of things. For example, more layers can be added in `args.canvas`. 
+This method returns an object with two fields `view` and `canvas`. `view` is either the new view created or  `args.view`. `canvas` is either the new canvas created or `args.canvas`. This returned object can be useful in doing a variety of things. For example, more layers can be added in `canvas`. 
 
 
 
