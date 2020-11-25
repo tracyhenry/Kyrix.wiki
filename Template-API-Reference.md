@@ -62,7 +62,7 @@ categories with the maximum aggregation metrics will be shown.
 
 * <a name="pielegend" href="#pielegend">**`legend`**</a>: an object which defines the legend for the pie chart. 
   * <a name="pielegendtitle" href="#pielegendtitle">**`title`**</a>: a string which represents the title of the legend. 80 characters maximum. This field is optional and defaults to an empty string. 
-  * <a name="pielegenddomain" href="#pielegenddomain">**`domain`**</a>: a JS object which maps raw category values to desired aliases. This field is optional and defaults to an empty JS map. If there are multiple columns present in [query.dimensions](#querydimensions), the key of this JS object should be columns in [query.dimensions](#querydimensions) joined using the underscore, i.e. `query.dimensions.join("_")`. 
+  * <a name="pielegenddomain" href="#pielegenddomain">**`domain`**</a>: a JS object which maps raw category values to desired aliases. This field is optional and defaults to an empty JS map. If there are multiple columns present in [query.dimensions](#piequerydimensions), the key of this JS object should be columns in [query.dimensions](#piequerydimensions) joined using the underscore, i.e. `query.dimensions.join("_")`. 
 
 * <a name="piewidth" href="#piewidth">**`width`**</a>: a number between 600 and 1,500 which represents the width of the pie chart. This field is optional and defaults to 1,000.
 
