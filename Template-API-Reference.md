@@ -58,5 +58,12 @@ By passing a JSON specification of a pie chart into [`Project.addPie`](https://g
 * <a name="piecolorscheme" href="#piecolorscheme">**`colorScheme`**</a>: D3 color scheme used for the pie chart, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/48472365360372f3892d31baf390953cfe611f81/compiler/src/template-api/json-schema/Pie.json#L70-L79). This field is optional, and defaults to `schemeTableau10`. Note that the color count in the scheme imposes a limit on the number of pies. If the SQL group by query produces more categories than the number of colors available in the color scheme, only the 
 categories with the maximum aggregation metrics will be shown. 
 
+* <a name="pietransition" href="#pietransition">**`transition`**</a>: a boolean indicating whether transitions are desired. This field is optional and defaults to `true`. 
 
+* <a name="pielegend" href="#pielegend">**`legend`**</a>: an object which defines the legend for the pie chart. 
+  * <a name="pielegendtitle" href="#pielegendtitle">**`title`**</a>: a string which represents the title of the legend. 80 characters maximum. This field is optional and defaults to an empty string. 
+  * <a name="pielegenddomain" href="#pielegenddomain">**`domain`**</a>: a JS object which maps raw category values to desired aliases. This field is optional and defaults to an empty JS map. If there are multiple columns present in [query.dimensions](#querydimensions), the key of this JS object should be columns in [query.dimensions](#querydimensions) joined using the underscore, i.e. `query.dimensions.join("_")`. 
 
+* <a name="piewidth" href="#piewidth">**`width`**</a>: a number between 600 and 1,500 which represents the width of the pie chart. This field is optional and defaults to 1000.
+
+* <a name="pieheight" href="#pieheight">**`height`**</a>: a number between 600 and 1,500 which represents the height of the pie chart. This field is optional and defaults to 1000.
