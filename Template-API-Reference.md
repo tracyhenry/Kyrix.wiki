@@ -15,27 +15,48 @@ By passing a JSON specification of a choropleth map into [`Project.addUSMap`](ht
 
   * <a name="usmapstaterange" href="#usmapstaterange">**`range`**</a>: a 2-number array which indicates the range of the statistics of interest, **required**.
 
-  * <a name="usmapstatestep" href="#usmapstatestep">**`step`**</a>:  a number indicating the step used for the choropleth. This is an optional parameter. If unspecified, Kyrix will use a step that evenly partitions [state.range](#usmapstaterange) into [state.colorCount](#usmapstatecolorcount) buckets. 
+  * <a name="usmapstatestep" href="#usmapstatestep">**`step`**</a>:  a number indicating the step used for the choropleth. This is an optional field. If unspecified, Kyrix will use a step that evenly partitions [state.range](#usmapstaterange) into [state.colorCount](#usmapstatecolorcount) buckets. 
 
-  * <a name="usmapstatecolorcount" href="#usmapstatecolorcount">**`colorCount`**</a>: an integer (2 to 8) indicating how many colors are desired. This is an optional parameter which defaults to 7. If [state.step](#usmapstatestep) is unspecified, this color count is exact. Otherwise this will be an upper bound. 
+  * <a name="usmapstatecolorcount" href="#usmapstatecolorcount">**`colorCount`**</a>: an integer (2 to 8) indicating how many colors are desired. This is an optional field which defaults to 7. If [state.step](#usmapstatestep) is unspecified, this color count is exact. Otherwise this will be an upper bound. 
 
 * <a name="usmapcounty" href="#usmapcounty">**`county`**</a>: an object which defines the county-level choropleth map and has the same set of fields as [state](#usmapstate). This object is optional. If unspecified, there will only be state-level choropleth. 
 
-* <a name="usmapcolorscheme" href="#usmapcolorscheme">**`colorScheme`**</a>: D3 color scheme used for the choropleth, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/816ef56f27808cab5d11eb77b6bf3655888c5445/compiler/src/template-api/json-schema/USMap.json#L47-L73). This parameter is optional, and defaults to `schemeYlOrRd`. 
+* <a name="usmapcolorscheme" href="#usmapcolorscheme">**`colorScheme`**</a>: D3 color scheme used for the choropleth, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/816ef56f27808cab5d11eb77b6bf3655888c5445/compiler/src/template-api/json-schema/USMap.json#L47-L73). This field is optional, and defaults to `schemeYlOrRd`. 
 
-* <a name="usmapprojection" href="#usmapprojection">**`projection`**</a>: Geo projection for the map. Two projections are currently supported: `geoAlbersUsa` or `geoMercator`. This parameter is optional and defaults to `geoAlbersUSA`. 
+* <a name="usmapprojection" href="#usmapprojection">**`projection`**</a>: Geo projection for the map. Two projections are currently supported: `geoAlbersUsa` or `geoMercator`. This field is optional and defaults to `geoAlbersUSA`. 
 
 * <a name="usmapstatemapwidth" href="#usmapstatemapwidth">**`stateMapWidth`**</a>: The width of the state map in # of pixels. Optional, defaults to 2,000. 
 
 * <a name="usmapstatemapheight" href="#usmapstatemapheight">**`stateMapHeight`**</a>: The height of the state map in # of pixels. Optional, defaults to 1,000. 
 
-* <a name="usmapzoomfactor" href="#usmapzoomfactor">**`zoomFactor`**</a>: The zoom factor between the state map and the county map. This parameter is optional and defaults to 6. When [county](#usmapcounty) does not exist, this parameter should not exist either. 
+* <a name="usmapzoomfactor" href="#usmapzoomfactor">**`zoomFactor`**</a>: The zoom factor between the state map and the county map. This field is optional and defaults to 6. When [county](#usmapcounty) does not exist, this field should not exist either. 
 
-* <a name="usmapzoomtype" href="#usmapzoomtype">**`zoomType`**</a>: type of the zoom between the state map and the county map. Can be either `literal`, `jump` or `none`. `none` implies that the two levels are disconnected and that it is the developer's job to connect them up. This parameter is optional and defaults to `literal`. When [county](#usmapcounty) does not exist, this parameter should not exist either. 
+* <a name="usmapzoomtype" href="#usmapzoomtype">**`zoomType`**</a>: type of the zoom between the state map and the county map. Can be either `literal`, `jump` or `none`. `none` implies that the two levels are disconnected and that it is the developer's job to connect them up. This field is optional and defaults to `literal`. When [county](#usmapcounty) does not exist, this field should not exist either. 
 
-* <a name="usmaplegendtitle" href="#usmaplegendtitle">**`legendTitle`**</a>: Title of the color legends, a string with 80 characters maximum. This parameter is optional and defaults to an empty string.
+* <a name="usmaplegendtitle" href="#usmaplegendtitle">**`legendTitle`**</a>: Title of the color legends, a string with 80 characters maximum. This field is optional and defaults to an empty string.
 
-* <a name="usmaptooltipalias" href="#usmaptooltipalias">**`tooltipAlias`**</a>: An alias (e.g. "Crime rate") for "Rate" in the tooltip popovers (shown when the user hovers over states or counties), 20 characters maximum. This parameter is optional and defaults to "Rate". 
+* <a name="usmaptooltipalias" href="#usmaptooltipalias">**`tooltipAlias`**</a>: An alias (e.g. "Crime rate") for "Rate" in the tooltip popovers (shown when the user hovers over states or counties), 20 characters maximum. This field is optional and defaults to "Rate". 
 
 # Pie Charts
+
+By passing a JSON specification of a pie chart into [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie), you can add a pie chart into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. For more details, please refer to the Kyrix API reference. We document how to specify a pie chart in JSON down below. An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/Pie.js). 
+
+* <a name="piedb" href="#piedb">**`db`**</a>: defines the database in which data is stored, **required**.
+
+* <a name="piequery" href="#piequery">**`query`**</a>: an object which defines how to fetch data from [db](#piedb), **required**. Basically, this object has information needed to form a SQL group-by query.
+  * <a name="piequerytable" href="#piequerytable">**`table`**</a>: the name of the database table which stores the data for the pie chart, **required**. 
+  * <a name="piequerydimensions" href="#piequerydimensions">**`dimensions`**</a>: an array of columns in [query.table](#piequerytable) which will be present in the `GROUP BY` clause of the SQL query, **required**. Each unique value combination of the dimension columns will correspond to one pie in the pie chart. 
+  * <a name="piequerymeasure" href="#piequerymeasure">**`measure`**</a>: a string representing the aggregation metric being calculated, **required**. This string should be in the form `Func(col)` where `Func` is one of the following: `AVG`, `SUM`, `COUNT`, `MAX` or `MIN`, and `col` is a column in [query.table](#piequerytable) or `*`. The SQL group by query for the pie chart can be formed using this field and [query.dimensions](#piequerydimensions). 
+  * <a name="piequerysamplefields" href="#piequerysamplefields">**`sampleFields`**</a>: an array of column names in [query.table](#piequerytable) which will be fetched to form the data for the invisible non-aggregation layer, in addition to all columns in [query.dimensions](#piequerydimensions) and [query.measure](#piequerymeasure). The columns in [query.dimensions](#piequerydimensions), [query.measure](#piequerymeasure) and [query.sampleFields](#piequerysamplefields) need to be disjoint. This field is optional and defaults to an empty array.
+
+* <a name="pietooltip" href="#pietooltip">**`tooltip`**</a>: an object which defines what to show as tooltip when the user hovers over a pie. This field is optional. By default the tooltips show all columns in [query.dimensions](#querydimensions) and the aggregation metric calculated by [query.measure](#querymeasure).
+  * <a name="pietooltipcolumns" href="#pietooltipcolumns">**`columns`**</a>: an array of columns that show up in tooltips. The aggregation column (generated by [query.measure](#piequerymeasure)) can be specified as `value`, **required** when [tooltip](#pietooltip) is present. 
+  * <a name="pietooltipaliases" href="#pietooltipaliases">**`aliases`**</a>: an array of aliases for [tooltip.columns](#pietooltipcolumns), **required** when [tooltip](#pietooltip) is present. Should have the same number of elements as [tooltip.columns](#pietooltipcolumns). 
+
+* <a name="pieradius" href="#pieradius">**`radius`**</a>: a number between 100 and 400 representing the outer radius of the pie chart. This field is optional and defaults to 300. 
+
+* <a name="piecolorscheme" href="#piecolorscheme">**`colorScheme`**</a>: D3 color scheme used for the pie chart, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/48472365360372f3892d31baf390953cfe611f81/compiler/src/template-api/json-schema/Pie.json#L70-L79). This field is optional, and defaults to `schemeTableau10`. Note that the color count in the scheme imposes a limit on the number of pies. If the SQL group by query produces more categories than the number of colors available in the color scheme, only the 
+categories with the maximum aggregation metrics will be shown. 
+
+
 
