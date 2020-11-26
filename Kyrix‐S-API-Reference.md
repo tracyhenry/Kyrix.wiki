@@ -63,13 +63,19 @@ Run the following commands in the root folder to bring up this application after
 More examples can be found [here](https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/template-api-examples). 
 
 # Authoring an SSV with Kyrix-S
-As an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify an SSV in JSON down below. 
+As an extension, Kyrix-S interoperates with Kyrix through the [Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) call. By passing a JSON specification of an SSV into `Project.addSSV`, you can add one SSV into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. 
 
-## A Declarative Grammar for SSVs
-There are several components in this grammar, some of which have subcomponents. Here we provide a detailed description. 
+### Layers and Data Bindings
+[Project.addSSV](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddssv) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
+* **Layer 0**. The scatterplot layer, which consists of objects. Each object is bound with columns specified in [query](#dataquery).
+* **Layer 1**. A static legend layer with no data bindings. 
+
+
+### A Declarative Grammar for SSVs
+We document how to specify an SSV in JSON down below. 
 
 * <a name="data" href="#data">**`data`**</a>: defines the data being visualized. 
-  *  <a name="dataquery" href="#dataquery">**`query`**</a>: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one **base object** in the scatterplot, regardless of whether the SSV shows aggregated information. For example, if the SSV shows aggregated circles of NBA games, the query should select NBA games. Do not worry about the aggregation, which is handled by Kyrix-S. The query should not contain "LIMIT". 
+  *  <a name="dataquery" href="#dataquery">**`query`**</a>: a SQL query to fetch data for the SSV. Each record in the query result should correspond to one **base object** in the scatterplot, regardless of whether the SSV shows aggregated information. For example, if the SSV shows aggregated circles of NBA games, the query should select NBA games. Do not worry about the aggregation, which is handled by Kyrix-S. The query should not contain `LIMIT`. 
 
   *  <a name="datadb" href="#datadb">**`db`**</a>: the database in which `data.query` should be run.
   *  <a name="datacolumnnames" href="#datacolumnnames">**`columnNames`**</a>: an optional array specifying the field names for the query results. This is used in specifying [layout](#layout)-related information, [aggregation](#marksclusteraggregate) or [tooltips](#markshovertooltip). If not specified, Kyrix-S will use the column names returned by the database. 
