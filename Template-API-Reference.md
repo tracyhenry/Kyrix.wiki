@@ -4,7 +4,20 @@ Note that SSV APIs are more complicated, and thus are documented in a [separate 
 
 # US Choropleth Maps
 
-By passing a JSON specification of a choropleth map into [`Project.addUSMap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddusmap), you can add a US choropleth map into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. For more details, please refer to the Kyrix API reference. We document how to specify a US choropleth map in JSON down below. An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/USMap/USMap.js). 
+By passing a JSON specification of a choropleth map into [`Project.addUSMap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddusmap), you can add a US choropleth map into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. 
+
+### Layers and Data Bindings
+[`Project.addUSMap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddusmap) adds/creates new layers on an existing canvas, or a new canvas. For the state-level canvas, the new layers are:
+* **Layer 0**. A static legend layer with no data bindings.
+* **Layer 1**. The state-level aggregation layer, which consists of colored state boundaries. Each state is bound with four data fields: `bbox_x`, `bbox_y` (centroid of the state), `name` (name of the state) and `rate` (the statistics of interest). 
+
+For the county-level canvas, the new layers are:
+* **Layer 0**. A static legend layer with no data bindings.
+* **Layer 1**. The state boundary layer. Each state boundary is bound with four data fields `bbox_x`, `bbox_y`, `bbox_w`, `bbox_h` representing the bounding boxes of the state boundary. 
+* **Layer 2**. The county-level aggregation layer, which consists of colored county boundaries. Each county is bound with six data fields: `bbox_x`, `bbox_y`, `bbox_w`, `bbox_h` (representing the bounding box of the county boundary), `name` (name of the county) and `rate` (the statistics of interest). 
+
+### JSON Schema
+We document how to specify a US choropleth map in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/USMap.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/USMap/USMap.js). 
 
 * <a name="usmapdb" href="#usmapdb">**`db`**</a>: defines the database in which data (states, counties, stats) is stored. There needs to be a database table in this database for each level (state or county). See [state.table](#usmapstatetable) for more constraints on what this table should contain. 
 
@@ -43,8 +56,8 @@ By passing a JSON specification of a pie chart into [`Project.addPie`](https://g
 
 ### Layers and Data Bindings
 [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
-* the aggregation layer, which consists of pies. Each pie is bound with columns in [query.dimensions](#piequerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation of the pie. 
-* an invisible non-aggregation layer, which holds a sample subset of data items being aggregated. The columns present in these data items are from [query.dimensions](#piequerydimensions), [query.measure](#piequerymeasure) and [query.sampleFields](#piequerysamplefields). This layer is normally used to show the underlying data being aggregated in a web application, using the [web embedding APIs](https://github.com/tracyhenry/Kyrix/wiki/Web-Embedding). 
+* **Layer 0**. The aggregation layer, which consists of pies. Each pie is bound with columns in [query.dimensions](#piequerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation of the pie. 
+* **Layer 1**. An invisible non-aggregation layer, which holds a sample subset of data items being aggregated. The columns present in these data items are from [query.dimensions](#piequerydimensions), [query.measure](#piequerymeasure) and [query.sampleFields](#piequerysamplefields). This layer is normally used to show the underlying data being aggregated in a web application, using the [web embedding APIs](https://github.com/tracyhenry/Kyrix/wiki/Web-Embedding). 
 
 ### JSON Schema
 We document how to specify a pie chart in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/Pie.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/Pie.js). 
