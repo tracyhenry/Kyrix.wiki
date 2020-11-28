@@ -115,7 +115,7 @@ We document how to specify a static treemap in JSON down below. The JSON schema 
 
 * <a name="statictreemappadding" href="#statictreemappadding">**`padding`**</a>: a number between 0 and 15 (pixels) representing the amount of padding between treemap rectangles. This field is optional and defaults to 3. 
 
-* <a name="statictreemaptextfield" href="#statictreemaptextfield">**`textField`**</a>: A string representing the field in the data to show in treemap rectangles. This field is optional and defaults to an empty string, which indicates that no text will be shown in the rectangles. This field must be one of the [dimension](#statictreemapdimensions) fields. 
+* <a name="statictreemaptextfield" href="#statictreemaptextfield">**`textField`**</a>: An array of columns representing the fields in the data to show in treemap rectangles. This field is optional and defaults to an empty array, which indicates that no text will be shown in the rectangles. This columns specified must be [dimension](#statictreemapdimensions) fields. 
 
 * <a name="statictreemapcolorscheme" href="#statictreemapcolorscheme">**`colorScheme`**</a>: D3 color scheme used for the static treemap, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/b7d1451b3bc79f7d037124e3bdea44f3e3bab1aa/compiler/src/template-api/json-schema/StaticTreemap.json#L74-L100). This field is optional, and defaults to `interpolateGnBu`. 
 
