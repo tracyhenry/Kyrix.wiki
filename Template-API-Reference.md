@@ -6,6 +6,13 @@ Note that SSV APIs are more complicated, and thus are documented in a [separate 
 
 By passing a JSON specification of a choropleth map into [`Project.addUSMap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddusmap), you can add a US choropleth map into an encompassing Kyrix application, either as a new set of canvases, or a set of new layers of existing canvases. 
 
+<p align="center">
+<a href="https://github.com/tracyhenry/Kyrix/tree/master/compiler/examples/USMap">
+<img src="https://media.giphy.com/media/ifY54Kuou1tXooFQTW/giphy.gif" width = "450"/>
+</a>
+</p>
+
+
 ### Layers and Data Bindings
 [`Project.addUSMap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddusmap) adds/creates new layers on an existing canvas, or a new canvas. For the state-level canvas, the new layers are:
 * **Layer 0**. A static legend layer with no data bindings.
@@ -54,6 +61,10 @@ We document how to specify a US choropleth map in JSON down below. The JSON sche
 
 By passing a JSON specification of a pie chart into [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie), you can add a pie chart into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
 
+<p align="center">
+<img src="https://media.giphy.com/media/ZLum4UFf6Q2qCqd95X/giphy.gif" width = "500"/>
+</p>
+
 ### Layers and Data Bindings
 [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
 * **Layer 0**. The aggregation layer, which consists of pies. Each pie is bound with columns in [query.dimensions](#piequerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation of the pie. 
@@ -92,6 +103,10 @@ categories with the maximum aggregation metrics will be shown.
 # Static Treemaps
 
 By passing a JSON specification of a static treemap into [`Project.addStaticTreemap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatictreemap), you can add a static treemap into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
+
+<p align="center">
+<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "500"/>
+</p>
 
 ### Layers and Data Bindings
 [`Project.addStaticTreemap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatictreemap) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
