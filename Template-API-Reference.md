@@ -105,9 +105,9 @@ categories with the maximum aggregation metrics will be shown.
 By passing a JSON specification of a static hierarchy into [`Project.addStaticHierarchy`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatichierarchy), you can add a static hierarchy (a treemap, or a circle pack) into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
 
 <div align="center">
-<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "450"/>
+<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "400"/>
 &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "450"/>
+<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "400"/>
 </div>
 
 ### Layers and Data Bindings
