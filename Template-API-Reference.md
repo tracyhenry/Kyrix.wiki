@@ -100,45 +100,47 @@ categories with the maximum aggregation metrics will be shown.
 
 * <a name="pieheight" href="#pieheight">**`height`**</a>: a number between 600 and 1,500 which represents the height of the pie chart. This field is optional and defaults to 1,000.
 
-# Static Treemaps
+# Static Hierarchies
 
-By passing a JSON specification of a static treemap into [`Project.addStaticTreemap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatictreemap), you can add a static treemap into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
+By passing a JSON specification of a static hierarchy into [`Project.addStaticHierarchy`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatichierarchy), you can add a static hierarchy (a treemap, or a circle pack) into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
 
-<p align="center">
-<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "500"/>
-</p>
+<div align="center">
+<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "450"/>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "450"/>
+</div>
 
 ### Layers and Data Bindings
-[`Project.addStaticTreemap`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatictreemap) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
-* **Layer 0**. The aggregation layer, which consists of treemap rectangles. Each rectangle is bound with columns in [query.dimensions](#statictreemapquerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation. 
-* **Layer 1**. An invisible non-aggregation layer, which holds a sample subset of data items being aggregated. The columns present in these data items are from [query.dimensions](#statictreemapquerydimensions), [query.measure](#statictreemapquerymeasure) and [query.sampleFields](#statictreemapquerysamplefields). This layer is normally used to show the underlying data being aggregated in a web application, using the [web embedding APIs](https://github.com/tracyhenry/Kyrix/wiki/Web-Embedding). 
+[`Project.addStaticHierarchy`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstaticHierarchy) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
+* **Layer 0**. The aggregation layer, which consists of treemap rectangles/pack circles. Each rectangle is bound with columns in [query.dimensions](#statichierarchyquerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation. 
+* **Layer 1**. An invisible non-aggregation layer, which holds a sample subset of data items being aggregated. The columns present in these data items are from [query.dimensions](#statichierarchyquerydimensions), [query.measure](#statichierarchyquerymeasure) and [query.sampleFields](#statichierarchyquerysamplefields). This layer is normally used to show the underlying data being aggregated in a web application, using the [web embedding APIs](https://github.com/tracyhenry/Kyrix/wiki/Web-Embedding). 
 
 ### JSON Schema
-We document how to specify a static treemap in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/StaticTreemap.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/StaticTreemap.js). 
+We document how to specify a static hierarchy in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/StaticTreemap.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/StaticTreemap.js). 
 
-* <a name="statictreemapdb" href="#statictreemapdb">**`db`**</a>: defines the database in which data is stored, **required**.
+* <a name="statichierarchydb" href="#statichierarchydb">**`db`**</a>: defines the database in which data is stored, **required**.
 
-* <a name="statictreemapquery" href="#statictreemapquery">**`query`**</a>: an object which defines how to fetch data from [db](#statictreemapdb), **required**. Basically, this object has information needed to form a SQL group-by query.
-  * <a name="statictreemapquerytable" href="#statictreemapquerytable">**`table`**</a>: the name of the database table which stores the data for the static treemap, **required**. 
-  * <a name="statictreemapquerydimensions" href="#statictreemapquerydimensions">**`dimensions`**</a>: an array of columns in [query.table](#statictreemapquerytable) which will be present in the `GROUP BY` clause of the SQL query, **required**. Each unique value combination of the dimension columns will correspond to one rectangle in the static treemap. 
-  * <a name="statictreemapquerymeasure" href="#statictreemapquerymeasure">**`measure`**</a>: a string representing the aggregation metric being calculated, **required**. This string should be in the form `Func(col)` where `Func` is one of the following: `AVG`, `SUM`, `COUNT`, `MAX` or `MIN`, and `col` is a column in [query.table](#statictreemapquerytable) or `*`. The SQL group by query for the static treemap can be formed using this field and [query.dimensions](#statictreemapquerydimensions). 
-  * <a name="statictreemapquerysamplefields" href="#statictreemapquerysamplefields">**`sampleFields`**</a>: an array of column names in [query.table](#statictreemapquerytable) which, together with all columns in [query.dimensions](#statictreemapquerydimensions) and [query.measure](#statictreemapquerymeasure), form the data for the invisible non-aggregation layer. The columns in [query.dimensions](#statictreemapquerydimensions), [query.measure](#statictreemapquerymeasure) and [query.sampleFields](#statictreemapquerysamplefields) need to be disjoint. This field is optional and defaults to an empty array.
+* <a name="statichierarchyquery" href="#statichierarchyquery">**`query`**</a>: an object which defines how to fetch data from [db](#statichierarchydb), **required**. Basically, this object has information needed to form a SQL group-by query.
+  * <a name="statichierarchyquerytable" href="#statichierarchyquerytable">**`table`**</a>: the name of the database table which stores the data for the static hierarchy, **required**. 
+  * <a name="statichierarchyquerydimensions" href="#statichierarchyquerydimensions">**`dimensions`**</a>: an array of columns in [query.table](#statichierarchyquerytable) which will be present in the `GROUP BY` clause of the SQL query, **required**. Each unique value combination of the dimension columns will correspond to one object in the static hierarchy (a treemap rectangle or a pack circle). 
+  * <a name="statichierarchyquerymeasure" href="#statichierarchyquerymeasure">**`measure`**</a>: a string representing the aggregation metric being calculated, **required**. This string should be in the form `Func(col)` where `Func` is one of the following: `AVG`, `SUM`, `COUNT`, `MAX` or `MIN`, and `col` is a column in [query.table](#statichierarchyquerytable) or `*`. The SQL group by query for the static hierarchy can be formed using this field and [query.dimensions](#statichierarchyquerydimensions). 
+  * <a name="statichierarchyquerysamplefields" href="#statichierarchyquerysamplefields">**`sampleFields`**</a>: an array of column names in [query.table](#statichierarchyquerytable) which, together with all columns in [query.dimensions](#statichierarchyquerydimensions) and [query.measure](#statichierarchyquerymeasure), form the data for the invisible non-aggregation layer. The columns in [query.dimensions](#statichierarchyquerydimensions), [query.measure](#statichierarchyquerymeasure) and [query.sampleFields](#statichierarchyquerysamplefields) need to be disjoint. This field is optional and defaults to an empty array.
 
-* <a name="statictreemaptooltip" href="#statictreemaptooltip">**`tooltip`**</a>: an object which defines what to show as tooltip when the user hovers over a treemap rectangle. This field is optional. By default the tooltips show all columns in [query.dimensions](#statictreemapquerydimensions) and the aggregation metric calculated by [query.measure](#statictreemapquerymeasure).
-  * <a name="statictreemaptooltipcolumns" href="#statictreemaptooltipcolumns">**`columns`**</a>: an array of columns that show up in tooltips, **required** when [tooltip](#statictreemaptooltip) is present. The aggregation column (generated by [query.measure](#statictreemapquerymeasure)) can be specified as `value`.
-  * <a name="statictreemaptooltipaliases" href="#statictreemaptooltipaliases">**`aliases`**</a>: an array of aliases for [tooltip.columns](#statictreemaptooltipcolumns), **required** when [tooltip](#statictreemaptooltip) is present. Should have the same number of elements as [tooltip.columns](#statictreemaptooltipcolumns). 
+* <a name="statichierarchytooltip" href="#statichierarchytooltip">**`tooltip`**</a>: an object which defines what to show as tooltip when the user hovers over an object (a treemap rectangle or a pack circle). This field is optional. By default the tooltips show all columns in [query.dimensions](#statichierarchyquerydimensions) and the aggregation metric calculated by [query.measure](#statichierarchyquerymeasure).
+  * <a name="statichierarchytooltipcolumns" href="#statichierarchytooltipcolumns">**`columns`**</a>: an array of columns that show up in tooltips, **required** when [tooltip](#statichierarchytooltip) is present. The aggregation column (generated by [query.measure](#statichierarchyquerymeasure)) can be specified as `value`.
+  * <a name="statichierarchytooltipaliases" href="#statichierarchytooltipaliases">**`aliases`**</a>: an array of aliases for [tooltip.columns](#statichierarchytooltipcolumns), **required** when [tooltip](#statichierarchytooltip) is present. Should have the same number of elements as [tooltip.columns](#statichierarchytooltipcolumns). 
 
-* <a name="statictreemappadding" href="#statictreemappadding">**`padding`**</a>: a number between 0 and 15 (pixels) representing the amount of padding between treemap rectangles. This field is optional and defaults to 3. 
+* <a name="statichierarchypadding" href="#statichierarchypadding">**`padding`**</a>: a number between 0 and 15 (pixels) representing the amount of padding between objects (treemap rectangles/pack circles). This field is optional and defaults to 3. 
 
-* <a name="statictreemaptextfields" href="#statictreemaptextfields">**`textFields`**</a>: An array of columns representing the fields in the data to show in treemap rectangles. This field is optional and defaults to an empty array, which indicates that no text will be shown in the rectangles. This columns specified must be [dimension](#statictreemapdimensions) fields. 
+* <a name="statichierarchytextfields" href="#statichierarchytextfields">**`textFields`**</a>: An array of columns representing the fields in the data to show in objects (treemap rectangles/pack circles). This field is optional and defaults to an empty array, which indicates that no text will be shown in the rectangles. This columns specified must be [dimension](#statichierarchydimensions) fields. 
 
-* <a name="statictreemapcolorscheme" href="#statictreemapcolorscheme">**`colorScheme`**</a>: D3 color scheme used for the static treemap, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/b7d1451b3bc79f7d037124e3bdea44f3e3bab1aa/compiler/src/template-api/json-schema/StaticTreemap.json#L74-L100). This field is optional, and defaults to `interpolateGnBu`. 
+* <a name="statichierarchycolorscheme" href="#statichierarchycolorscheme">**`colorScheme`**</a>: D3 color scheme used for the static hierarchy, which should be one of the values allowed [here](https://github.com/tracyhenry/Kyrix/blob/b7d1451b3bc79f7d037124e3bdea44f3e3bab1aa/compiler/src/template-api/json-schema/StaticTreemap.json#L74-L100). This field is optional, and defaults to `interpolateGnBu`. 
 
-* <a name="statictreemaptransition" href="#statictreemaptransition">**`transition`**</a>: a boolean indicating whether transitions are desired. This field is optional and defaults to `true`. 
+* <a name="statichierarchytransition" href="#statichierarchytransition">**`transition`**</a>: a boolean indicating whether transitions are desired. This field is optional and defaults to `true`. 
 
-* <a name="statictreemaplegend" href="#statictreemaplegend">**`legend`**</a>: an object which defines the legend for the static treemap. 
-  * <a name="statictreemaplegendtitle" href="#statictreemaplegendtitle">**`title`**</a>: a string which represents the title of the legend. 80 characters maximum. This field is optional and defaults to an empty string. 
+* <a name="statichierarchylegend" href="#statichierarchylegend">**`legend`**</a>: an object which defines the legend for the static hierarchy. 
+  * <a name="statichierarchylegendtitle" href="#statichierarchylegendtitle">**`title`**</a>: a string which represents the title of the legend. 80 characters maximum. This field is optional and defaults to an empty string. 
 
-* <a name="statictreemapwidth" href="#statictreemapwidth">**`width`**</a>: a number between 600 and 1,500 which represents the width of the static treemap. This field is optional and defaults to 1,000.
+* <a name="statichierarchywidth" href="#statichierarchywidth">**`width`**</a>: a number between 600 and 1,500 which represents the width of the static hierarchy. This field is optional and defaults to 1,000.
 
-* <a name="statictreemapheight" href="#statictreemapheight">**`height`**</a>: a number between 600 and 1,500 which represents the height of the static treemap. This field is optional and defaults to 1,000.
+* <a name="statichierarchyheight" href="#statichierarchyheight">**`height`**</a>: a number between 600 and 1,500 which represents the height of the static hierarchy. This field is optional and defaults to 1,000.
