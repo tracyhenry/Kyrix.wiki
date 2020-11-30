@@ -116,7 +116,7 @@ By passing a JSON specification of a static hierarchy into [`Project.addStaticHi
 * **Layer 1**. An invisible non-aggregation layer, which holds a sample subset of data items being aggregated. The columns present in these data items are from [query.dimensions](#statichierarchyquerydimensions), [query.measure](#statichierarchyquerymeasure) and [query.sampleFields](#statichierarchyquerysamplefields). This layer is normally used to show the underlying data being aggregated in a web application, using the [web embedding APIs](https://github.com/tracyhenry/Kyrix/wiki/Web-Embedding). 
 
 ### JSON Schema
-We document how to specify a static hierarchy in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/StaticTreemap.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/StaticTreemap.js). 
+We document how to specify a static hierarchy in JSON down below. The JSON schema is [here](https://github.com/tracyhenry/Kyrix/blob/master/compiler/src/template-api/json-schema/StaticHierarchy.json). An example app can be found in [this spec file](https://github.com/tracyhenry/Kyrix/blob/master/compiler/examples/template-api-examples/StaticTreemap.js). 
 
 * <a name="statichierarchydb" href="#statichierarchydb">**`db`**</a>: defines the database in which data is stored, **required**.
 
