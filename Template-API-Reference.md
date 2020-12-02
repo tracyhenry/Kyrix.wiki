@@ -57,13 +57,19 @@ We document how to specify a US choropleth map in JSON down below. The JSON sche
 
 * <a name="usmaptooltipalias" href="#usmaptooltipalias">**`tooltipAlias`**</a>: An alias (e.g. "Crime rate") for "Rate" in the tooltip popovers (shown when the user hovers over states or counties), 20 characters maximum. This field is optional and defaults to "Rate". 
 
+
+# Static Aggregation Templates
+<div align="center">
+<img src="https://media.giphy.com/media/ZLum4UFf6Q2qCqd95X/giphy.gif" width = "400"/>
+<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "400"/>
+<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "400"/>
+<img src="https://media.giphy.com/media/2rXBRiqvUdyVdnddsa/giphy.gif" width = "400"/>
+
+</div>
+
 # Pie Charts
 
 By passing a JSON specification of a pie chart into [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie), you can add a pie chart into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
-
-<p align="center">
-<img src="https://media.giphy.com/media/ZLum4UFf6Q2qCqd95X/giphy.gif" width = "500"/>
-</p>
 
 ### Layers and Data Bindings
 [`Project.addPie`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddpie) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
@@ -104,12 +110,6 @@ categories with the maximum aggregation metrics will be shown.
 
 By passing a JSON specification of a static hierarchy into [`Project.addStaticHierarchy`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstatichierarchy), you can add a static hierarchy (a treemap, or a circle pack) into an encompassing Kyrix application, either as a canvas, or a set of new layers of an existing canvas. 
 
-<div align="center">
-<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "400"/>
-&nbsp;&nbsp;&nbsp;&nbsp;
-<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "400"/>
-</div>
-
 ### Layers and Data Bindings
 [`Project.addStaticHierarchy`](https://github.com/tracyhenry/Kyrix/wiki/API-Reference#paddstaticHierarchy) creates two new layers on an existing canvas, or a new canvas. These two layers are respectively:
 * **Layer 0**. The aggregation layer, which consists of treemap rectangles/pack circles. Each rectangle is bound with columns in [query.dimensions](#statichierarchyquerydimensions), and a field called `kyrixAggValue` which is the numeric aggregation. 
@@ -146,8 +146,4 @@ We document how to specify a static hierarchy in JSON down below. The JSON schem
 * <a name="statichierarchyheight" href="#statichierarchyheight">**`height`**</a>: a number between 600 and 1,500 which represents the height of the static hierarchy. This field is optional and defaults to 1,000.
 
 # Bar Charts
-<p align="center">
-<img src="https://media.giphy.com/media/2rXBRiqvUdyVdnddsa/giphy.gif" width = "500"/>
-</p>
-
 
