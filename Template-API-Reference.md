@@ -144,3 +144,10 @@ We document how to specify a static hierarchy in JSON down below. The JSON schem
 * <a name="statichierarchywidth" href="#statichierarchywidth">**`width`**</a>: a number between 600 and 1,500 which represents the width of the static hierarchy. This field is optional and defaults to 1,000.
 
 * <a name="statichierarchyheight" href="#statichierarchyheight">**`height`**</a>: a number between 600 and 1,500 which represents the height of the static hierarchy. This field is optional and defaults to 1,000.
+
+# Bar Charts
+<p align="center">
+<img src="https://media.giphy.com/media/2rXBRiqvUdyVdnddsa/giphy.gif" width = "500"/>
+</p>
+
+
