@@ -61,10 +61,10 @@ We document how to specify a US choropleth map in JSON down below. The JSON sche
 # Static Aggregations
 Static aggregations are a suite of templates which features 1) the underlying data is a SQL group by aggregation query and 2) the graphics are static (i.e. pan is not supported). Currently Kyrix offers four types of static aggregations: pie charts, bar charts, treemaps and circle packs. See GIFs below. 
 <div align="center">
-<img src="https://media.giphy.com/media/ZLum4UFf6Q2qCqd95X/giphy.gif" width = "400"/>
-<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "400"/>
-<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "400"/>
-<img src="https://media.giphy.com/media/2rXBRiqvUdyVdnddsa/giphy.gif" width = "400"/>
+<img src="https://media.giphy.com/media/ZLum4UFf6Q2qCqd95X/giphy.gif" width = "400" height = "370"/>
+<img src="https://media.giphy.com/media/LDc0vbralgYw1O40dj/giphy.gif" width = "400" height = "370"/>
+<img src="https://media.giphy.com/media/WNNdrNzxWzWRe0p0pg/giphy.gif" width = "400" height = "370"/>
+<img src="https://media.giphy.com/media/2rXBRiqvUdyVdnddsa/giphy.gif" width = "400" height = "370"/>
 
 </div>
 
