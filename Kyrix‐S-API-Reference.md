@@ -137,8 +137,6 @@ We document how to specify an SSV in JSON down below.
       * <a name="markshoverranklistconfig" href="#markshoverranklistconfig">**`config`**</a>: a set of optional parameters for customizing the looks of the hover marks.
         * <a name="markshoverranklistconfigbboxw" href="#markshoverranklistconfigbboxw">**`bboxW`**</a>: the width of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
         * <a name="markshoverranklistconfigbboxh" href="#markshoverranklistconfigbboxh">**`bboxH`**</a>: the height of the bounding box of a `custom` hover mark. Required for the `custom` mode. 
-        * <a name="markshoverranklistconfighovertablecellwidth" href="#markshoverranklistconfighovertablecellwidth">**`hoverTableCellWidth`**</a>: the width of a cell in the `tabular` mode. Default is 100. 
-        * <a name="markshoverranklistconfighovertablecellheight" href="#markshoverranklistconfighovertablecellheight">**`hoverTableCellHeight`**</a>: the height of a cell in the `tabular` mode. Default is 50. 
 
     * <a name="markshovertooltip" href="#markshovertooltip">**`tooltip`**</a>: shows simple tooltips about a cluster, instead of a ranked list of objects. Cannot be specified together with [marks.hover.rankList](#markshoverranklist). 
       * <a name="markshovertooltipcolumns" href="#markshovertooltipcolumns">**`columns`**</a>: an array of fields of the representative object to be displayed. The fields should exist in [data.columnNames](#datacolumnnames) if it is specified, or in the result returned by [data.query](#dataquery). 
