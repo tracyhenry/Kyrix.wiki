@@ -127,6 +127,7 @@ We document how to specify an SSV in JSON down below. The complete JSON schema i
       * <a name="marksclusterconfigpieouterradius" href="#marksclusterconfigpieouterradius">**`pieOuterRadius`**</a>: the outer radius of a pie in the `pie` mode. Defaults to 80. 
       * <a name="marksclusterconfigpiecornerradius" href="#marksclusterconfigpiecornerradius">**`pieCornerRadius`**</a>: the corner radius of a pie in the `pie` mode. Defaults to 5. 
       * <a name="marksclusterconfigpadangle" href="#marksclusterconfigpadangle">**`padAngle`**</a>: the amount of padding between pies in the `pie` mode. Defaults to 0.05 (radians). 
+
   * <a name="markshover" href="#markshover">**`hover`**</a>: hover marks are shown when the user mouses over a cluster mark. This component is optional. 
     * <a name="markshoverranklist" href="#markshoverranklist">**`rankList`**</a>: hover marks that show representative objects from a cluster. The ranking of objects is defined in [layout.z](#layoutz).  Cannot be specified together with [marks.hover.tooltip](#markshovertooltip). 
       * <a name="markshoverranklistmode" href="#markshoverranklistmode">**`mode`**</a>: either `tabular` which displays representative objects in a table, or `custom`, which is used to customize how objects are rendered, **required**. For `custom`, `bboxW` and `bboxH` must be specified in [marks.hover.rankList.config](#markshoverranklistconfig) indicating the size of the bounding box of an object. 
@@ -155,6 +156,7 @@ We document how to specify an SSV in JSON down below. The complete JSON schema i
   * <a name="configlegendtitle" href="#configlegendtitle">**`legendTitle`**</a>: title of the legend panel. Defaults to `"legend"`. Currently only applicable in pie charts.
   * <a name="configlegenddomain" href="#configlegenddomain">**`legendDomain`**</a>: domain of the legends. Should be specified as an array of strings. If not specified, Kyrix-S will use all distinct combinations of [domains](#marksclusteraggregatedimensionsdomain) as the domain for the legends. Currently only applicable in pie charts. 
   * <a name="configmap" href="#configmap">**`map`**</a>: a boolean indicating whether an OpenStreetMap background is rendered. Defaults to true if [layout.geo](#layoutgeo) is present and false otherwise. 
+  * <a name="confignumberformat" href="#confignumberformat">**`numberFormat`**</a>: a [D3 format specifier](https://github.com/d3/d3-format#locale_format) controlling how numbers are displayed in the SSV. Defaults to `~s` (decimal notation with an SI prefix, rounded to significant digits, trimming trailing zeros).
 
 ## A Note on Memory Consumption 
 In the current release, Kyrix-S only works on a single node with sufficient main memory that can hold all data. To allocate memory to the kyrix container, run the following:
