@@ -89,7 +89,7 @@ We document how to specify a static aggregation in JSON down below. The JSON sch
   * <a name="staticaggregationquerystackdimensions" href="#staticaggregationquerystackdimensions">**`stackDimensions`**</a>: an array of columns in [query.table](#staticaggregationquerytable) which specifies the dimension columns from which a stacked bar chart is stacked. Only allowed when [type](#staticaggregationtype) is `bar`. This field is optional and defaults to an empty array. 
   * <a name="staticaggregationquerysamplefields" href="#staticaggregationquerysamplefields">**`sampleFields`**</a>: an array of column names in [query.table](#staticaggregationquerytable) which, together with all columns in [query.dimensions](#staticaggregationquerydimensions), [query.stackDimensions](#staticaggregationquerystackdimensions) and [query.measure](#staticaggregationquerymeasure), form the data for the invisible non-aggregation layer. The columns in [query.dimensions](#staticaggregationquerydimensions), [query.measure](#staticaggregationquerymeasure) and [query.sampleFields](#staticaggregationquerysamplefields) need to be disjoint. This field is optional and defaults to an empty array.
 
-Note that Kyrix only fetches a limited number of groups to the frontend for rendering. This is to avoid slow DB results and visual clutter. 
+  Note that Kyrix only fetches a limited number of groups to the frontend for rendering. This is to avoid slow DB results and visual clutter. 
 
 * <a name="staticaggregationtype" href="#staticaggregationtype">**`type`**</a>: type of the static aggregation. Can be one of the following values: `pie`, `bar`, `treemap`, `circlePack` or `wordCloud`. 
 
