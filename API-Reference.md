@@ -121,7 +121,10 @@ Constructs a transform object. Details on the arguments:
 
 Note that a null value in the query result is converted to an empty string before being passed into `transform_func`. To avoid unexpected behaviors, make sure to clean up null values in the database beforehand. 
 
-Alternatively, users should clean/transform their data outside Kyrix if it's more convenient. 
+Alternatively, users should clean/transform their data outside Kyrix if it's more convenient.
+
+### Transform for Updatable Layer
+To enable updates on a layer, a transform object must be instantiated with a schema is that is an object itself mapping the field names to reverse functions for each field. A reverse function for a field has a uniform function signature `function (oldRow, width, height)` where the parameter oldRow contains the already transformed fields, and width/height are the dimensions of the transform's layer. Each reverse function must return a new transformed row, which is used to update the base and index table of the current layer. See (https://github.com/tracyhenry/Kyrix/blob/31b5d24cf471c052b49124b4a6a45c3070c31c19/compiler/examples/nba/transforms.js#L25) for an example using the NBA visualization. All fields listed in the schema object are processed by the Kyrix compiler and added to the update menu for that layer, and any fields not listed don't allow updates.
 
 
 ## Layer
